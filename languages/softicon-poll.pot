@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T01:22:44+00:00\n"
+"POT-Creation-Date: 2026-12-01T17:10:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: softicon-poll\n"
@@ -35,7 +35,7 @@ msgid "https://profiles.wordpress.org/softiconai/"
 msgstr ""
 
 #. translators: %d: how many answers a visitor may pick
-#: build/render.php:93
+#: build/render.php:94
 #: build/index.js:9
 #, php-format,js-format
 msgid "Choose up to %d answer."
@@ -43,26 +43,26 @@ msgid_plural "Choose up to %d answers."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/render.php:94
+#: build/render.php:95
 #: build/index.js:9
 msgid "Choose one or more answers."
 msgstr ""
 
 #. translators: %s: the date and time the poll opens
-#: build/render.php:100
+#: build/render.php:101
 #: build/view.js:7
 #, php-format,js-format
 msgid "Voting opens on %s."
 msgstr ""
 
-#: build/render.php:102
+#: build/render.php:103
 #: includes/class-rest.php:331
 #: build/view.js:7
 msgid "This poll is closed."
 msgstr ""
 
 #. translators: %s: the date and time the poll closes
-#: build/render.php:105
+#: build/render.php:106
 #: build/view.js:4
 #, php-format,js-format
 msgid "Voting ends on %s."
@@ -70,7 +70,7 @@ msgstr ""
 
 #. translators: %d: the answer's position, like 1
 #. translators: %d: the answer's number in the poll
-#: build/render.php:125
+#: build/render.php:126
 #: includes/class-export.php:180
 #: build/index.js:3
 #: build/index.js:5
@@ -79,8 +79,8 @@ msgstr ""
 msgid "Answer %d"
 msgstr ""
 
-#: build/render.php:145
-#: includes/class-contacts.php:387
+#: build/render.php:146
+#: includes/class-contacts.php:388
 #: includes/class-dashboard.php:175
 #: includes/class-duplicate.php:91
 #: includes/class-shortcode.php:35
@@ -88,41 +88,41 @@ msgstr ""
 msgid "Poll"
 msgstr ""
 
-#: build/render.php:162
-#: includes/class-contacts.php:391
+#: build/render.php:163
+#: includes/class-contacts.php:392
 #: includes/class-export.php:203
 msgid "Name"
 msgstr ""
 
-#: build/render.php:165
-#: includes/class-contacts.php:395
+#: build/render.php:166
+#: includes/class-contacts.php:396
 #: includes/class-export.php:204
 #: build/dashboard.js:15
 #: build/dashboard.js:16
 msgid "Email"
 msgstr ""
 
-#: build/render.php:173
+#: build/render.php:174
 #: build/index.js:5
 #: build/index.js:10
 msgid "Vote"
 msgstr ""
 
-#: build/render.php:175
+#: build/render.php:176
 msgid "View results"
 msgstr ""
 
-#: build/render.php:194
+#: build/render.php:195
 msgid "Back to vote"
 msgstr ""
 
-#: build/render.php:202
+#: build/render.php:203
 msgid "Please turn on JavaScript to vote."
 msgstr ""
 
 #: includes/class-black-friday.php:36
-#: includes/class-contacts.php:361
-#: includes/class-contacts.php:369
+#: includes/class-contacts.php:362
+#: includes/class-contacts.php:370
 #: includes/class-dashboard.php:174
 #: includes/class-dashboard.php:183
 #: includes/class-dashboard.php:548
@@ -180,7 +180,7 @@ msgstr ""
 msgid "Dismiss"
 msgstr ""
 
-#: includes/class-captcha.php:70
+#: includes/class-captcha.php:74
 #: build/view.js:2
 msgid "Please confirm that you are not a robot, then vote again."
 msgstr ""
@@ -205,21 +205,21 @@ msgstr ""
 msgid "Please tick the box to agree before you vote."
 msgstr ""
 
-#: includes/class-contacts.php:229
+#: includes/class-contacts.php:230
 msgid "This does not look like a Mailchimp API key. It ends with the data center, such as -us21."
 msgstr ""
 
 #. translators: %s: Mailchimp's own error message
-#: includes/class-contacts.php:251
+#: includes/class-contacts.php:252
 #, php-format
 msgid "Mailchimp said: %s"
 msgstr ""
 
-#: includes/class-contacts.php:337
+#: includes/class-contacts.php:338
 msgid "Please enter your Mailchimp API key."
 msgstr ""
 
-#: includes/class-contacts.php:383
+#: includes/class-contacts.php:384
 #: includes/class-dashboard.php:235
 #: includes/class-shortcode.php:34
 #: includes/class-shortcode.php:36
@@ -227,7 +227,7 @@ msgstr ""
 msgid "Polls"
 msgstr ""
 
-#: includes/class-contacts.php:399
+#: includes/class-contacts.php:400
 msgid "Date"
 msgstr ""
 
@@ -371,7 +371,7 @@ msgid "This poll was not found."
 msgstr ""
 
 #: includes/class-export.php:193
-#: includes/class-notify.php:79
+#: includes/class-notify.php:81
 #: includes/class-vote-log.php:103
 msgid "(removed answer)"
 msgstr ""
@@ -493,7 +493,7 @@ msgstr ""
 
 #. translators: %s: a number of people
 #. translators: %s: number of people who voted
-#: includes/class-notify.php:65
+#: includes/class-notify.php:67
 #: build/index.js:4
 #, php-format,js-format
 msgid "%s person voted."
@@ -502,53 +502,53 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: the answers the voter chose
-#: includes/class-notify.php:81
+#: includes/class-notify.php:83
 #, php-format
 msgid "Answer: %s"
 msgstr ""
 
 #. translators: %s: what the voter wrote in "Other"
-#: includes/class-notify.php:85
+#: includes/class-notify.php:87
 #, php-format
 msgid "Written answer: %s"
 msgstr ""
 
 #. translators: %s: the voter's display name
-#: includes/class-notify.php:90
+#: includes/class-notify.php:92
 #, php-format
 msgid "Account: %s"
 msgstr ""
 
 #. translators: %s: the date and time of the vote
-#: includes/class-notify.php:97
+#: includes/class-notify.php:99
 #, php-format
 msgid "When: %s"
 msgstr ""
 
-#: includes/class-notify.php:100
+#: includes/class-notify.php:102
 msgid "Results so far:"
 msgstr ""
 
-#: includes/class-notify.php:103
+#: includes/class-notify.php:105
 msgid "Every vote of this poll:"
 msgstr ""
 
 #. translators: %s: the title of the page or post with the poll
-#: includes/class-notify.php:106
+#: includes/class-notify.php:108
 #, php-format
 msgid "In: %s"
 msgstr ""
 
-#: includes/class-notify.php:109
+#: includes/class-notify.php:111
 msgid "You get this email because \"Email me each vote\" is on in this poll's settings."
 msgstr ""
 
-#: includes/class-notify.php:111
+#: includes/class-notify.php:113
 msgid "New vote"
 msgstr ""
 
 #. translators: %s: what was typed instead of an email address
-#: includes/class-notify.php:154
+#: includes/class-notify.php:156
 #, php-format
 msgid "\"%s\" is not an email address."
 msgstr ""
@@ -2226,7 +2226,7 @@ msgid "Go there right after voting"
 msgstr ""
 
 #: build/index.js:5
-msgid "Voters are taken to the link a moment after the thank-you, instead of clicking the button. People who come back still see the button."
+msgid "Voters are taken to the link a moment after the thank-you, instead of clicking the button. Only for pages of this site; a link to another site stays a button. People who come back still see the button."
 msgstr ""
 
 #: build/index.js:5
