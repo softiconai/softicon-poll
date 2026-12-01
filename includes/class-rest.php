@@ -165,20 +165,22 @@ class Rest {
 		return (bool) apply_filters( 'alpl_cookie', ! $settings['loginOnly'] && Votes::has_cookie( $settings['id'] ), $settings );
 	}
 
-	// may this visitor see the results now; an add-on may hide them for its own reasons (alpl_shows_results)
+	// may this visitor see the results now; an add-on may hide them for its own reasons (alpl_shows_results).
+	// A poll that has not started yet is not "closed": its results wait like an open poll's.
 	private static function shows( $settings, $voted, $open ) {
+		$ended = ! $open && ! Block::upcoming( $settings );
 		switch ( $settings['showResults'] ) {
 			case 'always':
 				$shows = true;
 				break;
 			case 'closed':
-				$shows = ! $open;
+				$shows = $ended;
 				break;
 			case 'never':
 				$shows = current_user_can( 'edit_post', $settings['owner'] );
 				break;
 			default:
-				$shows = $voted || ! $open;
+				$shows = $voted || $ended;
 		}
 		return (bool) apply_filters( 'alpl_shows_results', $shows, $settings, $voted, $open );
 	}
@@ -210,6 +212,8 @@ class Rest {
 
 		$state = array(
 			'open'       => $open,
+			// not open yet: the time it opens, in the site's format, for the line under the poll
+			'opens'      => Block::upcoming( $settings ) ? Block::date_text( $settings['startDate'] ) : '',
 			'voted'      => $voted,
 			'choices'    => $own ? array_values( array_diff( $rows, array( Votes::BALLOT ) ) ) : array(),
 			'canVote'    => $open && ! $voted && ! $needs_login,
@@ -320,6 +324,9 @@ class Rest {
 		}
 
 		$state = self::state( $settings );
+		if ( '' !== $state['opens'] ) {
+			return self::refuse( 'alpl_upcoming', __( 'Voting has not started yet.', 'softicon-poll' ), 403, $state );
+		}
 		if ( ! $state['open'] ) {
 			return self::refuse( 'alpl_closed', __( 'This poll is closed.', 'softicon-poll' ), 403, $state );
 		}

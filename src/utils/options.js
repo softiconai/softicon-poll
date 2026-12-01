@@ -28,6 +28,14 @@ export const layouts = [
 	{ label: __( '4 cols', 'softicon-poll' ), value: 4, icon: icons.cols4 },
 ];
 
+// how often the same visitor votes (the Voting panel)
+export const voteAgainOptions = [
+	{ label: __( 'Once', 'softicon-poll' ), value: 'never' },
+	{ label: __( 'Hourly', 'softicon-poll' ), value: 'hour' },
+	{ label: __( 'Daily', 'softicon-poll' ), value: 'day' },
+	{ label: __( 'Weekly', 'softicon-poll' ), value: 'week' },
+];
+
 // the cards in the Help panel
 export const helpCards = [
 	{ href: 'https://wordpress.org/support/plugin/softicon-poll/', label: __( 'Get support', 'softicon-poll' ), icon: shared.support },

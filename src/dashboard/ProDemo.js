@@ -62,39 +62,7 @@ const AnalyticsDemo = () => {
 	</>;
 };
 
-const SettingsDemo = () => {
-	const [ provider, setProvider ] = useState( 'turnstile' );
-	const providers = [
-		[ '', __( 'None', 'softicon-poll' ) ],
-		[ 'turnstile', 'Cloudflare Turnstile' ],
-		[ 'hcaptcha', 'hCaptcha' ],
-		[ 'recaptcha', 'Google reCAPTCHA v3' ],
-	];
-	const notes = {
-		'': __( 'Votes are not checked for robots.', 'softicon-poll' ),
-		turnstile: __( 'Free, and usually no puzzle for visitors.', 'softicon-poll' ),
-		hcaptcha: __( 'Free plan; visitors may get a picture puzzle.', 'softicon-poll' ),
-		recaptcha: __( 'No box to tick; Google scores each vote.', 'softicon-poll' ),
-	};
-	return <>
-		<span className="alpl-try-label">{ __( 'CAPTCHA service', 'softicon-poll' ) }</span>
-		<Seg label={ __( 'CAPTCHA service', 'softicon-poll' ) } value={ provider } onChange={ setProvider } options={ providers } />
-		<p className="alpl-try-note">{ notes[ provider ] }</p>
-		{ provider && <div className="alpl-try-keys">
-			<div>
-				<label className="alpl-try-label" htmlFor="alpl-try-site">{ __( 'Site key', 'softicon-poll' ) }</label>
-				<input id="alpl-try-site" type="text" className="alpl-try-input" defaultValue="0x4AAAAAAA-sample-site-key" />
-			</div>
-			<div>
-				<label className="alpl-try-label" htmlFor="alpl-try-secret">{ __( 'Secret key', 'softicon-poll' ) }</label>
-				<input id="alpl-try-secret" type="password" className="alpl-try-input" defaultValue="sample-secret" />
-			</div>
-		</div> }
-		<p className="alpl-try-row"><Locked>{ __( 'Save settings', 'softicon-poll' ) }</Locked></p>
-	</>;
-};
-
-const demos = { analytics: AnalyticsDemo, settings: SettingsDemo };
+const demos = { analytics: AnalyticsDemo };
 
 const ProDemo = ( { name, title } ) => {
 	const Demo = demos[ name ];

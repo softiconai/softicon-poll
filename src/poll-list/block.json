@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "softicon/poll-list",
+	"version": "1.3.0",
+	"title": "Poll List",
+	"category": "widgets",
+	"description": "Show the polls made under Poll → All Polls: a list of them, the newest one, or a random one.",
+	"keywords": [ "poll", "polls", "archive", "random poll", "latest poll" ],
+	"textdomain": "softicon-poll",
+	"attributes": {
+		"show": { "type": "string", "default": "list" },
+		"count": { "type": "number", "default": 5 },
+		"hideClosed": { "type": "boolean", "default": false },
+		"showTitles": { "type": "boolean", "default": false }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": { "blockGap": true, "margin": true }
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}

@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Polls for the Classic Editor and page builders: Poll → All Polls holds one Poll block per poll (set up in the
-// block editor), and [softicon_poll id="123"] shows it anywhere a shortcode works.
+// block editor), and [softicon_poll id="123"] shows it anywhere a shortcode works ([softicon_poll show="list"] a list).
 class Shortcode {
 
 	const TYPE = 'alpl_poll';
@@ -66,13 +66,22 @@ class Shortcode {
 	}
 
 	public function render( $atts ) {
-		$id   = is_array( $atts ) && isset( $atts['id'] ) ? absint( $atts['id'] ) : 0;
+		$atts = is_array( $atts ) ? $atts : array();
+		// [softicon_poll show="list|latest|random"]: the Poll List block's polls (includes/class-poll-list.php)
+		if ( isset( $atts['show'] ) && ! isset( $atts['id'] ) ) {
+			return Poll_List::shortcode( $atts );
+		}
+		$id   = isset( $atts['id'] ) ? absint( $atts['id'] ) : 0;
 		$poll = $id ? get_post( $id ) : null;
 		// only a published poll, never another post or a draft
 		if ( ! $poll || self::TYPE !== $poll->post_type || 'publish' !== $poll->post_status ) {
 			return '';
 		}
+		return self::render_poll( $poll );
+	}
 
+	// the Poll block of a published poll of All Polls
+	public static function render_poll( $poll ) {
 		// the block is drawn as part of the poll's own post
 		global $post;
 		$page = $post;

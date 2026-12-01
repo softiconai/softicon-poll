@@ -4,7 +4,7 @@ Tags: poll, survey, voting, block, poll block
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.2
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,13 +12,13 @@ A poll block for the block editor. Votes are saved on your own site, with no acc
 
 == Description ==
 
-**SoftIcon Poll** adds a **Poll** block to the block editor. Write the question and the answers right in the block, publish, and visitors vote. The votes stay in your own WordPress database: no sign-up, no outside service, and nothing about your visitors is sent anywhere. For the Classic Editor and page builders, every poll also has a shortcode.
+**SoftIcon Poll** adds a **Poll** block to the block editor. Write the question and the answers right in the block, publish, and visitors vote. The votes stay in your own WordPress database: no sign-up, no outside service, and nothing about your visitors is sent anywhere (unless you turn on the optional CAPTCHA or Mailchimp, see the FAQ). For the Classic Editor and page builders, every poll also has a shortcode.
 
 [Documentation](https://softiconai.com/docs/poll/) | [Demo](https://softiconai.com/products/poll/) | [Pricing](https://softiconai.com/products/poll/pricing/) | [Support](https://wordpress.org/support/plugin/softicon-poll/)
 
-https://www.youtube.com/watch?v=rA7Lb3rCvKo
+https://www.youtube.com/watch?v=Q7-Jl0FcUY4
 
-Video tutorials: [SoftIcon Poll in 30 seconds](https://www.youtube.com/watch?v=rA7Lb3rCvKo) and [members-only polls](https://www.youtube.com/watch?v=xaLxre2veIs).
+Video tutorials: [what SoftIcon Poll 1.3 can do](https://www.youtube.com/watch?v=Q7-Jl0FcUY4), [turn votes into leads](https://www.youtube.com/watch?v=Mrano8spLEA), [delete fake votes](https://www.youtube.com/watch?v=FnhJpwEjiB4), [polls on autopilot](https://www.youtube.com/watch?v=SFusD0psGSQ), [SoftIcon Poll in 30 seconds](https://www.youtube.com/watch?v=rA7Lb3rCvKo) and [members-only polls](https://www.youtube.com/watch?v=xaLxre2veIs).
 
 = Why choose SoftIcon Poll? =
 
@@ -40,13 +40,43 @@ Video tutorials: [SoftIcon Poll in 30 seconds](https://www.youtube.com/watch?v=r
 * Results sorted with the most votes first (optional), and a "Your vote" tag beside the visitor's answer
 * Four designs: Default, Card, Minimal and Pill
 * Your own text for the Vote button and the thank-you message
-* End date and time, or close the poll by hand, with an optional countdown ("Voting ends in 3 hours")
+* Start and end date and time, or close the poll by hand, with an optional countdown ("Voting opens in 2 days", "Voting ends in 3 hours")
 * Only logged-in users can vote (optional); others get a link to log in and come back
+* Voting by role: only the user roles you choose can vote
+* Vote again once an hour, a day or a week, for contests and daily polls
+* Voters can change their vote while the poll is open (optional)
+* An "Other" answer where visitors write their own; read what they wrote under Poll → Dashboard → Polls
+* CAPTCHA against robot votes: Cloudflare Turnstile, hCaptcha or Google reCAPTCHA v3, checked on your server (optional, with your own free keys)
+* CSV export: every vote, a summary per answer, or all polls at once, for Excel, Numbers or Google Sheets
+* A message for each answer after voting, and a link after voting as a button, or sent there right away
+* Ask for the voter's name and email, with an optional consent checkbox, and add them to a Mailchimp audience (optional)
+* Vote log: every vote with its time, answers, the account of a logged-in voter, the written answer and the name and email; delete a single vote, or add votes counted on paper by hand
+* "Email me each vote": a short email per vote with the answer and the results so far
+* Duplicate a poll with all its settings, without the votes
+* A Poll List block and shortcode: a list of your polls, the newest one, or a random one for each visitor, for example `[softicon_poll show="random"]`
 * Current results and a "Reset votes" button in the block settings
 * Colors for the background, text, accent, bars, border and the Vote button; font size and corner radius; wide and full width alignment
 * Works in posts, pages, synced patterns, templates and template parts (for example a poll in the footer of every page)
 * A shortcode for the Classic Editor, widgets and page builders such as Elementor, Divi, Beaver Builder, WPBakery, Bricks and Oxygen, for example `[softicon_poll id="123"]`
 * Translation ready and right-to-left ready
+
+= Turn votes into leads =
+
+Your poll gets hundreds of votes, and then the voters leave. Show each answer its own message (a tip, a discount, a next step), add a button to your next page or send voters there right away, and ask for the name and email with your own consent box. The voters are listed with their votes and can go straight into your Mailchimp audience.
+
+https://www.youtube.com/watch?v=Mrano8spLEA
+
+= Delete fake votes =
+
+One answer suddenly jumps ahead? Open Votes under the poll on the Polls tab: every vote with its time, its answer and who voted. Delete just the test or fake vote instead of resetting the poll, and add votes counted on paper or by a show of hands. The IP address is still never saved.
+
+https://www.youtube.com/watch?v=FnhJpwEjiB4
+
+= Polls on autopilot =
+
+No more opening polls by hand at the right moment. Set a start and an end date, with a countdown, and the poll opens and closes by itself, also on cached pages. The Poll List block shows your newest polls on any page, Duplicate makes a similar poll in one click, and "Email me each vote" tells you when people vote.
+
+https://www.youtube.com/watch?v=SFusD0psGSQ
 
 = Members-only polls =
 
@@ -58,19 +88,15 @@ https://www.youtube.com/watch?v=xaLxre2veIs
 
 Everything above stays free, with no limits on polls, answers or votes. SoftIcon Poll Pro is a separate plugin for sites that want more from their polls:
 
-* **Analytics** – votes over time and per answer, by hour, day or month, for today, 7, 30 or 90 days, all time or your own dates.
-* **CSV export** – every vote, a summary per answer, or all polls at once.
+* **Analytics** – votes over time and per answer, by hour, day or month, for today, 7, 30 or 90 days, all time or your own dates, with a CSV of any period.
 * **Live results** – the results on the page update by themselves while people watch, for events and classes.
 * **QR code and vote page** – people scan the code and vote on a page with only this poll.
 * **Presentation mode** – big full-screen results with the QR code, for a projector.
-* **"Other" written answer** – visitors write their own answer; you read them all in Analytics.
-* **CAPTCHA** – Cloudflare Turnstile, hCaptcha or Google reCAPTCHA v3 stop robot votes, checked on your server.
-* **Vote again** – once an hour, a day or a week, for contests.
-* **Change the vote** – voters can pick another answer while the poll is open.
-* **Voting by role** – only the user roles you choose can vote.
 * **Vote limit** – the poll closes by itself after a number of votes.
 * **Pie, donut and column charts** – show the results the way that fits your page.
 * **Results rules** – hide the results until a number of votes, or show them only to some roles.
+* **More emails** – an email when a poll reaches 10, 100 or 1,000 votes, a weekly summary of every poll, and the final results when a poll closes.
+* **Webhook and FluentCRM** – each vote, with the voter's name and email, to Zapier, Make or any app with a webhook, and voters added to FluentCRM.
 
 Pro replaces the free plugin when you activate it, and every poll and vote you have keeps working. Prices and a full comparison are in Poll → Pricing in your dashboard.
 
@@ -96,7 +122,7 @@ The plugin is developed on GitHub: [github.com/softiconai/softicon-poll](https:/
 
 = Do I need an account or an outside service? =
 
-No. Everything runs on your own site, and the votes are saved in your own database (in a table named `wp_alpl_votes`, with your table prefix). The only outside service is an optional opt-in for you, the site admin; see "Does the plugin collect any data?".
+No. Everything runs on your own site, and the votes are saved in your own database (in a table named `wp_alpl_votes`, with your table prefix). Outside services are used only if you turn them on: CAPTCHA, Mailchimp and an optional opt-in for you, the site admin; see "Which outside services does the plugin use?".
 
 = How does "one vote per person" work? =
 
@@ -140,11 +166,11 @@ Select the poll, open the Votes panel in the block settings and click "Reset vot
 
 = Is it GDPR friendly? =
 
-The plugin saves the chosen answers and a scrambled code made from the user account or the IP address; the code can't be turned back into the address. Visitors who are not logged in get a cookie named `alpl_voted_` followed by the poll's id, for one year. Suggested text for your privacy policy is added under Settings > Privacy > Policy Guide.
+The plugin saves the chosen answers and a scrambled code made from the user account or the IP address; the code can't be turned back into the address. Visitors who are not logged in get a cookie named `alpl_voted_` followed by the poll's id, for one year. What visitors write in an "Other" answer is saved with their vote, and for logged-in voters the account that voted. A poll can ask for the voter's name and email, with a consent checkbox you write; they are saved with the vote and listed in the vote log, and Tools → Export Personal Data and Erase Personal Data include them. With the optional CAPTCHA or Mailchimp on, that service gets what it needs (see "Which outside services does the plugin use?"). Suggested text for your privacy policy is added under Settings > Privacy > Policy Guide.
 
 = Does the plugin collect any data? =
 
-**From your visitors: nothing.** The votes are saved on your own site, and nothing about your visitors is sent anywhere.
+**From your visitors: nothing.** The votes are saved on your own site, and nothing about your visitors is sent to us. If you turn on the optional CAPTCHA or Mailchimp, that service gets what it needs; see "Which outside services does the plugin use?".
 
 **From you, the site admin: only if you say yes.** After activation, a short screen asks if you would like to opt in. Click "Skip" and nothing about you or your site is ever sent; the plugin works exactly the same either way. If you allow it, Freemius may email you a confirmation link (it can land in your spam folder); nothing is sent until you click it.
 
@@ -175,12 +201,20 @@ We only need the opt-in, so SoftIcon Poll uses its own small client in the vendo
 
 = Which outside services does the plugin use? =
 
-Polls on your pages use none. Only in the admin:
+Polls on your pages use none, unless you turn on CAPTCHA or Mailchimp:
+
+* **CAPTCHA (optional, off until you set it up).** Only when you choose a service and save its keys under Poll → Dashboard → Manage → Settings, and then turn on CAPTCHA in a poll's Voting panel. On pages with such a poll, the visitor's browser loads the service's script from its site, and the service may set its own cookies. When the visitor votes, your site sends the CAPTCHA answer (a token), your secret key and the visitor's IP address to the service to check that a person voted. Nothing else is sent, and polls without CAPTCHA never contact it.
+  * **Cloudflare Turnstile** (challenges.cloudflare.com): [terms](https://www.cloudflare.com/website-terms/), [privacy policy](https://www.cloudflare.com/privacypolicy/).
+  * **hCaptcha** (js.hcaptcha.com, api.hcaptcha.com): [terms](https://www.hcaptcha.com/terms), [privacy policy](https://www.hcaptcha.com/privacy).
+  * **Google reCAPTCHA v3** (www.google.com/recaptcha): [terms](https://policies.google.com/terms), [privacy policy](https://policies.google.com/privacy).
+* **Mailchimp (optional, off until you set it up)** (<dc>.api.mailchimp.com, such as us21.api.mailchimp.com). Only when you save an API key and audience under Poll → Dashboard → Manage → Settings, and then turn on "Add to Mailchimp" in a poll that asks for the voter's email. A moment after such a vote, your site sends the email address and the name the voter entered to your Mailchimp audience. When you save the settings, your site asks Mailchimp for the audience's name to check the key. Nothing else is sent, and other polls never contact it. [Terms](https://www.intuit.com/legal/terms/en-us/mailchimp/), [privacy policy](https://www.intuit.com/privacy/statement/).
+
+Only in the admin:
 
 * **Freemius** (wp.freemius.com, api.freemius.com) for the optional opt-in described above, only if you allow it. [Terms](https://freemius.com/terms/), [privacy policy](https://freemius.com/privacy/).
 * **Freemius plans** (api.freemius.com): when you open the Pricing or Free vs Pro tab of the Poll dashboard, it reads the Pro features and prices we set in Freemius. The answer is kept for 12 hours (1 hour if Freemius could not be reached or has no Pro plan yet). Only the plugin's public ID is sent, nothing about you or your site, and this happens even if you skipped the opt-in.
 * **Freemius Checkout** (checkout.freemius.com) opens in a window only when you click a "Get Pro" button on the Poll dashboard, so you can buy Pro. Nothing is sent before you click, and what you type in the checkout goes to Freemius, which handles the payment. Same terms and privacy policy.
-* **YouTube** (youtube-nocookie.com): a video tutorial plays in a popup only when you click it on the Poll dashboard. [YouTube terms](https://www.youtube.com/t/terms), [Google privacy policy](https://policies.google.com/privacy).
+* **YouTube** (youtube-nocookie.com): a video tutorial plays in a popup only when you click it on the Poll dashboard; the "Watch how it works" links in the block settings open it on youtube.com in a new tab. [YouTube terms](https://www.youtube.com/t/terms), [Google privacy policy](https://policies.google.com/privacy).
 
 = What if Pro is not right for me? =
 
@@ -188,7 +222,7 @@ Every Pro plan comes with a 14-day money-back guarantee. Email support@softicona
 
 = What is removed when I delete the plugin? =
 
-Deleting the plugin removes the votes table, its settings, the opt-in choice and the note of which post each poll belongs to. The polls in your posts stay as blocks. Deleting a post for good also deletes the votes of the polls made in it.
+Deleting the plugin removes the votes table, the written "Other" answers, the voters' names and emails, its settings (with the CAPTCHA and Mailchimp keys), the opt-in choice and the note of which post each poll belongs to. The polls in your posts stay as blocks. Deleting a post for good also deletes the votes of the polls made in it.
 
 = Where can I get help? =
 
@@ -205,8 +239,28 @@ Ask in the [support forum](https://wordpress.org/support/plugin/softicon-poll/) 
 7. The Style tab: background, text, accent, bar and border colors.
 8. Ready-made polls in the block inserter: search for "poll".
 9. The Poll dashboard: add a poll as a block or with a shortcode, the steps to get started, your polls, video tutorials, Pro plans and help.
+10. A poll that asks for the voter's name and email, with your own consent box (Voter details panel); the details can go to Mailchimp.
+11. The vote log under a poll on the Polls tab: every vote with its time, answer and voter. Delete a fake or test vote, or add votes counted on paper.
+12. The After voting panel: a message for each answer, a link after voting and "Email me each vote".
 
 == Changelog ==
+
+= 1.3.0 =
+* New: an "Other" answer where visitors write their own (Answers panel). It is counted like the other answers, and you read what people wrote under Poll → Dashboard → Polls.
+* New: voting rules in the Voting panel: vote again once an hour, a day or a week; let voters change their vote while the poll is open; and let only the user roles you choose vote.
+* New: CAPTCHA against robot votes, with Cloudflare Turnstile, hCaptcha or Google reCAPTCHA v3. Set the service and its keys once under Poll → Dashboard → Manage → Settings, then turn it on in a poll's Voting panel. Each vote is checked on your server.
+* New: CSV export on the Polls tab of the Poll dashboard: every vote of a poll (one row per voter), a summary per answer, or all polls at once.
+* These were in SoftIcon Poll Pro until now. Polls that already use them keep their settings.
+* New: a start date (Voting panel). The poll shows the question and when voting opens, then opens by itself, also on a cached page. The countdown works for the start too.
+* New: After voting panel: a message for each answer, a link as a button under the poll (or sent there right away), and "Email me each vote".
+* New: Voter details panel: ask for the name and email, required or not, with your own consent checkbox, and add the voter to a Mailchimp audience. Set Mailchimp up once under Poll → Dashboard → Manage → Settings.
+* New: a vote log under each poll on the Polls tab (Votes): every vote with its time and answers, the account of logged-in voters, the written answer and the name and email. Delete a single vote, or add votes counted on paper by hand. The IP address is still never saved.
+* New: Duplicate a poll from the Polls tab or from All Polls: a new draft with the same question, answers and settings, without the votes.
+* New: Poll List block and `[softicon_poll show="list"]` shortcode: your polls from All Polls one under the other, only the newest, or a random one for each visitor (`show="random"`), with "Hide closed polls" and titles.
+* New: Email settings: where poll emails go (the admin email until you set it).
+* Improved: the votes CSV has the name, email and account columns.
+* Privacy: the policy text and the WordPress personal data export and erase tools cover the new details.
+* New: four short videos, each starting from a problem: what 1.3 can do, turning votes into leads, deleting fake votes and polls on autopilot. They are on the Welcome tab, and a "Watch how it works" link sits next to the settings they show, in the block and on the dashboard.
 
 = 1.2.2 =
 * Improved: during the Black Friday sale (until 5 December 2026), the Pricing and Free vs Pro tabs show the sale price next to the old one, and Get Pro opens the checkout with the 40% coupon already applied, so there is no code to type.

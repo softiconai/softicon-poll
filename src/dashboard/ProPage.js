@@ -1,5 +1,5 @@
-// The free plugin's Manage pages (Analytics, Settings): what each Pro page does, a working demo and the way to Pro;
-// SoftIcon Poll Pro replaces them with the real pages
+// The free plugin's Pro page under Manage (Analytics): what it does, a working demo and the way to Pro; SoftIcon Poll
+// Pro replaces it with the real page
 import { __ } from '@wordpress/i18n';
 import VideoLink from './VideoLink';
 import ProDemo from './ProDemo';
@@ -13,21 +13,8 @@ const pages = () => ( {
 		points: [
 			__( 'Votes over time, by hour, day or month', 'softicon-poll' ),
 			__( 'Today, 7, 30 or 90 days, all time, or your own dates', 'softicon-poll' ),
-			__( 'Every vote or a summary as a CSV file', 'softicon-poll' ),
-			__( 'Read the answers people wrote in "Other"', 'softicon-poll' ),
+			__( 'Every vote or a summary of any period as a CSV file', 'softicon-poll' ),
 			__( 'A QR code, a vote page and a full-screen presentation for each poll', 'softicon-poll' ),
-		],
-	},
-	settings: {
-		icon: 'shield',
-		eyebrow: __( 'Site', 'softicon-poll' ),
-		title: __( 'CAPTCHA and settings', 'softicon-poll' ),
-		text: __( 'Stop robots from voting with the CAPTCHA service you like.', 'softicon-poll' ),
-		points: [
-			__( 'Cloudflare Turnstile, hCaptcha or Google reCAPTCHA v3', 'softicon-poll' ),
-			__( 'Checked on your server, so a robot cannot skip it', 'softicon-poll' ),
-			__( 'Its script loads only on pages with such a poll', 'softicon-poll' ),
-			__( 'Turn it on for each poll in its Voting rules', 'softicon-poll' ),
 		],
 	},
 } );
@@ -62,6 +49,6 @@ const ProPage = ( { name, play } ) => {
 };
 
 // one component per tab, for the dashboard's tab list
-export const proPages = () => Object.fromEntries( [ 'analytics', 'settings' ].map( ( name ) => [ name, ( props ) => <ProPage name={ name } { ...props } /> ] ) );
+export const proPages = () => Object.fromEntries( [ 'analytics' ].map( ( name ) => [ name, ( props ) => <ProPage name={ name } { ...props } /> ] ) );
 
 export default ProPage;

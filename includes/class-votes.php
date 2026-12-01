@@ -9,13 +9,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 // the IP address, the address itself is never stored.
 class Votes {
 
-	const DB_VERSION = '1';
+	const DB_VERSION = '2';
 	const CACHE      = 'alpl_votes';
 	// the ballot row's option id; answer ids are [a-z0-9] only, so it can't clash
 	const BALLOT = '-';
+	// a vote added by hand on the dashboard (votes counted on paper or at an event): its voter starts with x, a hash
+	// never does (wp_hash() is hexadecimal)
+	const BY_HAND     = 'x';
+	const MAX_BY_HAND = 1000;
 
 	public function __construct() {
 		add_action( 'admin_init', array( __CLASS__, 'maybe_install' ) );
+		// votes come in through REST: a site updated by itself may not have opened an admin page since
+		add_action( 'rest_api_init', array( __CLASS__, 'maybe_install' ) );
 		add_action( 'admin_init', array( $this, 'privacy_policy' ) );
 	}
 
@@ -25,7 +31,13 @@ class Votes {
 			return;
 		}
 		$text = '<p>' . __( 'When you vote in a poll on this site, we save which answers you chose. To allow one vote per person, we also save a scrambled code made from your user account if you are logged in, or else from your IP address. Your IP address itself is not saved, and the code cannot be turned back into it.', 'softicon-poll' ) . '</p>'
-			. '<p>' . __( 'If you are not logged in, your browser also gets a cookie named alpl_voted_ followed by the poll\'s id, for one year, so the site remembers that you voted. The votes stay on this site and are not sent to anyone else.', 'softicon-poll' ) . '</p>';
+			. '<p>' . __( 'If you are not logged in, your browser also gets a cookie named alpl_voted_ followed by the poll\'s id, for one year, so the site remembers that you voted. The votes stay on this site and are not sent to anyone else.', 'softicon-poll' ) . '</p>'
+			. '<p>' . __( 'If a poll has an "Other" answer and you write your own, the text you write is saved on this site with your vote. If you are logged in, the site also saves which account voted, so its administrators can see it in the list of votes.', 'softicon-poll' ) . '</p>'
+			. '<p>' . __( 'Some polls ask for your name and email address. What you enter is saved on this site with your vote. If the poll says so, your email address and name are also added to the site\'s mailing list at Mailchimp, which sends its own emails under its own privacy policy.', 'softicon-poll' ) . '</p>';
+		// only while a CAPTCHA service is set up (includes/class-captcha.php)
+		if ( '' !== Captcha::provider() ) {
+			$text .= '<p>' . __( 'Some polls check that a person is voting with a CAPTCHA service. On those polls your browser loads the service\'s script, which may set its own cookies, and when you vote, the CAPTCHA answer and your IP address are sent to the service to be checked.', 'softicon-poll' ) . '</p>';
+		}
 		wp_add_privacy_policy_content( 'SoftIcon Poll', wp_kses_post( $text ) );
 	}
 
@@ -45,6 +57,7 @@ class Votes {
             poll_id varchar(32) NOT NULL,
             option_id varchar(16) NOT NULL,
             voter_hash char(32) NOT NULL,
+            user_id bigint(20) unsigned NOT NULL DEFAULT 0,
             created datetime NOT NULL,
             PRIMARY KEY  (id),
             UNIQUE KEY poll_voter_option (poll_id,voter_hash,option_id),
@@ -181,7 +194,9 @@ class Votes {
 		global $wpdb;
 		self::$choices = array();
 		$now           = current_time( 'mysql', true );
-		$first         = $wpdb->query( $wpdb->prepare( 'INSERT IGNORE INTO %i (poll_id, option_id, voter_hash, created) VALUES (%s, %s, %s, %s)', self::table(), $poll_id, self::BALLOT, $voter, $now ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- this plugin's own table
+		// the account of a logged-in voter, for the vote log (a visitor's address is never saved)
+		$user  = get_current_user_id();
+		$first = $wpdb->query( $wpdb->prepare( 'INSERT IGNORE INTO %i (poll_id, option_id, voter_hash, user_id, created) VALUES (%s, %s, %s, %d, %s)', self::table(), $poll_id, self::BALLOT, $voter, $user, $now ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- this plugin's own table
 		if ( 1 !== $first ) {
 			return false;
 		}
@@ -190,9 +205,10 @@ class Votes {
 				'poll_id'    => $poll_id,
 				'option_id'  => $choice,
 				'voter_hash' => $voter,
+				'user_id'    => $user,
 				'created'    => $now,
 			);
-			$wpdb->insert( self::table(), $row, array( '%s', '%s', '%s', '%s' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- this plugin's own table
+			$wpdb->insert( self::table(), $row, array( '%s', '%s', '%s', '%d', '%s' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- this plugin's own table
 		}
 		wp_cache_delete( $poll_id, self::CACHE );
 		return true;
@@ -297,6 +313,70 @@ class Votes {
 			array( '%s', '%s' )
 		);
 		wp_cache_delete( $poll_id, self::CACHE );
+	}
+
+	// votes counted elsewhere, for one answer: each is a voter of its own, so the results and the voter count both grow
+	public static function add_by_hand( $poll_id, $option_id, $count ) {
+		global $wpdb;
+		$count = max( 1, min( self::MAX_BY_HAND, (int) $count ) );
+		$now   = current_time( 'mysql', true );
+		$user  = get_current_user_id();
+		$rows  = array();
+		$args  = array();
+		for ( $i = 0; $i < $count; $i++ ) {
+			$voter = self::BY_HAND . substr( md5( wp_generate_uuid4() ), 0, 31 );
+			foreach ( array( self::BALLOT, $option_id ) as $option ) {
+				$rows[] = '(%s, %s, %s, %d, %s)';
+				array_push( $args, $poll_id, $option, $voter, $user, $now );
+			}
+		}
+		$wpdb->query( $wpdb->prepare( 'INSERT INTO %i (poll_id, option_id, voter_hash, user_id, created) VALUES ' . implode( ', ', $rows ), self::table(), ...$args ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, PluginCheck.Security.DirectDB.UnescapedDBParameter -- this plugin's own table; one placeholder group per row, passed spread
+		self::$choices = array();
+		wp_cache_delete( $poll_id, self::CACHE );
+		return $count;
+	}
+
+	// one page of the vote log, newest first: array( voter, user, created, choices )
+	public static function log( $poll_id, $page, $per_page ) {
+		global $wpdb;
+		$ballots = (array) $wpdb->get_results( $wpdb->prepare( 'SELECT voter_hash, user_id, created FROM %i WHERE poll_id = %s AND option_id = %s ORDER BY created DESC, id DESC LIMIT %d OFFSET %d', self::table(), $poll_id, self::BALLOT, $per_page, ( max( 1, $page ) - 1 ) * $per_page ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- this plugin's own table, read on the dashboard only
+		if ( ! $ballots ) {
+			return array();
+		}
+		$voters = wp_list_pluck( $ballots, 'voter_hash' );
+		$rows   = (array) $wpdb->get_results( $wpdb->prepare( 'SELECT voter_hash, option_id FROM %i WHERE poll_id = %s AND option_id != %s AND voter_hash IN (' . implode( ', ', array_fill( 0, count( $voters ), '%s' ) ) . ') ORDER BY id', self::table(), $poll_id, self::BALLOT, ...$voters ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- this plugin's own table, read on the dashboard only; one %s per voter, passed spread
+		$chosen = array();
+		foreach ( $rows as $row ) {
+			$chosen[ $row->voter_hash ][] = (string) $row->option_id;
+		}
+		$log = array();
+		foreach ( $ballots as $ballot ) {
+			$log[] = array(
+				'voter'   => $ballot->voter_hash,
+				'user'    => (int) $ballot->user_id,
+				'created' => $ballot->created,
+				'choices' => isset( $chosen[ $ballot->voter_hash ] ) ? $chosen[ $ballot->voter_hash ] : array(),
+			);
+		}
+		return $log;
+	}
+
+	// one voter's ballot: array( user, created, choices ), or null
+	public static function log_of( $poll_id, $voter ) {
+		global $wpdb;
+		$rows = (array) $wpdb->get_results( $wpdb->prepare( 'SELECT option_id, user_id, created FROM %i WHERE poll_id = %s AND voter_hash = %s ORDER BY id', self::table(), $poll_id, $voter ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- this plugin's own table, read once per email
+		if ( ! $rows ) {
+			return null;
+		}
+		return array(
+			'user'    => (int) $rows[0]->user_id,
+			'created' => $rows[0]->created,
+			'choices' => array_values( array_diff( array_map( 'strval', wp_list_pluck( $rows, 'option_id' ) ), array( self::BALLOT ) ) ),
+		);
+	}
+
+	public static function by_hand( $voter ) {
+		return 0 === strpos( (string) $voter, self::BY_HAND );
 	}
 
 	public static function reset( $poll_id ) {

@@ -45,8 +45,35 @@ $alpl_config = array(
 	'thanks'      => (string) ( $attributes['thanksText'] ?? '' ),
 	'shuffle'     => ! empty( $attributes['shuffle'] ),
 	// the countdown needs the closing time; the open/closed state still comes from the server
-	'end'         => ! empty( $attributes['countdown'] ) && $alpl['endDate'] && ALPL_Poll\Block::is_open( $alpl ) ? $alpl['endDate']->getTimestamp() : 0,
+	'end'         => ! empty( $attributes['countdown'] ) && $alpl['endDate'] && ( ALPL_Poll\Block::is_open( $alpl ) || ALPL_Poll\Block::upcoming( $alpl ) ) ? $alpl['endDate']->getTimestamp() : 0,
 );
+// a poll that opens later asks the server again at that time, and then shows its end date (the page may be cached)
+if ( ALPL_Poll\Block::upcoming( $alpl ) ) {
+	$alpl_config['start']     = $alpl['startDate']->getTimestamp();
+	$alpl_config['countdown'] = ! empty( $attributes['countdown'] );
+	$alpl_config['ends']      = $alpl['endDate'] ? ALPL_Poll\Block::date_text( $alpl['endDate'] ) : '';
+}
+// after voting: a message for each answer, and a link as a button or a page the voter is sent to
+$alpl_messages = array();
+foreach ( $alpl['options'] as $alpl_option ) {
+	$alpl_text = isset( $attributes['answerMessages'][ $alpl_option['id'] ] ) && is_string( $attributes['answerMessages'][ $alpl_option['id'] ] ) ? sanitize_textarea_field( $attributes['answerMessages'][ $alpl_option['id'] ] ) : '';
+	if ( '' !== trim( $alpl_text ) ) {
+		$alpl_messages[ $alpl_option['id'] ] = $alpl_text;
+	}
+}
+if ( $alpl_messages ) {
+	$alpl_config['messages'] = $alpl_messages;
+}
+$alpl_after = ALPL_Poll\Block::after_url( $attributes['afterUrl'] ?? '' );
+if ( '' !== $alpl_after ) {
+	$alpl_config['after'] = array(
+		'url'      => $alpl_after,
+		'text'     => sanitize_text_field( (string) ( $attributes['afterText'] ?? '' ) ),
+		// sent on by itself only to a page of this site; a link to another site stays a button
+		'redirect' => ! empty( $attributes['afterRedirect'] ) && wp_validate_redirect( $alpl_after, '' ) === $alpl_after,
+	);
+}
+
 // add-ons such as SoftIcon Poll Pro add their own settings for view.js
 $alpl_config = apply_filters( 'alpl_view_config', $alpl_config, $alpl, $attributes );
 
@@ -69,11 +96,14 @@ if ( $alpl['multiple'] ) {
 }
 
 $alpl_meta = '';
-if ( ! ALPL_Poll\Block::is_open( $alpl ) ) {
+if ( ALPL_Poll\Block::upcoming( $alpl ) ) {
+	/* translators: %s: the date and time the poll opens */
+	$alpl_meta = sprintf( __( 'Voting opens on %s.', 'softicon-poll' ), ALPL_Poll\Block::date_text( $alpl['startDate'] ) );
+} elseif ( ! ALPL_Poll\Block::is_open( $alpl ) ) {
 	$alpl_meta = __( 'This poll is closed.', 'softicon-poll' );
 } elseif ( $alpl['endDate'] ) {
 	/* translators: %s: the date and time the poll closes */
-	$alpl_meta = sprintf( __( 'Voting ends on %s.', 'softicon-poll' ), wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $alpl['endDate']->getTimestamp() ) );
+	$alpl_meta = sprintf( __( 'Voting ends on %s.', 'softicon-poll' ), ALPL_Poll\Block::date_text( $alpl['endDate'] ) );
 }
 
 $alpl_wrapper = get_block_wrapper_attributes(
@@ -126,6 +156,20 @@ $alpl_label = function ( $option, $index ) {
 				<?php endforeach; ?>
 			</div>
 		</fieldset>
+		<?php if ( ! empty( $alpl['info'] ) ) : ?>
+			<?php $alpl_req = $alpl['info']['required'] ? ' required' : ''; ?>
+			<div class="alpl_info">
+				<?php if ( $alpl['info']['name'] ) : ?>
+					<label class="alpl_info_field"><span><?php esc_html_e( 'Name', 'softicon-poll' ); ?></span><input type="text" name="alpl_name" maxlength="100" autocomplete="name"<?php echo esc_attr( $alpl_req ); ?>></label>
+				<?php endif; ?>
+				<?php if ( $alpl['info']['email'] ) : ?>
+					<label class="alpl_info_field"><span><?php esc_html_e( 'Email', 'softicon-poll' ); ?></span><input type="email" name="alpl_email" maxlength="100" autocomplete="email"<?php echo esc_attr( $alpl_req ); ?>></label>
+				<?php endif; ?>
+				<?php if ( '' !== $alpl['info']['consent'] ) : ?>
+					<label class="alpl_info_consent"><input type="checkbox" name="alpl_consent" value="1"<?php echo esc_attr( $alpl_req ); ?>> <span><?php echo esc_html( $alpl['info']['consent'] ); ?></span></label>
+				<?php endif; ?>
+			</div>
+		<?php endif; ?>
 		<div class="alpl_actions">
 			<button type="submit" class="alpl_vote wp-element-button" disabled><?php esc_html_e( 'Vote', 'softicon-poll' ); ?></button>
 			<?php if ( 'always' === $alpl['showResults'] ) : ?>

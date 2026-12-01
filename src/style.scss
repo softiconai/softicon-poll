@@ -121,8 +121,8 @@
 	}
 
 	// a font size set on the block also sizes the button, not the theme's size
-	&[class*="-font-size"] .alpl_vote,
-	&[style*="font-size"] .alpl_vote {
+	&[class*="-font-size"] :is(.alpl_vote, .alpl_after_link),
+	&[style*="font-size"] :is(.alpl_vote, .alpl_after_link) {
 		font-size: inherit;
 	}
 
@@ -131,7 +131,7 @@
 		opacity: 0.55;
 	}
 
-	&.alpl_has_accent .alpl_vote {
+	&.alpl_has_accent :is(.alpl_vote, .alpl_after_link) {
 		border-color: var(--alpl-accent-color);
 		background: var(--alpl-accent-color);
 		color: #fff;
@@ -139,12 +139,12 @@
 
 	// the button's own colors win over the accent;
 	// the colon keeps --alpl-button from matching --alpl-button-text
-	&[style*="--alpl-button:"] .alpl_vote {
+	&[style*="--alpl-button:"] :is(.alpl_vote, .alpl_after_link) {
 		border-color: var(--alpl-button);
 		background: var(--alpl-button);
 	}
 
-	&[style*="--alpl-button-text:"] .alpl_vote {
+	&[style*="--alpl-button-text:"] :is(.alpl_vote, .alpl_after_link) {
 		color: var(--alpl-button-text);
 	}
 
@@ -259,7 +259,8 @@
 		margin-top: 14px;
 		font-size: 0.875em;
 
-		&:has(.alpl_total:empty):has(.alpl_back[hidden]) {
+		// nothing to show; "Change your vote" and Pro's live sign keep it
+		&:has(.alpl_total:empty):has(.alpl_back[hidden]):not(:has(.alpl_change:not([hidden]), .alpl_live)) {
 			display: none;
 		}
 	}
@@ -275,6 +276,64 @@
 		a {
 			color: inherit;
 		}
+	}
+
+	// the voter's name and email (render.php, includes/class-contacts.php)
+	.alpl_info {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+		gap: 10px 12px;
+		margin-top: 14px;
+
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	.alpl_info_field {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		font-size: 0.875em;
+
+		input {
+			box-sizing: border-box;
+			width: 100%;
+			padding: 8px 10px;
+			border: 1px solid var(--alpl-border, rgba(0, 0, 0, 0.2));
+			border-radius: 6px;
+			background: transparent;
+			color: inherit;
+			font: inherit;
+			font-size: 1rem;
+		}
+	}
+
+	.alpl_info_consent {
+		display: flex;
+		grid-column: 1 / -1;
+		align-items: flex-start;
+		gap: 8px;
+		font-size: 0.875em;
+
+		input {
+			margin: 3px 0 0;
+			accent-color: var(--alpl-accent-color);
+		}
+	}
+
+	// the author's link after voting (view.js afterLink())
+	.alpl_after {
+		margin: 12px 0 0;
+
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	.alpl_after_link {
+		display: inline-block;
+		text-decoration: none;
 	}
 
 	.alpl_meta {
@@ -364,6 +423,46 @@
 		--alpl-option-radius: 18px;
 	}
 
+	// the "Other" answer's box, the CAPTCHA and "Change your vote" (src/voting.js)
+	.alpl_option_other {
+		flex-wrap: wrap;
+	}
+
+	.alpl_other_text {
+		flex: 1 1 160px;
+		min-width: 0;
+		margin: 0;
+		padding: 6px 10px;
+		border: 1px solid var(--alpl-line);
+		border-radius: 6px;
+		background: var(--alpl-bg, #fff);
+		color: inherit;
+		font: inherit;
+		font-size: 0.9375em;
+
+		&:focus {
+			border-color: var(--alpl-accent-color);
+			outline: 2px solid color-mix(in srgb, var(--alpl-accent-color) 30%, transparent);
+		}
+
+		&:disabled {
+			opacity: 0.55;
+		}
+	}
+
+	.alpl_captcha {
+		margin-block-start: 14px;
+
+		&.is-text {
+			font-size: 0.8125em;
+			opacity: 0.75;
+		}
+	}
+
+	.alpl_change {
+		margin-inline-start: auto;
+	}
+
 	.screen-reader-text {
 		position: absolute;
 		width: 1px;
@@ -376,3 +475,4 @@
 		border: 0;
 	}
 }
+

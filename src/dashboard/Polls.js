@@ -3,9 +3,11 @@
 import { useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { applyFilters } from '@wordpress/hooks';
-import { useApi } from './api';
+import { duplicateUrl, exportUrl, useApi } from './api';
 import Status from './Status';
 import { Code } from './Copy';
+import Written from './Written';
+import VoteLog from './VoteLog';
 
 const Empty = ( { config } ) => <div className="alpl-card alpl-polls-empty">
 	<span className="dashicons dashicons-chart-bar" aria-hidden="true" />
@@ -21,6 +23,16 @@ const State = ( { poll } ) => {
 	if ( ! poll.found ) {
 		return <span className="alpl-state is-missing">{ __( 'Not found', 'softicon-poll' ) }</span>;
 	}
+	if ( poll.opens ) {
+		return <>
+			<span className="alpl-state is-scheduled">{ __( 'Scheduled', 'softicon-poll' ) }</span>
+			<small>{ sprintf(
+				/* translators: %s: the date and time the poll opens */
+				__( 'Opens %s', 'softicon-poll' ),
+				poll.opens
+			) }</small>
+		</>;
+	}
 	return <>
 		<span className={ 'alpl-state ' + ( poll.open ? 'is-open' : 'is-closed' ) }>{ poll.open ? __( 'Open', 'softicon-poll' ) : __( 'Closed', 'softicon-poll' ) }</span>
 		{ poll.ends && <small>{ sprintf(
@@ -31,32 +43,66 @@ const State = ( { poll } ) => {
 	</>;
 };
 
-const Row = ( { poll } ) => <tr>
-	<td className="alpl-polls-question">
-		<strong>{ poll.question || <em>{ __( '(no question)', 'softicon-poll' ) }</em> }</strong>
-		{ /* links under the question, added by an add-on such as SoftIcon Poll Pro (its Analytics) */ }
-		{ applyFilters( 'alpl.dashboard.pollLinks', null, poll ) }
-	</td>
-	<td className="alpl-polls-post">
-		{ poll.post.edit ? <a href={ poll.post.edit }>{ poll.post.title }</a> : poll.post.title }
-		<small>
-			{ poll.post.type }
-			{ poll.post.status && <> · <span className="alpl-polls-status">{ poll.post.status }</span></> }
-			{ poll.post.view && <> · <a href={ poll.post.view } target="_blank" rel="noopener noreferrer">{ __( 'View', 'softicon-poll' ) }</a></> }
-		</small>
-	</td>
-	<td className="alpl-polls-state"><State poll={ poll } /></td>
-	<td className="alpl-polls-voters">{ poll.voters.toLocaleString() }</td>
-	<td className="alpl-polls-code">
-		{ poll.shortcode ? <Code text={ poll.shortcode } label={ sprintf(
-			/* translators: %s: the poll's question */
-			__( 'Copy the shortcode of %s', 'softicon-poll' ),
-			poll.question || poll.post.title
-		) } /> : <span className="alpl-muted" title={ __( 'Only polls made under Poll → All Polls have a shortcode.', 'softicon-poll' ) }>—</span> }
-	</td>
-</tr>;
+const Row = ( { poll, config, play } ) => {
+	// the vote log or the written answers, under the row
+	const [ open, setOpen ] = useState( '' );
+	const toggle = ( name ) => setOpen( open === name ? '' : name );
+	return <>
+		<tr>
+			<td className="alpl-polls-question">
+				<strong>{ poll.question || <em>{ __( '(no question)', 'softicon-poll' ) }</em> }</strong>
+				<span className="alpl-poll-links">
+					{ poll.found && <button type="button" className="alpl-poll-link" aria-expanded={ 'votes' === open } onClick={ () => toggle( 'votes' ) }>
+						<span className="dashicons dashicons-list-view" aria-hidden="true" />
+						{ 'votes' === open ? __( 'Hide votes', 'softicon-poll' ) : __( 'Votes', 'softicon-poll' ) }
+					</button> }
+					{ !! poll.voters && config.export && <a className="alpl-poll-link" href={ exportUrl( config, { poll: poll.id, type: 'votes' } ) }
+						title={ __( 'Every vote, one row per voter, as a CSV file for Excel, Numbers or Google Sheets', 'softicon-poll' ) }>
+						<span className="dashicons dashicons-download" aria-hidden="true" />
+						{ __( 'Votes CSV', 'softicon-poll' ) }
+					</a> }
+					{ !! poll.voters && config.export && <a className="alpl-poll-link" href={ exportUrl( config, { poll: poll.id, type: 'summary' } ) }
+						title={ __( 'The votes and percent of each answer, as a CSV file', 'softicon-poll' ) }>
+						<span className="dashicons dashicons-media-spreadsheet" aria-hidden="true" />
+						{ __( 'Summary CSV', 'softicon-poll' ) }
+					</a> }
+					{ poll.other && <button type="button" className="alpl-poll-link" aria-expanded={ 'written' === open } onClick={ () => toggle( 'written' ) }>
+						<span className="dashicons dashicons-format-quote" aria-hidden="true" />
+						{ 'written' === open ? __( 'Hide written answers', 'softicon-poll' ) : __( 'Written answers', 'softicon-poll' ) }
+					</button> }
+					{ poll.found && config.duplicate && <a className="alpl-poll-link" href={ duplicateUrl( config, poll.id ) }
+						title={ __( 'A new poll under All Polls with the same question, answers and settings, without the votes', 'softicon-poll' ) }>
+						<span className="dashicons dashicons-admin-page" aria-hidden="true" />
+						{ __( 'Duplicate', 'softicon-poll' ) }
+					</a> }
+					{ /* links added by an add-on such as SoftIcon Poll Pro (its Analytics) */ }
+					{ applyFilters( 'alpl.dashboard.pollLinks', null, poll ) }
+				</span>
+			</td>
+			<td className="alpl-polls-post">
+				{ poll.post.edit ? <a href={ poll.post.edit }>{ poll.post.title }</a> : poll.post.title }
+				<small>
+					{ poll.post.type }
+					{ poll.post.status && <> · <span className="alpl-polls-status">{ poll.post.status }</span></> }
+					{ poll.post.view && <> · <a href={ poll.post.view } target="_blank" rel="noopener noreferrer">{ __( 'View', 'softicon-poll' ) }</a></> }
+				</small>
+			</td>
+			<td className="alpl-polls-state"><State poll={ poll } /></td>
+			<td className="alpl-polls-voters">{ poll.voters.toLocaleString() }</td>
+			<td className="alpl-polls-code">
+				{ poll.shortcode ? <Code text={ poll.shortcode } label={ sprintf(
+					/* translators: %s: the poll's question */
+					__( 'Copy the shortcode of %s', 'softicon-poll' ),
+					poll.question || poll.post.title
+				) } /> : <span className="alpl-muted" title={ __( 'Only polls made under Poll → All Polls have a shortcode.', 'softicon-poll' ) }>—</span> }
+			</td>
+		</tr>
+		{ 'written' === open && <tr className="alpl-polls-written"><td colSpan="5"><Written pollId={ poll.id } /></td></tr> }
+		{ 'votes' === open && <tr className="alpl-polls-written"><td colSpan="5"><VoteLog pollId={ poll.id } play={ play } /></td></tr> }
+	</>;
+};
 
-const Polls = ( { config } ) => {
+const Polls = ( { config, play } ) => {
 	const { data, error, loading } = useApi( '/softicon-poll/v1/dashboard/polls' );
 	const [ query, setQuery ] = useState( '' );
 
@@ -88,6 +134,7 @@ const Polls = ( { config } ) => {
 				<span className="dashicons dashicons-search" aria-hidden="true" />
 				<input type="search" value={ query } onChange={ ( event ) => setQuery( event.target.value ) } placeholder={ __( 'Search polls', 'softicon-poll' ) } aria-label={ __( 'Search polls', 'softicon-poll' ) } />
 			</div>
+			{ config.export && <a className="alpl-btn alpl-btn-line" href={ exportUrl( config, { poll: 'all' } ) }>{ __( 'Export all (CSV)', 'softicon-poll' ) }</a> }
 			<a className="alpl-btn alpl-btn-coral" href={ config.urls.newPoll }>{ __( 'Add a poll', 'softicon-poll' ) }</a>
 		</header>
 		<div className="alpl-polls-scroll">
@@ -102,7 +149,7 @@ const Polls = ( { config } ) => {
 					</tr>
 				</thead>
 				<tbody>
-					{ found.map( ( poll ) => <Row key={ poll.id } poll={ poll } /> ) }
+					{ found.map( ( poll ) => <Row key={ poll.id } poll={ poll } config={ config } play={ play } /> ) }
 					{ ! found.length && <tr className="alpl-polls-none"><td colSpan="5">{ __( 'No poll matches your search.', 'softicon-poll' ) }</td></tr> }
 				</tbody>
 			</table>

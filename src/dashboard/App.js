@@ -29,7 +29,8 @@ const Review = ( { review } ) => {
 	</div>;
 };
 
-// the menu of a group's pages, such as Manage: each with its icon, a line about it, and a Pro badge in the free plugin
+// the menu of a group's pages, such as Manage: each with its icon, a line about it, and a Pro badge on a Pro page in the
+// free plugin
 const GroupNav = ( { group, tab, config, unlock } ) => <nav className="alpl-group-nav" aria-label={ group.label }>
 	<span className="alpl-group-title">{ group.label }</span>
 	{ group.items.map( ( item ) => {
@@ -44,7 +45,7 @@ const GroupNav = ( { group, tab, config, unlock } ) => <nav className="alpl-grou
 				<strong>
 					{ item.label }
 					{ locked && <span className="dashicons dashicons-lock alpl-tab-lock" aria-label={ __( 'Locked', 'softicon-poll' ) } /> }
-					{ ( ! config.pro || locked ) && <span className="alpl-badge">{ __( 'Pro', 'softicon-poll' ) }</span> }
+					{ item.pro && ( ! config.pro || locked ) && <span className="alpl-badge">{ __( 'Pro', 'softicon-poll' ) }</span> }
 				</strong>
 				{ item.text && <small>{ item.text }</small> }
 			</span>

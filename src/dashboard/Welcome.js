@@ -66,9 +66,15 @@ const Welcome = ( { config, play } ) => <>
 	<GettingStarted config={ config } play={ play } />
 
 	<h2 className="alpl-title" id="alpl-videos">{ __( 'Video tutorials', 'softicon-poll' ) }</h2>
+	{ /* each card starts from the problem, then the video that solves it */ }
 	<div className="alpl-grid alpl-videos">
 		{ config.videos.map( ( video ) => <VideoLink key={ video.url } className="alpl-card alpl-video" url={ video.url } title={ video.title } play={ play }>
-			<span className="dashicons dashicons-video-alt3" aria-hidden="true" />{ video.title }
+			<span className="alpl-video-thumb" aria-hidden="true"><span className="dashicons dashicons-controls-play" /></span>
+			<span className="alpl-video-text">
+				{ video.problem && <span className="alpl-video-problem">{ video.problem }</span> }
+				<strong>{ video.title }</strong>
+				{ video.length && <small>{ video.length }</small> }
+			</span>
 		</VideoLink> ) }
 	</div>
 </>;

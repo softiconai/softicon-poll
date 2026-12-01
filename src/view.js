@@ -1,21 +1,52 @@
 import { __, sprintf } from '@wordpress/i18n';
 import { resultRows, totalText } from './utils/functions';
+// the "Other" box, the CAPTCHA and "Change your vote", through the events below
+import './voting';
 
-// a REST path under the plugin's namespace, for pretty and plain (?rest_route=) permalinks
-// "Voting ends in 3 hours" in the page's language, rounded up so the last second says "in 1 second";
-// empty when the browser has no Intl.RelativeTimeFormat, the server's date then stays
-const countdownText = ( left ) => {
+// "Voting ends in 3 hours" (or "Voting opens in 3 hours") in the page's language, rounded up so the last second says
+// "in 1 second"; empty when the browser has no Intl.RelativeTimeFormat, the server's date then stays
+const countdownText = ( left, opens = false ) => {
 	const units = [ [ 'day', 86400000 ], [ 'hour', 3600000 ], [ 'minute', 60000 ], [ 'second', 1000 ] ];
 	const [ unit, size ] = units.find( ( [ , ms ] ) => left >= ms ) || units[ 3 ];
 	try {
 		const when = new Intl.RelativeTimeFormat( document.documentElement.lang || undefined, { numeric: 'always' } ).format( Math.max( 1, Math.ceil( left / size ) ), unit );
-		/* translators: %s: how long until the poll closes, like "in 3 hours" */
-		return sprintf( __( 'Voting ends %s.', 'softicon-poll' ), when );
+		if ( opens ) {
+			return sprintf(
+				/* translators: %s: how long until the poll opens, like "in 3 hours" */
+				__( 'Voting opens %s.', 'softicon-poll' ),
+				when
+			);
+		}
+		return sprintf(
+			/* translators: %s: how long until the poll closes, like "in 3 hours" */
+			__( 'Voting ends %s.', 'softicon-poll' ),
+			when
+		);
 	} catch ( e ) {
 		return '';
 	}
 };
 
+// the line under a poll once it has opened: its end date, or nothing (the page may be cached from before it opened)
+const openedText = ( config ) => {
+	if ( ! config.ends ) {
+		return '';
+	}
+	/* translators: %s: the date and time the poll closes */
+	return sprintf( __( 'Voting ends on %s.', 'softicon-poll' ), config.ends );
+};
+
+// a link of the author's, only http(s) (the server checks it too); empty when it is anything else
+const safeUrl = ( value ) => {
+	try {
+		const url = new URL( value || '', window.location.href );
+		return value && [ 'http:', 'https:' ].includes( url.protocol ) ? url.toString() : '';
+	} catch ( e ) {
+		return '';
+	}
+};
+
+// a REST path under the plugin's namespace, for pretty and plain (?rest_route=) permalinks
 const endpoint = ( api, path, params = {} ) => {
 	const url = new URL( api, window.location.href );
 	const route = url.searchParams.get( 'rest_route' );
@@ -158,14 +189,32 @@ class Poll {
 		this.showButton?.addEventListener( 'click', () => this.showResults( true ) );
 		this.backButton?.addEventListener( 'click', () => this.showForm() );
 		this.load();
-		if ( this.config.end * 1000 > Date.now() ) {
+		if ( this.config.end * 1000 > Date.now() || this.config.start * 1000 > Date.now() ) {
 			this.tick();
 			this.timer = setInterval( () => this.tick(), 1000 );
 		}
 	}
 
-	// "Voting ends in 3 hours", in the page's language; at the end the server says whether the poll closed
+	// "Voting ends in 3 hours", in the page's language; at the end the server says whether the poll closed.
+	// Before a start date: "Voting opens in 3 hours" with the countdown on, and at the start the server is asked again.
 	tick() {
+		const start = ( this.config.start || 0 ) * 1000;
+		if ( start ) {
+			if ( start > Date.now() ) {
+				const text = this.config.countdown ? countdownText( start - Date.now(), true ) : '';
+				if ( text ) {
+					this.meta( text );
+				}
+				return;
+			}
+			this.config.start = 0;
+			this.meta( openedText( this.config ) );
+			setTimeout( () => this.load(), 1500 );
+			if ( ! ( this.config.end * 1000 > Date.now() ) ) {
+				this.stopTimer();
+			}
+			return;
+		}
 		const left = ( this.config.end * 1000 ) - Date.now();
 		if ( left <= 0 ) {
 			this.stopTimer();
@@ -198,7 +247,26 @@ class Poll {
 
 	apply( state ) {
 		this.applyState( state );
+		this.afterLink( state.voted );
 		this.emit( 'alpl:state', { state } );
+	}
+
+	// the author's link for voters, as a button under the poll (config.after; the server allows http(s) only)
+	afterLink( show ) {
+		const after = this.config.after;
+		const url = safeUrl( after?.url );
+		let wrap = this.el.querySelector( ':scope > .alpl_after' );
+		if ( ! url || ( ! show && ! wrap ) ) {
+			return;
+		}
+		if ( ! wrap ) {
+			const doc = this.el.ownerDocument;
+			const link = Object.assign( doc.createElement( 'a' ), { className: 'alpl_after_link wp-element-button', href: url, textContent: ( after.text || '' ).trim() || __( 'Continue', 'softicon-poll' ) } );
+			wrap = Object.assign( doc.createElement( 'p' ), { className: 'alpl_after' } );
+			wrap.append( link );
+			this.message.after( wrap );
+		}
+		wrap.hidden = ! show;
 	}
 
 	applyState( state ) {
@@ -207,7 +275,13 @@ class Poll {
 			input.checked = state.choices.includes( input.value );
 		} );
 
-		if ( ! state.open ) {
+		if ( state.opens ) {
+			// the countdown to the start writes its own line
+			if ( ! this.config.countdown || ! this.timer ) {
+				/* translators: %s: the date and time the poll opens */
+				this.meta( sprintf( __( 'Voting opens on %s.', 'softicon-poll' ), state.opens ) );
+			}
+		} else if ( ! state.open ) {
 			this.stopTimer();
 			this.meta( __( 'This poll is closed.', 'softicon-poll' ) );
 		}
@@ -317,9 +391,10 @@ class Poll {
 		}
 	}
 
-	// the author's own thank-you text, or the default one
+	// the message the author wrote for one of the voter's answers, else the thank-you text, else the default one
 	thanks( later = false ) {
-		const own = ( this.config.thanks || '' ).trim();
+		const messages = this.config.messages || {};
+		const own = ( ( this.state?.choices || [] ).map( ( id ) => messages[ id ] ).find( Boolean ) || this.config.thanks || '' ).trim();
 		if ( ! own ) {
 			return later ? __( 'Thanks for voting! The results will be shown when the poll closes.', 'softicon-poll' ) : __( 'Thanks for voting!', 'softicon-poll' );
 		}
@@ -376,6 +451,11 @@ class Poll {
 				if ( data.results ) {
 					this.say( data.message || this.thanks(), '', this.summary() );
 				}
+				// the author sends voters on to a page of theirs, a moment after the thank-you
+				const next = this.config.after?.redirect && safeUrl( this.config.after.url );
+				if ( next ) {
+					setTimeout( () => window.location.assign( next ), 1500 );
+				}
 			} else if ( data.data?.state ) {
 				this.apply( data.data.state );
 				this.say( data.message );
@@ -402,8 +482,13 @@ class Poll {
 		this.message.replaceChildren( ...nodes );
 	}
 
+	// the line under the poll; empty text removes it
 	meta( text ) {
 		let meta = this.el.querySelector( ':scope > .alpl_meta' );
+		if ( ! text ) {
+			meta?.remove();
+			return;
+		}
 		if ( ! meta ) {
 			meta = Object.assign( this.el.ownerDocument.createElement( 'p' ), { className: 'alpl_meta' } );
 			this.el.append( meta );
@@ -443,7 +528,18 @@ const prepare = ( el ) => {
 	// the countdown's first text, so the date does not show first and then change
 	const meta = el.querySelector( ':scope > .alpl_meta' );
 	const left = ( ( config.end || 0 ) * 1000 ) - Date.now();
-	if ( meta && left > 0 ) {
+	const opens = ( ( config.start || 0 ) * 1000 ) - Date.now();
+	if ( meta && config.start && opens <= 0 ) {
+		// cached from before the start: it is open now
+		const text = openedText( config );
+		if ( text ) {
+			meta.textContent = left > 0 ? countdownText( left ) || text : text;
+		} else {
+			meta.remove();
+		}
+	} else if ( meta && opens > 0 ) {
+		meta.textContent = ( config.countdown && countdownText( opens, true ) ) || meta.textContent;
+	} else if ( meta && left > 0 ) {
 		meta.textContent = countdownText( left ) || meta.textContent;
 	}
 	const text = ( config.vote || '' ).trim();

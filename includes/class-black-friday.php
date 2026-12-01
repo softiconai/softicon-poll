@@ -37,7 +37,7 @@ class Black_Friday {
 	}
 
 	private static function items() {
-		return array( __('Analytics', 'softicon-poll'), __('CSV export', 'softicon-poll'), __('Live results', 'softicon-poll'), __('QR code voting', 'softicon-poll') );
+		return array( __('Analytics', 'softicon-poll'), __('Live results', 'softicon-poll'), __('QR code voting', 'softicon-poll'), __('Presentation mode', 'softicon-poll') );
 	}
 
 	private static function show() {

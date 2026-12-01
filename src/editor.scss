@@ -12,6 +12,14 @@
 	color: #b32d2e;
 }
 
+// "Only these roles vote", two columns of boxes
+.alplRoles {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 8px 12px;
+	margin-top: 8px;
+}
+
 // a field's buttons and hints, kept close together
 .alplStack {
 	display: flex;
@@ -240,4 +248,10 @@
 	color: #3c434a;
 	font-size: 12px;
 	font-weight: 500;
+}
+
+// "Watch how it works" under a panel's intro (src/utils/videos.js)
+.alplWatch {
+	margin-top: -4px;
+	font-weight: 600;
 }

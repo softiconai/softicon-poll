@@ -151,10 +151,16 @@ class Dashboard {
 	}
 
 	// the videos; a click plays one in a popup on the dashboard
+	// the video tutorials, newest first: each starts from a problem people have (the Welcome tab's cards, the first one
+	// at the top); the editor, the Polls tab and Settings link the ones about their own settings (src/utils/videos.js)
 	public static function videos() {
 		return array(
-			'https://www.youtube.com/watch?v=rA7Lb3rCvKo' => __( 'SoftIcon Poll in 30 seconds', 'softicon-poll' ),
-			'https://www.youtube.com/watch?v=xaLxre2veIs' => __( 'Members-only polls: only logged-in users can vote', 'softicon-poll' ),
+			array( 'https://www.youtube.com/watch?v=Q7-Jl0FcUY4', __( 'What SoftIcon Poll 1.3 can do', 'softicon-poll' ), __( 'Getting votes, but nothing more?', 'softicon-poll' ), '0:56' ),
+			array( 'https://www.youtube.com/watch?v=Mrano8spLEA', __( 'Turn votes into leads with Mailchimp', 'softicon-poll' ), __( 'Voters vote, then leave?', 'softicon-poll' ), '0:47' ),
+			array( 'https://www.youtube.com/watch?v=FnhJpwEjiB4', __( 'Delete fake votes with the vote log', 'softicon-poll' ), __( 'A fake or test vote in your results?', 'softicon-poll' ), '0:41' ),
+			array( 'https://www.youtube.com/watch?v=SFusD0psGSQ', __( 'Schedule polls and get votes by email', 'softicon-poll' ), __( 'Opening and checking polls by hand?', 'softicon-poll' ), '0:45' ),
+			array( 'https://www.youtube.com/watch?v=rA7Lb3rCvKo', __( 'SoftIcon Poll in 30 seconds', 'softicon-poll' ), __( 'New to SoftIcon Poll?', 'softicon-poll' ), '0:31' ),
+			array( 'https://www.youtube.com/watch?v=xaLxre2veIs', __( 'Members-only polls: only logged-in users can vote', 'softicon-poll' ), __( 'Only your members should vote?', 'softicon-poll' ), '0:33' ),
 		);
 	}
 
@@ -228,9 +234,10 @@ class Dashboard {
 			'welcome' => __( 'Welcome', 'softicon-poll' ),
 			'polls'   => __( 'Polls', 'softicon-poll' ),
 		);
-		// the Pro pages, under Manage (self::groups()); the free plugin shows what each one does, Pro adds the real ones
-		if ( ! self::is_pro() ) {
-			foreach ( self::groups()[0]['items'] as $item ) {
+		// the pages under Manage (self::groups()): Settings is in both, the free plugin shows what each Pro page does and
+		// Pro adds the real ones
+		foreach ( self::groups()[0]['items'] as $item ) {
+			if ( empty( $item['pro'] ) || ! self::is_pro() ) {
 				$tabs[ $item['key'] ] = $item['label'];
 			}
 		}
@@ -242,14 +249,15 @@ class Dashboard {
 		return apply_filters( 'alpl_dashboard_tabs', $tabs );
 	}
 
-	// the Pro pages show as one Manage tab with its own menu (src/dashboard/App.js), in the free plugin and in Pro
+	// the Manage pages show as one tab with its own menu (src/dashboard/App.js), in the free plugin and in Pro
 	public static function groups() {
-		$item = function ( $key, $icon, $label, $text ) {
+		$item = function ( $key, $icon, $label, $text, $pro = false ) {
 			return array(
 				'key'   => $key,
 				'icon'  => $icon,
 				'label' => $label,
 				'text'  => $text,
+				'pro'   => $pro,
 			);
 		};
 		return array(
@@ -257,8 +265,8 @@ class Dashboard {
 				'key'   => 'manage',
 				'label' => __( 'Manage', 'softicon-poll' ),
 				'items' => array(
-					$item( 'analytics', 'chart-area', __( 'Analytics', 'softicon-poll' ), __( 'Votes, answers and exports', 'softicon-poll' ) ),
-					$item( 'settings', 'shield', __( 'Settings', 'softicon-poll' ), __( 'CAPTCHA for your polls', 'softicon-poll' ) ),
+					$item( 'analytics', 'chart-area', __( 'Analytics', 'softicon-poll' ), __( 'Votes over time, by period', 'softicon-poll' ), true ),
+					$item( 'settings', 'admin-generic', __( 'Settings', 'softicon-poll' ), __( 'CAPTCHA, email and Mailchimp', 'softicon-poll' ) ),
 				),
 			),
 		);
@@ -280,10 +288,12 @@ class Dashboard {
 			);
 		}
 		$videos = array();
-		foreach ( self::videos() as $url => $title ) {
+		foreach ( self::videos() as $video ) {
 			$videos[] = array(
-				'url'   => $url,
-				'title' => $title,
+				'url'     => $video[0],
+				'title'   => $video[1],
+				'problem' => $video[2],
+				'length'  => $video[3],
 			);
 		}
 		$config = array(
@@ -425,7 +435,9 @@ class Dashboard {
 				'found'     => (bool) $settings,
 				'open'      => $open,
 				// the end date in the site's own format, while the poll is still open
-				'ends'      => $open && $settings['endDate'] ? wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $settings['endDate']->getTimestamp() ) : '',
+				'ends'      => $open && $settings['endDate'] ? Block::date_text( $settings['endDate'] ) : '',
+				// it opens later, at its start date
+				'opens'     => $settings && Block::upcoming( $settings ) ? Block::date_text( $settings['startDate'] ) : '',
 				'voters'    => isset( $voters[ $id ] ) ? $voters[ $id ] : 0,
 				'post'      => array(
 					'id'     => (int) $post->ID,
@@ -435,6 +447,8 @@ class Dashboard {
 					'edit'   => (string) get_edit_post_link( $post->ID, 'raw' ),
 					'view'   => is_post_publicly_viewable( $post ) ? (string) get_permalink( $post ) : '',
 				),
+				// it has the "Other" answer, so its written answers can be read
+				'other'     => $settings && ! empty( $settings['other'] ),
 				// a poll made under Poll → All Polls has a shortcode, a poll in a page or post does not
 				'shortcode' => Shortcode::TYPE === $post->post_type ? Shortcode::code( $post->ID ) : '',
 			);

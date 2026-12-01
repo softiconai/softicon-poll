@@ -385,20 +385,70 @@
 .alpl-video {
 	display: flex;
 	align-items: center;
-	gap: 10px;
+	gap: 14px;
 	color: #1d2327;
+	text-decoration: none;
+}
+
+/* the problem, then the video's name and length */
+.alpl-video-thumb {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 52px;
+	height: 52px;
+	border-radius: 12px;
+	background: linear-gradient(135deg, #fb923c, #e11d48);
+}
+
+.alpl-video-thumb .dashicons {
+	color: #fff;
+	font-size: 26px;
+	width: 26px;
+	height: 26px;
+}
+
+.alpl-video-text {
+	display: grid;
+	gap: 2px;
+}
+
+.alpl-video-problem {
+	color: var(--alpl-rose);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.alpl-video-text strong {
+	font-weight: 600;
+}
+
+.alpl-video-text small {
+	color: var(--alpl-muted);
+}
+
+/* a "Watch how it works" link beside a setting (src/utils/videos.js) */
+.alpl-watch {
+	display: inline;
+	white-space: nowrap;
+	color: var(--alpl-rose);
+	font-size: 13px;
 	font-weight: 600;
 	text-decoration: none;
+}
+
+.alpl-watch .dashicons {
+	margin-inline-end: 3px;
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+	vertical-align: -4px;
 }
 
 .alpl-video:hover,
 .alpl-video:focus {
 	border-color: var(--alpl-rose);
 	color: var(--alpl-rose);
-}
-
-.alpl-video .dashicons {
-	color: #dc2626;
 }
 
 @media (max-width: 782px) {
@@ -1014,6 +1064,11 @@
 .alpl-state.is-missing {
 	background: #fef3c7;
 	color: #92400e;
+}
+
+.alpl-state.is-scheduled {
+	background: #e0f2fe;
+	color: #075985;
 }
 
 .alpl-muted {
@@ -2294,13 +2349,6 @@
 	font-weight: 600;
 }
 
-.alpl-try-input {
-	min-width: 240px;
-	min-height: 36px;
-	border-color: var(--alpl-line);
-	border-radius: 8px;
-}
-
 .alpl-try-locked {
 	display: inline-flex;
 	align-items: center;
@@ -2336,11 +2384,6 @@
 @media (max-width: 600px) {
 	.alpl-try-body {
 		overflow-x: auto;
-	}
-
-	.alpl-try-input {
-		min-width: 0;
-		width: 100%;
 	}
 }
 
@@ -2499,28 +2542,6 @@
 	background: var(--alpl-rose);
 }
 
-.alpl-try-note {
-	margin: 8px 0 14px;
-	color: #646970;
-}
-
-.alpl-try-keys {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 14px;
-	max-width: 640px;
-}
-
-.alpl-try-keys .alpl-try-input {
-	width: 100%;
-}
-
-@media (max-width: 600px) {
-	.alpl-try-keys {
-		grid-template-columns: minmax(0, 1fr);
-	}
-}
-
 .alpl-group-nav strong .alpl-badge {
 	margin-left: 4px;
 	font-size: 9px;
@@ -2529,4 +2550,280 @@
 .alpl-try-body > .alpl-try-label {
 	display: block;
 	margin-bottom: 8px;
+}
+
+/* the Polls tab's links under a question: CSV, written answers, and Pro's Analytics */
+.alpl-poll-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	margin-top: 4px;
+	color: var(--alpl-rose);
+	font-size: 12px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.alpl-poll-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 14px;
+}
+
+button.alpl-poll-link {
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: pointer;
+}
+
+.alpl-poll-link .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+}
+
+.alpl-poll-link:hover {
+	color: var(--alpl-rose-dark);
+	text-decoration: underline;
+}
+
+.alpl-card-note {
+	color: var(--alpl-muted);
+	font-size: 12px;
+}
+
+.alpl-pro-title,
+.alpl-card-title {
+	margin: 0;
+}
+
+/* written "Other" answers */
+.alpl-written-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 4px 12px;
+	margin-bottom: 12px;
+}
+
+.alpl-written-list {
+	display: grid;
+	gap: 0;
+	margin: 0;
+}
+
+.alpl-written-list li {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 2px 16px;
+	margin: 0;
+	padding: 12px 0;
+	border-top: 1px solid #f0f0f1;
+}
+
+.alpl-written-text {
+	margin: 0;
+	color: #1d2327;
+	overflow-wrap: anywhere;
+}
+
+.alpl-written-when {
+	grid-row: 2;
+	color: var(--alpl-muted);
+}
+
+.alpl-written-delete {
+	grid-row: 1 / span 2;
+	grid-column: 2;
+	align-self: center;
+	color: #b32d2e;
+}
+
+.alpl-written-pages {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	margin-top: 12px;
+}
+
+/* the vote log under a poll (src/dashboard/VoteLog.js) */
+.alpl-log-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 13px;
+}
+
+.alpl-log-table th,
+.alpl-log-table td {
+	padding: 9px 10px 9px 0;
+	border-top: 1px solid #f0f0f1;
+	text-align: start;
+	vertical-align: top;
+}
+
+.alpl-log-table th {
+	border-top: 0;
+	color: var(--alpl-muted);
+	font-weight: 600;
+}
+
+.alpl-log-when {
+	white-space: nowrap;
+	color: var(--alpl-muted);
+}
+
+.alpl-log-written,
+.alpl-log-contact {
+	display: block;
+	color: var(--alpl-muted);
+	overflow-wrap: anywhere;
+}
+
+.alpl-log-code,
+.alpl-log-hand {
+	color: var(--alpl-muted);
+}
+
+.alpl-log-actions {
+	text-align: end;
+}
+
+.alpl-log-actions .alpl-written-delete {
+	white-space: nowrap;
+}
+
+.alpl-log-add {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 10px;
+	margin-top: 16px;
+	padding-top: 14px;
+	border-top: 1px solid var(--alpl-line);
+}
+
+.alpl-log-add .alpl-card-note {
+	flex-basis: 100%;
+	order: 1;
+}
+
+.alpl-log-add select,
+.alpl-log-add input,
+.alpl-log-add .alpl-btn,
+.alpl-log-add [role] {
+	order: 2;
+}
+
+.alpl-log-add input {
+	width: 90px;
+}
+
+/* the Settings tab */
+.alpl-settings {
+	display: grid;
+	gap: 20px;
+}
+
+.alpl-settings-card {
+	display: grid;
+	gap: 16px;
+	max-width: 760px;
+}
+
+.alpl-providers {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.alpl-provider {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 4px 8px;
+	align-content: start;
+	padding: 12px;
+	border: 1px solid var(--alpl-line);
+	border-radius: 10px;
+	cursor: pointer;
+}
+
+.alpl-provider.is-active {
+	border-color: var(--alpl-rose);
+	background: var(--alpl-tint);
+}
+
+.alpl-provider input {
+	margin: 2px 0 0;
+}
+
+.alpl-provider-note {
+	grid-column: 2;
+	color: var(--alpl-muted);
+}
+
+.alpl-keys {
+	display: grid;
+	gap: 6px;
+	max-width: 480px;
+}
+
+.alpl-keys-link {
+	margin: 0 0 6px;
+}
+
+.alpl-keys label {
+	margin-top: 6px;
+	font-weight: 600;
+}
+
+.alpl-keys-anchor {
+	color: var(--alpl-rose);
+}
+
+/* a hint under a field of a settings card */
+.alpl-field-note {
+	color: var(--alpl-muted);
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.alpl-settings-foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+}
+
+.alpl-settings-foot .alpl-btn:disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+
+.alpl-saved {
+	color: #007017;
+}
+
+.alpl-error {
+	color: #b32d2e;
+}
+
+.alpl-check {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	margin-top: 6px;
+}
+
+.alpl-check input {
+	margin: 2px 0 0;
+}
+
+.alpl-settings-card > .alpl-error {
+	margin: 0;
 }

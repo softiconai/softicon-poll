@@ -18,16 +18,32 @@ class Block {
 		add_action( 'enqueue_block_editor_assets', array( $this, 'editor_info' ) );
 	}
 
-	// only in the block editor: whether Pro is active, and where its Pricing page is (for the Pro notices)
+	// only in the block editor: whether Pro is active, where its Pricing page is (for the Pro notices), the user roles
+	// for "Only these roles vote", and whether a CAPTCHA service and a Mailchimp audience are set up
 	public function editor_info() {
 		// the dashboard is for admins; other editors see the notices without a link
-		$admin  = current_user_can( 'manage_options' );
+		$admin = current_user_can( 'manage_options' );
+		$roles = array();
+		foreach ( wp_roles()->get_names() as $key => $name ) {
+			$roles[] = array(
+				'value' => $key,
+				'label' => translate_user_role( $name ),
+			);
+		}
 		$editor = 'window.alplEditor = ' . wp_json_encode(
 			array(
-				'pro'     => Dashboard::is_pro(),
-				'locked'  => Dashboard::locked(),
-				'pricing' => $admin ? Dashboard::url( 'pricing' ) : '',
-				'compare' => $admin ? Dashboard::url( 'compare' ) : '',
+				'pro'       => Dashboard::is_pro(),
+				'locked'    => Dashboard::locked(),
+				'pricing'   => $admin ? Dashboard::url( 'pricing' ) : '',
+				'compare'   => $admin ? Dashboard::url( 'compare' ) : '',
+				'roles'     => $roles,
+				'captcha'   => '' !== Captcha::provider(),
+				// a Mailchimp audience is set up under Manage → Settings
+				'mailchimp' => '' !== Contacts::mailchimp_options()['list'],
+				// where "Email me each vote" writes to
+				// admins only: other editors see "the site's admin email"
+				'emailTo'   => $admin ? implode( ', ', Notify::recipients() ) : '',
+				'settings'  => $admin ? Dashboard::url( 'settings' ) : '',
 			)
 		) . ';';
 		wp_add_inline_script( generate_block_asset_handle( self::NAME, 'editorScript' ), $editor, 'before' );
@@ -191,6 +207,7 @@ class Block {
 			'showTotal'   => ! isset( $attributes['showTotal'] ) || (bool) $attributes['showTotal'],
 			'animate'     => ! isset( $attributes['animateBars'] ) || (bool) $attributes['animateBars'],
 			'closed'      => ! empty( $attributes['closed'] ),
+			'startDate'   => isset( $attributes['startDate'] ) ? self::end_date( $attributes['startDate'] ) : null,
 			'endDate'     => isset( $attributes['endDate'] ) ? self::end_date( $attributes['endDate'] ) : null,
 			'loginOnly'   => ! empty( $attributes['loginOnly'] ),
 		);
@@ -226,7 +243,7 @@ class Block {
 		return preg_match( '/^[a-z0-9]{1,16}$/', $value ) ? $value : '';
 	}
 
-	// the editor saves the site's local time without a zone, e.g. 2026-11-01T18:00:00
+	// the editor saves the site's local time without a zone, e.g. 2026-11-01T18:00:00 (the start date too)
 	public static function end_date( $value ) {
 		if ( ! is_string( $value ) || '' === trim( $value ) ) {
 			return null;
@@ -235,10 +252,26 @@ class Block {
 		return $date ? $date : null;
 	}
 
-	// closed by hand or past the end date; an add-on may close it for its own reasons (alpl_is_open)
+	// closed by hand, not started yet or past the end date; an add-on may close it for its own reasons (alpl_is_open)
 	public static function is_open( $settings ) {
-		$open = ! $settings['closed'] && ( ! $settings['endDate'] || $settings['endDate']->getTimestamp() > time() );
+		$open = ! $settings['closed'] && ! self::upcoming( $settings ) && ( ! $settings['endDate'] || $settings['endDate']->getTimestamp() > time() );
 		return (bool) apply_filters( 'alpl_is_open', $open, $settings );
+	}
+
+	// it opens by itself at its start date: until then nobody votes and nobody sees results (it has none)
+	public static function upcoming( $settings ) {
+		return ! $settings['closed'] && ! empty( $settings['startDate'] ) && $settings['startDate']->getTimestamp() > time();
+	}
+
+	// the link after voting: a web address or a path on this site, never javascript: or data:
+	public static function after_url( $value ) {
+		$value = is_string( $value ) ? trim( $value ) : '';
+		return '' === $value ? '' : esc_url_raw( $value, array( 'http', 'https' ) );
+	}
+
+	// "Voting opens on 1 December 2026 at 10:00" in the site's date and time format
+	public static function date_text( $date ) {
+		return wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $date->getTimestamp() );
 	}
 
 	// hex or a preset var(); WordPress drops rgb() from a block's style attribute, so rgb(a) becomes hex.
