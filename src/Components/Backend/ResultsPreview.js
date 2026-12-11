@@ -1,14 +1,36 @@
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { RichText } from '@wordpress/block-editor';
 import { useEffect, useState } from '@wordpress/element';
 import { applyFilters } from '@wordpress/hooks';
-import { hasText, resultRows, totalText } from '../../utils/functions';
+import { isFilled, resultRows, totalText, safeColor } from '../../utils/functions';
+import { typedOptions } from '../../utils/types';
+
+// a rating's average, like voting.js shows it
+const average = ( counts ) => {
+	let sum = 0;
+	let votes = 0;
+	Object.entries( counts ).forEach( ( [ id, count ] ) => {
+		sum += parseInt( id.slice( 1 ), 10 ) * count;
+		votes += count;
+	} );
+	return votes ? sprintf(
+		/* translators: 1: the average rating, like 4.2, 2: the highest rating, like 5 */
+		__( '%1$s out of %2$s', 'softicon-poll' ),
+		Math.round( ( sum / votes ) * 10 ) / 10,
+		Object.keys( counts ).length
+	) : '';
+};
 
 // the results as visitors see them; made-up numbers while the poll has no votes, so colors can be tried
 const ResultsPreview = ( { attributes, results } ) => {
 	const { multiple, resultsFormat, showTotal, sortResults } = attributes;
 	// blank answers are left out on the page too
-	let options = attributes.options.filter( ( option ) => hasText( option.text ) || option.image?.url );
+	const typed = typedOptions( attributes );
+	// a rating lists the highest first
+	let options = typed || attributes.options.filter( isFilled );
+	if ( 'rating' === attributes.pollType && typed ) {
+		options = [ ...typed ].reverse();
+	}
 	const real = !! results?.voters;
 
 	const counts = {};
@@ -31,12 +53,17 @@ const ResultsPreview = ( { attributes, results } ) => {
 
 	const preview = <div className="alpl_results">
 		{ ! real && <p className="alplNotice">{ __( 'Sample results, this poll has no votes yet.', 'softicon-poll' ) }</p> }
+		{ 'rating' === attributes.pollType && <p className="alpl_average">{ average( counts ) }</p> }
 		<ul className="alpl_rows">
-			{ options.map( ( option ) => <li key={ option.id } className={ 'alpl_row' + ( rows[ option.id ].top ? ' is-top' : '' ) } style={ { '--alpl-percent': ( grown ? rows[ option.id ].percent : 0 ) + '%' } }>
+			{ options.map( ( option ) => <li key={ option.id } className={ 'alpl_row' + ( rows[ option.id ].top ? ' is-top' : '' ) } style={ { '--alpl-percent': ( grown ? rows[ option.id ].percent : 0 ) + '%', '--alpl-row-color': safeColor( option.color ) } }>
 				<span className="alpl_row_head">
 					<span className="alpl_row_label">
+						{ option.icon && <span className="alpl_icon" aria-hidden="true">{ option.icon }</span> }
+						{ option.short && <span className="alpl_short" aria-hidden="true">{ option.short }</span> }
 						{ option.image?.url && <img className="alpl_image" src={ option.image.url } alt="" /> }
-						<RichText.Content tagName="span" className="alpl_text" value={ option.text } />
+						{ option.icon
+							? <span className={ 'alpl_text' + ( option.short ? ' screen-reader-text' : '' ) }>{ option.text }</span>
+							: <RichText.Content tagName="span" className="alpl_text" value={ option.text } /> }
 					</span>
 					<span className="alpl_row_value">{ rows[ option.id ].value }</span>
 				</span>

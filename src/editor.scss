@@ -118,6 +118,38 @@
 		opacity: 1;
 	}
 
+	// the answer's video or sound and link, under its text (AnswerTools.js)
+	.alplAnswerChips {
+		display: flex;
+		flex: 1 1 100%;
+		flex-wrap: wrap;
+		grid-column: 1 / -1;
+		gap: 6px;
+	}
+
+	.alplChip {
+		max-width: 100%;
+		overflow: hidden;
+		padding: 2px 8px;
+		border-radius: 99px;
+		background: color-mix(in srgb, currentcolor 8%, transparent);
+		font-size: 12px;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.alplAnswer:has(.alplAnswerChips) {
+		flex-wrap: wrap;
+	}
+
+	.alplColorDot {
+		display: block;
+		width: 16px;
+		height: 16px;
+		border: 1px solid rgba(0, 0, 0, 0.2);
+		border-radius: 50%;
+	}
+
 	.alplAdd {
 		margin-top: 10px;
 	}
@@ -254,4 +286,51 @@
 .alplWatch {
 	margin-top: -4px;
 	font-weight: 600;
+}
+
+// the popovers of an answer's tools (AnswerTools.js), outside the block
+.alplAnswerPopover {
+	display: grid;
+	gap: 12px;
+	width: 280px;
+	padding: 16px;
+
+	.alplAnswerPopoverTitle {
+		margin: 0;
+		font-weight: 600;
+	}
+
+	.alplHelp {
+		margin: 0;
+		color: #757575;
+		font-size: 12px;
+	}
+
+	.alplWarn {
+		color: #b32d2e;
+	}
+
+	.alplStack {
+		display: grid;
+		gap: 8px;
+	}
+
+	.alplButtons {
+		display: flex;
+		gap: 8px;
+	}
+}
+
+// one of the author's own voter fields (InfoFields.js)
+.alplFieldCard {
+	display: grid;
+	gap: 8px;
+	padding: 10px;
+	border: 1px solid #e0e0e0;
+	border-radius: 4px;
+}
+
+.alplSpread {
+	align-items: center;
+	justify-content: space-between;
 }

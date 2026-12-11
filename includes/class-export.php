@@ -199,16 +199,22 @@ class Export {
 		}
 		// the name and email voters gave (includes/class-contacts.php), and the account of a logged-in voter
 		$contacts = ! empty( $info['settings']['info'] ) ? Contacts::of( $poll_id ) : null;
+		// the author's own fields, one column each by their label now
+		$labels = null !== $contacts ? wp_list_pluck( $info['settings']['info']['fields'], 'label' ) : array();
 		if ( null !== $contacts ) {
 			$head[] = __( 'Name', 'softicon-poll' );
 			$head[] = __( 'Email', 'softicon-poll' );
+			$head   = array_merge( $head, $labels );
 		}
+		// an add-on's own columns, such as SoftIcon Poll Pro's reasons: label => array( voter => value )
+		$extra  = (array) apply_filters( 'alpl_export_extra', array(), $poll_id, $info, $period );
+		$head   = array_merge( $head, array_keys( $extra ) );
 		$head[] = __( 'Account', 'softicon-poll' );
 		$users  = array();
 		self::put( $out, $head );
 
 		$format = get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
-		$flush  = function ( $group ) use ( $out, $texts, $removed, $format, $written, $contacts, &$users ) {
+		$flush  = function ( $group ) use ( $out, $texts, $removed, $format, $written, $contacts, $labels, $extra, &$users ) {
 			if ( ! $group ) {
 				return;
 			}
@@ -224,6 +230,13 @@ class Export {
 			if ( null !== $contacts ) {
 				$row[] = isset( $contacts[ $group['voter'] ] ) ? $contacts[ $group['voter'] ]['name'] : '';
 				$row[] = isset( $contacts[ $group['voter'] ] ) ? $contacts[ $group['voter'] ]['email'] : '';
+				$given = isset( $contacts[ $group['voter'] ] ) ? array_column( $contacts[ $group['voter'] ]['fields'], 1, 0 ) : array();
+				foreach ( $labels as $label ) {
+					$row[] = isset( $given[ $label ] ) ? $given[ $label ] : '';
+				}
+			}
+			foreach ( $extra as $values ) {
+				$row[] = isset( $values[ $group['voter'] ] ) ? $values[ $group['voter'] ] : '';
 			}
 			if ( Votes::by_hand( $group['voter'] ) ) {
 				$row[] = __( 'Added by hand', 'softicon-poll' );

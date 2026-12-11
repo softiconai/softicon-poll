@@ -7,6 +7,7 @@ import { __, sprintf } from '@wordpress/i18n';
 import { applyFilters } from '@wordpress/hooks';
 import Status from './Status';
 import Watch from './Watch';
+import Import from './Import';
 import { videos } from '../utils/videos';
 
 const PROVIDERS = [
@@ -52,7 +53,7 @@ const Captcha = () => {
 
 	return <form className="alpl-card alpl-settings-card" onSubmit={ save }>
 		<h2 className="alpl-card-title">{ __( 'CAPTCHA', 'softicon-poll' ) }</h2>
-		<p className="alpl-card-note">{ __( 'Stops robots from voting. Pick a service and paste its two keys here once; then turn on CAPTCHA in a poll\'s Voting rules. Its script loads only on pages with such a poll.', 'softicon-poll' ) }</p>
+		<p className="alpl-card-note">{ __( 'Stops robots from voting. Pick a service and paste its two keys here once; then turn on CAPTCHA in a poll\'s Voting panel. Its script loads only on pages with such a poll.', 'softicon-poll' ) }</p>
 
 		<fieldset className="alpl-providers">
 			<legend className="screen-reader-text">{ __( 'Service', 'softicon-poll' ) }</legend>
@@ -179,10 +180,11 @@ const Settings = ( { play } ) => <section className="alpl-settings">
 	<Captcha />
 	<Email play={ play } />
 	<Mailchimp play={ play } />
+	<Import play={ play } />
 	{ /* SoftIcon Poll Pro adds its cards here, such as webhooks and FluentCRM */ }
 	{ applyFilters( 'alpl.dashboard.settingsCards', null ) ?? ( ! window.alplDashboard?.pro && <div className="alpl-card alpl-settings-card">
 		<h2 className="alpl-card-title">{ __( 'More apps', 'softicon-poll' ) } <span className="alpl-badge">{ __( 'Pro', 'softicon-poll' ) }</span></h2>
-		<p className="alpl-card-note">{ __( 'Send each vote, with the voter\'s name and email, to Zapier, Make or any app with a webhook, and add voters to FluentCRM.', 'softicon-poll' ) } <a href="#/pricing">{ __( 'See Pro', 'softicon-poll' ) }</a></p>
+		<p className="alpl-card-note">{ __( 'Send each vote, with the voter\'s name and email, to Zapier, Make, Slack, Google Sheets or any app with a webhook, and add voters to FluentCRM or MailPoet.', 'softicon-poll' ) } <a href="#/pricing">{ __( 'See Pro', 'softicon-poll' ) }</a></p>
 	</div> ) }
 </section>;
 

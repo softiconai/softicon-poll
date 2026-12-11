@@ -64,7 +64,9 @@ class Other {
 
 	// the answer goes last; with "any number of answers" the limit grows with it
 	public function settings( $settings, $attributes ) {
-		if ( ! self::enabled( $attributes ) || in_array( self::ID, wp_list_pluck( $settings['options'], 'id' ), true ) ) {
+		// a rating or Like / Dislike has no "Other"
+		$typed = ! empty( $settings['type'] ) && 'choice' !== $settings['type'];
+		if ( $typed || ! self::enabled( $attributes ) || in_array( self::ID, wp_list_pluck( $settings['options'], 'id' ), true ) ) {
 			return $settings;
 		}
 		$label  = isset( $attributes['otherLabel'] ) ? trim( sanitize_text_field( $attributes['otherLabel'] ) ) : '';
@@ -180,6 +182,16 @@ class Other {
 				'permission_callback' => $admin,
 			)
 		);
+		// a written answer becomes one of the poll's answers, with the votes of everyone who wrote the same
+		register_rest_route(
+			Rest::NS,
+			'/dashboard/answers/(?P<id>[a-z0-9]{6,32})/(?P<row>\d+)/promote',
+			array(
+				'methods'             => \WP_REST_Server::CREATABLE,
+				'callback'            => array( __CLASS__, 'promote' ),
+				'permission_callback' => $admin,
+			)
+		);
 	}
 
 	// newest first, 20 a page
@@ -199,13 +211,94 @@ class Other {
 				'when' => wp_date( $format, strtotime( $row->created . ' UTC' ) ),
 			);
 		}
+		// the texts written most often (the same words, any case), to add as answers
+		$top = array();
+		if ( 1 === $page ) {
+			$groups = $wpdb->get_results( $wpdb->prepare( 'SELECT MIN(id) AS id, MIN(answer) AS answer, COUNT(*) AS people FROM %i WHERE poll_id = %s GROUP BY LOWER(TRIM(answer)) HAVING people > 1 ORDER BY people DESC, id ASC LIMIT 5', self::table(), $poll_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- this plugin's own table, read on the dashboard only
+			foreach ( (array) $groups as $group ) {
+				$top[] = array(
+					'id'     => (int) $group->id,
+					'text'   => $group->answer,
+					'people' => (int) $group->people,
+				);
+			}
+		}
 		return rest_ensure_response(
 			array(
 				'answers' => $answers,
 				'total'   => $total,
 				'pages'   => max( 1, (int) ceil( $total / 20 ) ),
+				'top'     => $top,
 			)
 		);
+	}
+
+	// adds the text as the poll's last answer in its own post, and moves the "Other" votes of everyone who wrote the
+	// same words (any case) to it; their texts leave the list
+	public static function promote( \WP_REST_Request $request ) {
+		global $wpdb;
+		$poll_id = Block::poll_id( $request['id'] );
+		$text    = (string) $wpdb->get_var( $wpdb->prepare( 'SELECT answer FROM %i WHERE id = %d AND poll_id = %s', self::table(), (int) $request['row'], $poll_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- this plugin's own table
+		$text    = trim( $text );
+		$post    = get_post( Block::owner( $poll_id ) );
+		if ( '' === $text || ! $post || ! current_user_can( 'edit_post', $post->ID ) ) {
+			return new \WP_Error( 'alpl_promote', __( 'This answer could not be added.', 'softicon-poll' ), array( 'status' => 404 ) );
+		}
+
+		$blocks    = parse_blocks( $post->post_content );
+		$option_id = '';
+		$blocks    = self::add_option( $blocks, $poll_id, $text, $option_id );
+		if ( '' === $option_id ) {
+			return new \WP_Error( 'alpl_promote', __( 'The poll was not found in its post.', 'softicon-poll' ), array( 'status' => 404 ) );
+		}
+		$saved = wp_update_post(
+			array(
+				'ID'           => $post->ID,
+				'post_content' => wp_slash( serialize_blocks( $blocks ) ),
+			),
+			true
+		);
+		if ( is_wp_error( $saved ) ) {
+			return $saved;
+		}
+
+		$voters = $wpdb->get_col( $wpdb->prepare( 'SELECT voter_hash FROM %i WHERE poll_id = %s AND LOWER(TRIM(answer)) = LOWER(%s)', self::table(), $poll_id, $text ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- this plugin's own table
+		$moved  = 0;
+		if ( $voters ) {
+			$moved = (int) $wpdb->query( $wpdb->prepare( 'UPDATE %i SET option_id = %s WHERE poll_id = %s AND option_id = %s AND voter_hash IN (' . implode( ', ', array_fill( 0, count( $voters ), '%s' ) ) . ')', Votes::table(), $option_id, $poll_id, self::ID, ...$voters ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- this plugin's own table; one %s per voter, passed spread
+			$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE poll_id = %s AND voter_hash IN (' . implode( ', ', array_fill( 0, count( $voters ), '%s' ) ) . ')', self::table(), $poll_id, ...$voters ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- this plugin's own table; one %s per voter, passed spread
+			wp_cache_delete( $poll_id, Votes::CACHE );
+		}
+		return rest_ensure_response(
+			array(
+				'option' => $option_id,
+				'text'   => $text,
+				'moved'  => $moved,
+			)
+		);
+	}
+
+	// the poll's block with the new answer last; $option_id gets the new answer's id
+	private static function add_option( $blocks, $poll_id, $text, &$option_id ) {
+		foreach ( $blocks as $i => $block ) {
+			if ( Block::NAME === $block['blockName'] && isset( $block['attrs']['pollId'] ) && $poll_id === $block['attrs']['pollId'] && '' === $option_id ) {
+				$options = isset( $block['attrs']['options'] ) && is_array( $block['attrs']['options'] ) ? $block['attrs']['options'] : Block::default_options();
+				$ids     = wp_list_pluck( $options, 'id' );
+				do {
+					$option_id = 'o' . strtolower( wp_generate_password( 5, false ) );
+				} while ( in_array( $option_id, $ids, true ) );
+				$options[]                        = array(
+					'id'   => $option_id,
+					'text' => esc_html( $text ),
+				);
+				$blocks[ $i ]['attrs']['options'] = $options;
+				return $blocks;
+			}
+			if ( ! empty( $block['innerBlocks'] ) ) {
+				$blocks[ $i ]['innerBlocks'] = self::add_option( $block['innerBlocks'], $poll_id, $text, $option_id );
+			}
+		}
+		return $blocks;
 	}
 
 	// the text only; the vote for "Other" stays counted

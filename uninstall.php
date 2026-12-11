@@ -43,13 +43,16 @@ foreach ( $alpl_sites as $alpl_site ) {
 		delete_option( 'alpl_mailchimp' );
 		delete_option( 'alpl_mailchimp_error' );
 		delete_option( 'alpl_email' );
-		// left by SoftIcon Poll Pro, if it was used before: its webhook, FluentCRM and email notes
-		foreach ( array( 'alpl_webhook', 'alpl_fluentcrm', 'alpl_milestones', 'alpl_closed_polls' ) as $alpl_option ) {
+		// which polls came from another poll plugin, for their old shortcodes
+		delete_option( 'alpl_imported' );
+		// left by SoftIcon Poll Pro, if it was used before: its reasons, webhook, apps, FluentCRM and email notes
+		$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'alpl_reasons' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange -- removes this plugin's own table on uninstall
+		foreach ( array( 'alpl_reasons_db', 'alpl_webhook', 'alpl_apps', 'alpl_fluentcrm', 'alpl_milestones', 'alpl_closed_polls' ) as $alpl_option ) {
 			delete_option( $alpl_option );
 		}
 	}
 	// emails, contacts and webhooks still waiting to be sent
-	foreach ( array( 'alpl_vote_email', 'alpl_send_contact', 'alpl_webhook_send', 'alpl_milestone_email', 'alpl_weekly_email', 'alpl_closed_check' ) as $alpl_hook ) {
+	foreach ( array( 'alpl_vote_email', 'alpl_send_contact', 'alpl_webhook_send', 'alpl_apps_send', 'alpl_milestone_email', 'alpl_weekly_email', 'alpl_closed_check' ) as $alpl_hook ) {
 		wp_unschedule_hook( $alpl_hook );
 	}
 

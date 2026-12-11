@@ -8,7 +8,13 @@ class ALPL_Poll {
 	public static $instance;
 
 	private function __construct() {
+		// the translations kept in languages/; a WordPress.org language pack in wp-content/languages still comes first
+		add_action( 'init', array( $this, 'load_textdomain' ), 0 );
 		$this->load_classes();
+	}
+
+	public function load_textdomain() {
+		load_plugin_textdomain( 'softicon-poll', false, dirname( plugin_basename( ALPL_PLUGIN_PATH . 'softicon-poll.php' ) ) . '/languages' );
 	}
 
 	public static function get_instance() {
@@ -23,6 +29,8 @@ class ALPL_Poll {
 	public function load_classes() {
 
 		require_once ALPL_PLUGIN_PATH . 'includes/class-block.php';
+		require_once ALPL_PLUGIN_PATH . 'includes/class-media.php';
+		require_once ALPL_PLUGIN_PATH . 'includes/class-types.php';
 		require_once ALPL_PLUGIN_PATH . 'includes/class-votes.php';
 		require_once ALPL_PLUGIN_PATH . 'includes/class-rest.php';
 		require_once ALPL_PLUGIN_PATH . 'includes/class-shortcode.php';
@@ -36,12 +44,15 @@ class ALPL_Poll {
 		require_once ALPL_PLUGIN_PATH . 'includes/class-contacts.php';
 		require_once ALPL_PLUGIN_PATH . 'includes/class-notify.php';
 		require_once ALPL_PLUGIN_PATH . 'includes/class-vote-log.php';
+		require_once ALPL_PLUGIN_PATH . 'includes/class-import.php';
 
 		new ALPL_Poll\Block();
 		new ALPL_Poll\Votes();
 		new ALPL_Poll\Rest();
 		new ALPL_Poll\Shortcode();
 		new ALPL_Poll\Poll_List();
+		// rating and Like / Dislike polls
+		new ALPL_Poll\Types();
 		// voting again, changing the vote, voting by role, CAPTCHA and the "Other" answer
 		new ALPL_Poll\Rules();
 		new ALPL_Poll\Captcha();
@@ -50,6 +61,8 @@ class ALPL_Poll {
 		new ALPL_Poll\Contacts();
 		new ALPL_Poll\Notify();
 		new ALPL_Poll\Vote_Log();
+		// polls from WP-Polls, YOP Poll and Democracy Poll, and their old shortcodes
+		new ALPL_Poll\Import();
 		add_action( 'rest_api_init', array( 'ALPL_Poll\Dashboard', 'routes' ) );
 		if ( is_admin() ) {
 			new ALPL_Poll\Dashboard();

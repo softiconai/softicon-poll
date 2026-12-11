@@ -8,10 +8,12 @@ import { Button, ToolbarButton, ToolbarGroup } from '@wordpress/components';
 import useIframeAssets from '../../vendor/softicon-tools/hooks/useIframeAssets';
 import Settings from './Settings/Settings';
 import ResultsPreview from './ResultsPreview';
+import AnswerTools, { mediaName } from './AnswerTools';
 import useVotes from './useVotes';
 import { icons } from '../../utils/icons';
-import { columnCount, cssVars, hasText, newOptionId, newPollId, safeColor, toImage } from '../../utils/functions';
+import { columnCount, cssVars, hasText, isFilled, newOptionId, newPollId, safeColor, toImage } from '../../utils/functions';
 import guide from '../../utils/guide';
+import { typedOptions } from '../../utils/types';
 
 // the steps for the way picked on the Welcome tab (utils/guide.js), until the poll has its question and two answers
 const Steps = () => <ol className="alplGuide">
@@ -30,7 +32,9 @@ let guided = false;
 
 const Edit = ( props ) => {
 	const { attributes, setAttributes, clientId, name } = props;
-	const { pollId, question, options, multiple, maxChoices, animateBars, accentColor, voteText, columns } = attributes;
+	const { pollId, question, options, multiple, maxChoices, animateBars, accentColor, voteText, columns, pollType, ratingIcon } = attributes;
+	// a rating or Like / Dislike has its own answers
+	const typed = typedOptions( attributes );
 	const [ preview, setPreview ] = useState( false );
 	const [ focusId, setFocusId ] = useState( null );
 	const answerRefs = useRef( {} );
@@ -104,7 +108,7 @@ const Edit = ( props ) => {
 		setAttributes( { options: next } );
 	};
 
-	const filled = options.filter( ( option ) => hasText( option.text ) || option.image?.url ).length;
+	const filled = typed ? typed.length : options.filter( isFilled ).length;
 	const ready = hasText( question ) && filled >= 2;
 	useEffect( () => {
 		if ( ! guide || ! ready || guided ) {
@@ -131,7 +135,7 @@ const Edit = ( props ) => {
 
 	const blockProps = useBlockProps( {
 		ref: assetsRef,
-		className: 'alpl_poll' + ( animateBars ? ' alpl_animate' : '' ) + ( safeColor( accentColor ) ? ' alpl_has_accent' : '' ) + ( columnCount( columns ) ? ' alpl_grid' : '' ),
+		className: 'alpl_poll alpl_type_' + ( pollType || 'choice' ) + ( 'emoji' === ratingIcon ? ' alpl_faces' : '' ) + ( animateBars ? ' alpl_animate' : '' ) + ( safeColor( accentColor ) ? ' alpl_has_accent' : '' ) + ( columnCount( columns ) && ! typed ? ' alpl_grid' : '' ),
 		style: cssVars( attributes ),
 	} );
 
@@ -140,7 +144,7 @@ const Edit = ( props ) => {
 
 		<BlockControls>
 			<ToolbarGroup>
-				<ToolbarButton icon={ icons.add } label={ __( 'Add answer', 'softicon-poll' ) } onClick={ () => addOption() } />
+				{ ! typed && <ToolbarButton icon={ icons.add } label={ __( 'Add answer', 'softicon-poll' ) } onClick={ () => addOption() } /> }
 				<ToolbarButton icon={ icons.chart } label={ __( 'Preview results', 'softicon-poll' ) } isPressed={ preview } onClick={ () => setPreview( ! preview ) } />
 			</ToolbarGroup>
 		</BlockControls>
@@ -150,11 +154,28 @@ const Edit = ( props ) => {
 			<RichText tagName="div" className="alpl_question" value={ question } onChange={ ( val ) => setAttributes( { question: val } ) }
 				placeholder={ __( 'Ask a question…', 'softicon-poll' ) } allowedFormats={ [ 'core/bold', 'core/italic', 'core/link' ] } aria-label={ __( 'Question', 'softicon-poll' ) } />
 
-			{ preview ? <ResultsPreview attributes={ attributes } results={ votes.results } /> : <>
+			{ ! preview && 'text' === pollType && <>
+				<textarea className="alpl_other_text" rows={ 3 } disabled placeholder={ __( 'Write your answer', 'softicon-poll' ) } />
+				<div className="alpl_actions">
+					<span className="alpl_vote wp-element-button" aria-hidden="true">{ voteText?.trim() || __( 'Vote', 'softicon-poll' ) }</span>
+				</div>
+			</> }
+			{ ! preview && typed && 'text' !== pollType && <>
+				<div className="alpl_options">
+					{ typed.map( ( option, index ) => <span key={ option.id } className={ 'alpl_option' + ( 'rating' === pollType && 'emoji' !== ratingIcon && index < typed.length - 1 ? ' is-lit' : '' ) }>
+						<span className="alpl_icon" aria-hidden="true">{ option.icon }</span>
+						<span className={ 'alpl_text' + ( 'rating' === pollType ? ' screen-reader-text' : '' ) }>{ option.text }</span>
+					</span> ) }
+				</div>
+				<p className="alplHelp">{ __( 'Visitors vote with one click. Change the type under Answers in the sidebar.', 'softicon-poll' ) }</p>
+			</> }
+
+			{ preview && <ResultsPreview attributes={ attributes } results={ votes.results } /> }
+			{ ! preview && ! typed && <>
 				{ multiple && <p className="alpl_hint">{ hint }</p> }
 
 				<div className="alpl_options">
-					{ options.map( ( option, index ) => <div key={ option.id } className="alpl_option alplAnswer">
+					{ options.map( ( option, index ) => <div key={ option.id } className="alpl_option alplAnswer" style={ safeColor( option.color ) ? { '--alpl-row-color': safeColor( option.color ) } : undefined }>
 						<input className="alpl_input" type={ multiple ? 'checkbox' : 'radio' } tabIndex={ -1 } aria-hidden="true" readOnly checked={ false } />
 
 						{ option.image?.url && <img className="alpl_image" src={ option.image.url } alt={ option.image.alt || '' } /> }
@@ -181,12 +202,18 @@ const Edit = ( props ) => {
 							/>
 						</div>
 
+						{ ( option.media?.url || option.link ) && <div className="alplAnswerChips">
+							{ option.media?.url && <span className="alplChip">▶ { mediaName( option.media ) }</span> }
+							{ option.link && <span className="alplChip">↗ { option.link.replace( /^https?:\/\//, '' ) }</span> }
+						</div> }
+
 						<div className="alplAnswerTools">
 							<MediaUploadCheck>
 								<MediaUpload allowedTypes={ [ 'image' ] } value={ option.image?.id } onSelect={ ( media ) => setOption( index, { image: toImage( media ) } ) }
 									render={ ( { open } ) => <Button size="small" icon={ icons.image } label={ option.image?.url ? __( 'Replace image', 'softicon-poll' ) : __( 'Add image', 'softicon-poll' ) } onClick={ open } /> } />
 							</MediaUploadCheck>
 							{ option.image?.url && <Button size="small" variant="link" isDestructive onClick={ () => setOption( index, { image: undefined } ) }>{ __( 'Remove image', 'softicon-poll' ) }</Button> }
+							<AnswerTools option={ option } onChange={ ( patch ) => setOption( index, patch ) } />
 							<Button size="small" icon={ icons.up } label={ __( 'Move up', 'softicon-poll' ) } disabled={ 0 === index } onClick={ () => moveOption( index, index - 1 ) } />
 							<Button size="small" icon={ icons.down } label={ __( 'Move down', 'softicon-poll' ) } disabled={ index === options.length - 1 } onClick={ () => moveOption( index, index + 1 ) } />
 							<Button size="small" icon={ icons.remove } label={ __( 'Remove answer', 'softicon-poll' ) } disabled={ options.length <= 2 } onClick={ () => removeOption( index ) } />

@@ -5,11 +5,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// Voting rules: vote again every hour, day or week; change the vote while the poll is open; only some roles vote.
+// Voting rules: vote again every hour, day or week; start over every day, week or month (the poll shows only the votes
+// of this period, earlier ones stay in Analytics and the CSV); change the vote while the poll is open; only some roles vote.
 // SoftIcon Poll Pro adds a vote limit and the results rules on top, with the helpers below.
 class Rules {
 
 	const AGAIN = array( 'hour', 'day', 'week' );
+	const START = array( 'day', 'week', 'month' );
+	// shortest first
+	const PERIODS = array( 'hour', 'day', 'week', 'month' );
 
 	// poll id => how often its visitors vote again, filled in while its settings are read (alpl_settings), for voter()
 	private static $again = array();
@@ -24,14 +28,37 @@ class Rules {
 	public function settings( $settings, $attributes ) {
 		$again = isset( $attributes['voteAgain'] ) && in_array( $attributes['voteAgain'], self::AGAIN, true ) ? $attributes['voteAgain'] : '';
 
+		$start = isset( $attributes['startOver'] ) && in_array( $attributes['startOver'], self::START, true ) ? $attributes['startOver'] : '';
+
 		$settings['voteAgain']  = $again;
+		$settings['startOver']  = $start;
+		$settings['since']      = $start ? self::since( $start ) : '';
 		$settings['changeVote'] = ! empty( $attributes['changeVote'] );
 		$settings['voteRoles']  = self::roles( $attributes, 'voteRoles' );
 
 		if ( '' !== $settings['id'] ) {
-			self::$again[ $settings['id'] ] = $again;
+			self::$again[ $settings['id'] ] = self::shorter( $again, $start );
 		}
 		return $settings;
+	}
+
+	// of "vote again" and "start over", the one that comes round sooner: a new voter is made for each
+	private static function shorter( $again, $start ) {
+		if ( ! $again || ! $start ) {
+			return $again ? $again : $start;
+		}
+		return array_search( $again, self::PERIODS, true ) <= array_search( $start, self::PERIODS, true ) ? $again : $start;
+	}
+
+	// when this day, week (from Monday) or month began in the site's time zone, as UTC for the votes table
+	public static function since( $start ) {
+		$now = new \DateTimeImmutable( 'now', wp_timezone() );
+		if ( 'week' === $start ) {
+			$now = $now->modify( 'monday this week' );
+		} elseif ( 'month' === $start ) {
+			$now = $now->modify( 'first day of this month' );
+		}
+		return $now->setTime( 0, 0 )->setTimezone( new \DateTimeZone( 'UTC' ) )->format( 'Y-m-d H:i:s' );
 	}
 
 	// a whole number from an attribute, within bounds
@@ -56,9 +83,10 @@ class Rules {
 	// the hour, day or week now, in the site's time zone
 	private static function period( $again ) {
 		$formats = array(
-			'hour' => 'Y-m-d H',
-			'day'  => 'Y-m-d',
-			'week' => 'o-W',
+			'hour'  => 'Y-m-d H',
+			'day'   => 'Y-m-d',
+			'week'  => 'o-W',
+			'month' => 'Y-m',
 		);
 		return wp_date( $formats[ $again ] );
 	}
@@ -71,7 +99,7 @@ class Rules {
 
 	// the browser's "voted" cookie lasts a year, so polls that let people vote again count by account or address only
 	public function cookie( $cookie, $settings ) {
-		return empty( $settings['voteAgain'] ) ? $cookie : false;
+		return empty( $settings['voteAgain'] ) && empty( $settings['startOver'] ) ? $cookie : false;
 	}
 
 	public function state( $state, $settings ) {
@@ -93,13 +121,15 @@ class Rules {
 			$state['canChange'] = true;
 		}
 
-		if ( $state['voted'] && ! empty( $settings['voteAgain'] ) && $state['open'] && ! $state['canVote'] ) {
+		$again = self::shorter( $settings['voteAgain'], $settings['startOver'] );
+		if ( $state['voted'] && $again && $state['open'] && ! $state['canVote'] ) {
 			$next             = array(
-				'hour' => __( 'You can vote again next hour.', 'softicon-poll' ),
-				'day'  => __( 'You can vote again tomorrow.', 'softicon-poll' ),
-				'week' => __( 'You can vote again next week.', 'softicon-poll' ),
+				'hour'  => __( 'You can vote again next hour.', 'softicon-poll' ),
+				'day'   => __( 'You can vote again tomorrow.', 'softicon-poll' ),
+				'week'  => __( 'You can vote again next week.', 'softicon-poll' ),
+				'month' => __( 'You can vote again next month.', 'softicon-poll' ),
 			);
-			$state['message'] = __( 'Thanks for voting!', 'softicon-poll' ) . ' ' . $next[ $settings['voteAgain'] ];
+			$state['message'] = __( 'Thanks for voting!', 'softicon-poll' ) . ' ' . $next[ $again ];
 		}
 		return $state;
 	}

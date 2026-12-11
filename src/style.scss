@@ -112,6 +112,149 @@
 		overflow-wrap: anywhere;
 	}
 
+	// share buttons under a poll the visitor voted in (voting.js)
+	.alpl_share {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 6px 8px;
+		margin-top: 12px;
+		font-size: 0.875em;
+	}
+
+	.alpl_share_title {
+		margin-inline-end: 4px;
+		opacity: 0.8;
+	}
+
+	.alpl_share_link {
+		display: inline-flex;
+		align-items: center;
+		margin: 0;
+		padding: 4px 12px;
+		border: 1px solid var(--alpl-line);
+		border-radius: 99px;
+		background: none;
+		color: inherit;
+		font: inherit;
+		line-height: 1.5;
+		text-decoration: none;
+		cursor: pointer;
+
+		&:hover,
+		&:focus-visible {
+			border-color: var(--alpl-accent-color);
+			background: color-mix(in srgb, var(--alpl-accent-color) 8%, transparent);
+		}
+	}
+
+	// a page about the answer, beside its text
+	.alpl_answer_link {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: 28px;
+		height: 28px;
+		border-radius: 6px;
+		color: inherit;
+		opacity: 0.6;
+
+		svg {
+			fill: currentcolor;
+		}
+
+		&:hover,
+		&:focus-visible {
+			background: color-mix(in srgb, currentcolor 8%, transparent);
+			opacity: 1;
+		}
+	}
+
+	// a video or a sound: under the answer's text, across the whole answer
+	.alpl_option.alpl_has_media {
+		flex-wrap: wrap;
+	}
+
+	.alpl_media {
+		display: block;
+		flex: 1 1 100%;
+		grid-column: 1 / -1;
+		width: 100%;
+		max-width: 100%;
+		margin: 0;
+		border-radius: 6px;
+	}
+
+	.alpl_audio {
+		height: 40px;
+	}
+
+	.alpl_video,
+	.alpl_embed {
+		aspect-ratio: 16 / 9;
+		overflow: hidden;
+		background: #000;
+	}
+
+	.alpl_embed iframe {
+		display: block;
+		width: 100%;
+		height: 100%;
+		border: 0;
+	}
+
+	// YouTube or Vimeo before playing: its picture and a play button
+	.alpl_play {
+		position: relative;
+		display: block;
+		width: 100%;
+		height: 100%;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: #000;
+		cursor: pointer;
+
+		img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			opacity: 0.85;
+		}
+
+		&:hover img,
+		&:focus-visible img {
+			opacity: 1;
+		}
+
+		&:focus-visible {
+			outline: 3px solid var(--alpl-accent-color);
+			outline-offset: -3px;
+		}
+	}
+
+	.alpl_play_icon {
+		position: absolute;
+		inset: 50% auto auto 50%;
+		width: 64px;
+		height: 44px;
+		border-radius: 12px;
+		background: rgba(0, 0, 0, 0.72);
+		transform: translate(-50%, -50%);
+
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 50% auto auto 54%;
+			border-width: 10px 0 10px 17px;
+			border-style: solid;
+			border-color: transparent transparent transparent #fff;
+			transform: translate(-50%, -50%);
+		}
+	}
+
 	.alpl_actions {
 		display: flex;
 		flex-wrap: wrap;
@@ -233,7 +376,8 @@
 		width: var(--alpl-percent, 0%);
 		height: 100%;
 		border-radius: inherit;
-		background: var(--alpl-accent-color);
+		// an answer's own color, else the accent
+		background: var(--alpl-row-color, var(--alpl-accent-color));
 		opacity: 0.55;
 	}
 
@@ -296,7 +440,9 @@
 		gap: 4px;
 		font-size: 0.875em;
 
-		input {
+		input,
+		select,
+		textarea {
 			box-sizing: border-box;
 			width: 100%;
 			padding: 8px 10px;
@@ -307,6 +453,10 @@
 			font: inherit;
 			font-size: 1rem;
 		}
+	}
+
+	.alpl_info_wide {
+		grid-column: 1 / -1;
 	}
 
 	.alpl_info_consent {
@@ -476,3 +626,122 @@
 	}
 }
 
+
+// a rating (stars or faces) and Like / Dislike (includes/class-types.php, voting.js)
+.alpl_poll.alpl_type_rating,
+.alpl_poll.alpl_type_like {
+	--alpl-star: #f59e0b;
+
+	.alpl_options {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px;
+	}
+
+	.alpl_icon {
+		display: inline-block;
+		line-height: 1;
+	}
+
+	// one click votes: the button only for keyboard users
+	&.alpl_one_click:not(.alpl_keyboard) .alpl_vote {
+		display: none;
+	}
+}
+
+.alpl_poll.alpl_type_rating {
+
+	.alpl_option {
+		position: relative;
+		padding: 4px;
+		border: 0;
+		background: none;
+
+		&:hover,
+		&:has(.alpl_input:checked) {
+			background: none;
+		}
+	}
+
+	// the radio stays for keyboards and screen readers, the star is what shows
+	.alpl_option .alpl_input {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		opacity: 0;
+		cursor: inherit;
+	}
+
+	.alpl_option .alpl_icon {
+		font-size: 2em;
+		color: color-mix(in srgb, currentcolor 22%, transparent);
+		transition: color 0.1s, transform 0.1s;
+	}
+
+	.alpl_option.is-lit .alpl_icon {
+		color: var(--alpl-star);
+	}
+
+	&.alpl_faces .alpl_option .alpl_icon {
+		color: inherit;
+		opacity: 0.45;
+		filter: grayscale(1);
+	}
+
+	&.alpl_faces .alpl_option:hover .alpl_icon,
+	&.alpl_faces .alpl_option:has(.alpl_input:checked) .alpl_icon {
+		opacity: 1;
+		filter: none;
+		transform: scale(1.15);
+	}
+
+	.alpl_row_label .alpl_icon {
+		color: var(--alpl-star);
+	}
+
+	&.alpl_faces .alpl_row_label .alpl_icon {
+		font-size: 1.25em;
+	}
+
+	.alpl_average {
+		margin: 0 0 12px;
+		font-size: 1.25em;
+		font-weight: 600;
+
+		&::before {
+			content: "★ ";
+			color: var(--alpl-star);
+		}
+	}
+
+	&.alpl_faces .alpl_average::before {
+		content: none;
+	}
+}
+
+.alpl_poll.alpl_type_like {
+
+	.alpl_options {
+		gap: 10px;
+	}
+
+	.alpl_option {
+		position: relative;
+		padding: 8px 18px;
+		border-radius: 99px;
+	}
+
+	.alpl_option .alpl_input {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		opacity: 0;
+		cursor: inherit;
+	}
+
+	.alpl_option .alpl_icon {
+		font-size: 1.25em;
+	}
+}

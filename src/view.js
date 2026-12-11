@@ -304,9 +304,10 @@ class Poll {
 			login.searchParams.set( 'redirect_to', window.location.href );
 			this.say( state.message || __( 'Please log in to vote.', 'softicon-poll' ), login.toString() );
 		} else if ( state.message ) {
-			this.say( state.message );
+			// such as "You can vote again next week": and when the results come, if they come later
+			this.say( state.voted && ! state.results && this.later( state ) ? state.message + ' ' + this.when() : state.message );
 		} else if ( state.voted && ! state.results ) {
-			this.say( this.thanks( 'closed' === this.config.showResults && state.open ) );
+			this.say( this.thanks( this.later( state ) ) );
 		}
 	}
 
@@ -392,13 +393,26 @@ class Poll {
 	}
 
 	// the message the author wrote for one of the voter's answers, else the thank-you text, else the default one
+	// the results come at a date or when the poll closes, and the poll is still open
+	later( state ) {
+		return ( 'closed' === this.config.showResults || 'date' === this.config.showResults ) && state.open;
+	}
+
+	when() {
+		return this.config.resultsOn
+			? sprintf(
+				/* translators: %s: the date and time the results are shown */
+				__( 'The results will be shown on %s.', 'softicon-poll' ),
+				this.config.resultsOn
+			)
+			: __( 'The results will be shown when the poll closes.', 'softicon-poll' );
+	}
+
 	thanks( later = false ) {
 		const messages = this.config.messages || {};
 		const own = ( ( this.state?.choices || [] ).map( ( id ) => messages[ id ] ).find( Boolean ) || this.config.thanks || '' ).trim();
-		if ( ! own ) {
-			return later ? __( 'Thanks for voting! The results will be shown when the poll closes.', 'softicon-poll' ) : __( 'Thanks for voting!', 'softicon-poll' );
-		}
-		return later ? own + ' ' + __( 'The results will be shown when the poll closes.', 'softicon-poll' ) : own;
+		const thanks = own || __( 'Thanks for voting!', 'softicon-poll' );
+		return later ? thanks + ' ' + this.when() : thanks;
 	}
 
 	totalText( voters ) {
@@ -457,7 +471,9 @@ class Poll {
 					setTimeout( () => window.location.assign( next ), 1500 );
 				}
 			} else if ( data.data?.state ) {
-				this.apply( data.data.state );
+				// a refused vote (a wrong password, a failed CAPTCHA) keeps the answers picked, so only the mistake is fixed
+				const state = data.data.state;
+				this.apply( state.canVote && ! state.voted ? { ...state, choices } : state );
 				this.say( data.message );
 			} else {
 				this.say( data.message || __( 'Your vote could not be saved. Please try again.', 'softicon-poll' ) );

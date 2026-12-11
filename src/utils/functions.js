@@ -86,3 +86,6 @@ export const toImage = ( media ) => ( {
 } );
 
 export const hasText = ( html ) => '' !== ( html || '' ).replace( /<[^>]*>/g, '' ).trim();
+
+// an answer the page shows: it has text, an image, or a video or sound
+export const isFilled = ( option ) => hasText( option.text ) || !! option.image?.url || !! option.media?.url;

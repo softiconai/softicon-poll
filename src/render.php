@@ -4,9 +4,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $alpl = ALPL_Poll\Block::settings( $attributes );
+// settings changed by another filter, or a half-finished update, still render
+$alpl['type'] = $alpl['type'] ?? 'choice';
 
-// the editor gives every poll an id; a poll needs two answers
-if ( '' === $alpl['id'] || count( $alpl['options'] ) < 2 ) {
+// the editor gives every poll an id; a poll of answers needs two, a typed one (rating, Like, an add-on's) has its own
+if ( '' === $alpl['id'] || count( $alpl['options'] ) < ( 'choice' === $alpl['type'] ? 2 : 1 ) ) {
 	return;
 }
 
@@ -37,13 +39,18 @@ $alpl_config = array(
 	'multiple'    => $alpl['multiple'],
 	'max'         => $alpl['max'],
 	'showResults' => $alpl['showResults'],
+	// "The results will be shown on …" after voting
+	'resultsOn'   => 'date' === $alpl['showResults'] && $alpl['resultsDate'] ? ALPL_Poll\Block::date_text( $alpl['resultsDate'] ) : '',
 	'format'      => $alpl['format'],
 	'showTotal'   => $alpl['showTotal'],
 	// view.js puts these in with textContent, never as HTML
 	'sort'        => ! empty( $attributes['sortResults'] ),
 	'vote'        => (string) ( $attributes['voteText'] ?? '' ),
 	'thanks'      => (string) ( $attributes['thanksText'] ?? '' ),
-	'shuffle'     => ! empty( $attributes['shuffle'] ),
+	'shuffle'     => ! empty( $attributes['shuffle'] ) && 'choice' === $alpl['type'],
+	// a rating or Like / Dislike: one click votes (voting.js), a rating shows its average
+	'type'        => $alpl['type'],
+	'scale'       => isset( $alpl['scale'] ) ? $alpl['scale'] : 0,
 	// the countdown needs the closing time; the open/closed state still comes from the server
 	'end'         => ! empty( $attributes['countdown'] ) && $alpl['endDate'] && ( ALPL_Poll\Block::is_open( $alpl ) || ALPL_Poll\Block::upcoming( $alpl ) ) ? $alpl['endDate']->getTimestamp() : 0,
 );
@@ -74,16 +81,21 @@ if ( '' !== $alpl_after ) {
 	);
 }
 
+// share buttons for people who voted, with the question as the text
+if ( ! empty( $attributes['shareButtons'] ) ) {
+	$alpl_config['share'] = trim( html_entity_decode( wp_strip_all_tags( $alpl['question'] ), ENT_QUOTES, 'UTF-8' ) );
+}
+
 // add-ons such as SoftIcon Poll Pro add their own settings for view.js
 $alpl_config = apply_filters( 'alpl_view_config', $alpl_config, $alpl, $attributes );
 
 // answers with images as cards, 2 to 4 per row
-$alpl_columns = min( 4, absint( $attributes['columns'] ?? 0 ) );
+$alpl_columns = 'choice' === $alpl['type'] ? min( 4, absint( $attributes['columns'] ?? 0 ) ) : 0;
 if ( $alpl_columns > 1 ) {
 	$alpl_style .= '--alpl-columns:' . $alpl_columns . ';';
 }
 
-$alpl_class = 'alpl_poll' . ( $alpl['animate'] ? ' alpl_animate' : '' ) . ( ALPL_Poll\Block::color( $attributes['accentColor'] ?? '' ) ? ' alpl_has_accent' : '' ) . ( $alpl_columns > 1 ? ' alpl_grid' : '' );
+$alpl_class = 'alpl_poll alpl_type_' . $alpl['type'] . ( isset( $attributes['ratingIcon'] ) && 'emoji' === $attributes['ratingIcon'] ? ' alpl_faces' : '' ) . ( $alpl['animate'] ? ' alpl_animate' : '' ) . ( ALPL_Poll\Block::color( $attributes['accentColor'] ?? '' ) ? ' alpl_has_accent' : '' ) . ( $alpl_columns > 1 ? ' alpl_grid' : '' );
 $alpl_qid   = wp_unique_id( 'alpl_q_' );
 $alpl_hid   = wp_unique_id( 'alpl_h_' );
 $alpl_has_q = '' !== trim( wp_strip_all_tags( $alpl['question'] ) );
@@ -115,26 +127,54 @@ $alpl_wrapper = get_block_wrapper_attributes(
 	)
 );
 
-$alpl_label = function ( $option, $index ) {
+// the answer's picture, text, video or sound (on the form only) and its link
+$alpl_label = function ( $option, $index, $form = true ) {
+	// a rating's star or face, a thumb: the icon, the words for screen readers (and in the results the number)
+	if ( ! empty( $option['icon'] ) ) {
+		echo '<span class="alpl_icon" aria-hidden="true">' . esc_html( $option['icon'] ) . '</span>';
+		if ( ! $form && ! empty( $option['short'] ) ) {
+			echo '<span class="alpl_short" aria-hidden="true">' . esc_html( $option['short'] ) . '</span>';
+		}
+		// a rating's words are read out on the form; in the results a face keeps its word, a star shows its number
+		$hide = isset( $option['short'] ) && ( $form || '' !== $option['short'] );
+		echo '<span class="alpl_text' . ( $hide ? ' screen-reader-text' : '' ) . '">' . esc_html( wp_strip_all_tags( $option['text'] ) ) . '</span>';
+		return;
+	}
 	$image = ALPL_Poll\Block::image( $option['image'] );
 	if ( $image ) {
 		echo '<img class="alpl_image" src="' . esc_url( $image['url'] ) . '" alt="' . esc_attr( $image['alt'] ) . '" loading="lazy" decoding="async">';
 	}
+	/* translators: %d: the answer's position, like 1 */
+	$fallback = sprintf( __( 'Answer %d', 'softicon-poll' ), $index + 1 );
+	$name     = trim( wp_strip_all_tags( $option['text'] ) );
 	// an image without text or alt still gives screen readers a name for the answer
-	if ( '' === trim( wp_strip_all_tags( $option['text'] ) ) && ( ! $image || '' === $image['alt'] ) ) {
-		/* translators: %d: the answer's position, like 1 */
-		echo '<span class="alpl_text"><span class="screen-reader-text">' . esc_html( sprintf( __( 'Answer %d', 'softicon-poll' ), $index + 1 ) ) . '</span></span>';
-		return;
+	if ( '' === $name && ( ! $image || '' === $image['alt'] ) ) {
+		echo '<span class="alpl_text"><span class="screen-reader-text">' . esc_html( $fallback ) . '</span></span>';
+	} else {
+		echo '<span class="alpl_text">' . wp_kses(
+			$option['text'],
+			array(
+				'strong' => array(),
+				'em'     => array(),
+				'b'      => array(),
+				'i'      => array(),
+			)
+		) . '</span>';
 	}
-	echo '<span class="alpl_text">' . wp_kses(
-		$option['text'],
-		array(
-			'strong' => array(),
-			'em'     => array(),
-			'b'      => array(),
-			'i'      => array(),
-		)
-	) . '</span>';
+	// the link first: it sits next to the text, the player takes its own row
+	if ( ! empty( $option['link'] ) ) {
+		/* translators: %s: the answer's text */
+		$more = sprintf( __( 'More about %s (opens in a new tab)', 'softicon-poll' ), '' !== $name ? $name : $fallback );
+		echo '<a class="alpl_answer_link" href="' . esc_url( $option['link'] ) . '" target="_blank" rel="noopener" aria-label="' . esc_attr( $more ) . '" title="' . esc_attr( $more ) . '"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M14 4h6v6h-1.5V6.56l-7.47 7.47-1.06-1.06 7.47-7.47H14zM5.5 6.5H11V8H5.5v10.5H16V13h1.5v5.5A1.5 1.5 0 0 1 16 20H5.5A1.5 1.5 0 0 1 4 18.5V8a1.5 1.5 0 0 1 1.5-1.5"/></svg></a>';
+	}
+	if ( $form && ! empty( $option['media'] ) ) {
+		echo ALPL_Poll\Media::html( $option['media'], '' !== $name ? $name : $fallback ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Media::html() escapes every value
+	}
+};
+
+// the answer's own color, for its bar
+$alpl_row_style = function ( $option ) {
+	return empty( $option['color'] ) ? '' : ' style="' . esc_attr( '--alpl-row-color:' . $option['color'] ) . '"';
 };
 ?>
 <div <?php echo $alpl_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() escapes ?>>
@@ -149,7 +189,7 @@ $alpl_label = function ( $option, $index ) {
 			<?php endif; ?>
 			<div class="alpl_options">
 				<?php foreach ( $alpl['options'] as $alpl_index => $alpl_option ) : ?>
-					<label class="alpl_option">
+					<label class="alpl_option<?php echo empty( $alpl_option['media'] ) ? '' : ' alpl_has_media'; ?>"<?php echo $alpl_row_style( $alpl_option ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside ?>>
 						<input class="alpl_input" type="<?php echo $alpl['multiple'] ? 'checkbox' : 'radio'; ?>" name="alpl_choice" value="<?php echo esc_attr( $alpl_option['id'] ); ?>" disabled>
 						<?php $alpl_label( $alpl_option, $alpl_index ); ?>
 					</label>
@@ -165,6 +205,30 @@ $alpl_label = function ( $option, $index ) {
 				<?php if ( $alpl['info']['email'] ) : ?>
 					<label class="alpl_info_field"><span><?php esc_html_e( 'Email', 'softicon-poll' ); ?></span><input type="email" name="alpl_email" maxlength="100" autocomplete="email"<?php echo esc_attr( $alpl_req ); ?>></label>
 				<?php endif; ?>
+				<?php foreach ( $alpl['info']['fields'] ?? array() as $alpl_field ) : ?>
+					<?php
+					$alpl_fname = 'alpl_field_' . $alpl_field['id'];
+					$alpl_freq  = $alpl_field['required'] ? ' required' : '';
+					?>
+					<?php if ( 'checkbox' === $alpl_field['type'] ) : ?>
+						<label class="alpl_info_consent"><input type="checkbox" name="<?php echo esc_attr( $alpl_fname ); ?>" value="1"<?php echo esc_attr( $alpl_freq ); ?>> <span><?php echo esc_html( $alpl_field['label'] ); ?></span></label>
+					<?php else : ?>
+						<label class="alpl_info_field<?php echo 'textarea' === $alpl_field['type'] ? ' alpl_info_wide' : ''; ?>"><span><?php echo esc_html( $alpl_field['label'] ); ?></span>
+						<?php if ( 'select' === $alpl_field['type'] ) : ?>
+							<select name="<?php echo esc_attr( $alpl_fname ); ?>"<?php echo esc_attr( $alpl_freq ); ?>>
+								<option value=""><?php esc_html_e( 'Choose…', 'softicon-poll' ); ?></option>
+								<?php foreach ( $alpl_field['choices'] as $alpl_choice ) : ?>
+									<option value="<?php echo esc_attr( $alpl_choice ); ?>"><?php echo esc_html( $alpl_choice ); ?></option>
+								<?php endforeach; ?>
+							</select>
+						<?php elseif ( 'textarea' === $alpl_field['type'] ) : ?>
+							<textarea name="<?php echo esc_attr( $alpl_fname ); ?>" rows="3" maxlength="1000"<?php echo esc_attr( $alpl_freq ); ?>></textarea>
+						<?php else : ?>
+							<input type="<?php echo esc_attr( $alpl_field['type'] ); ?>" name="<?php echo esc_attr( $alpl_fname ); ?>" maxlength="200"<?php echo 'tel' === $alpl_field['type'] ? ' autocomplete="tel"' : ''; ?><?php echo esc_attr( $alpl_freq ); ?>>
+						<?php endif; ?>
+						</label>
+					<?php endif; ?>
+				<?php endforeach; ?>
 				<?php if ( '' !== $alpl['info']['consent'] ) : ?>
 					<label class="alpl_info_consent"><input type="checkbox" name="alpl_consent" value="1"<?php echo esc_attr( $alpl_req ); ?>> <span><?php echo esc_html( $alpl['info']['consent'] ); ?></span></label>
 				<?php endif; ?>
@@ -180,10 +244,10 @@ $alpl_label = function ( $option, $index ) {
 
 	<div class="alpl_results" hidden>
 		<ul class="alpl_rows"<?php echo $alpl_has_q ? ' aria-labelledby="' . esc_attr( $alpl_qid ) . '"' : ''; ?>>
-			<?php foreach ( $alpl['options'] as $alpl_index => $alpl_option ) : ?>
-				<li class="alpl_row" data-option="<?php echo esc_attr( $alpl_option['id'] ); ?>">
+			<?php foreach ( ( 'rating' === $alpl['type'] ? array_reverse( $alpl['options'], true ) : $alpl['options'] ) as $alpl_index => $alpl_option ) : ?>
+				<li class="alpl_row" data-option="<?php echo esc_attr( $alpl_option['id'] ); ?>"<?php echo $alpl_row_style( $alpl_option ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside ?>>
 					<span class="alpl_row_head">
-						<span class="alpl_row_label"><?php $alpl_label( $alpl_option, $alpl_index ); ?></span>
+						<span class="alpl_row_label"><?php $alpl_label( $alpl_option, $alpl_index, false ); ?></span>
 						<span class="alpl_row_value"></span>
 					</span>
 					<span class="alpl_bar"><span class="alpl_bar_fill"></span></span>

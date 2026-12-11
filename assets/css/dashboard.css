@@ -2634,11 +2634,58 @@ button.alpl-poll-link {
 	color: var(--alpl-muted);
 }
 
+.alpl-written-list li {
+	grid-template-columns: minmax(0, 1fr) auto auto;
+}
+
 .alpl-written-delete {
+	grid-row: 1 / span 2;
+	grid-column: 3;
+	align-self: center;
+	color: #b32d2e;
+}
+
+.alpl-written-add {
 	grid-row: 1 / span 2;
 	grid-column: 2;
 	align-self: center;
-	color: #b32d2e;
+}
+
+/* the texts written most often, with Add as answer */
+.alpl-written-top {
+	margin: 0 0 16px;
+	padding: 12px 14px;
+	border-radius: 8px;
+	background: #f6f7f7;
+}
+
+.alpl-written-top h4 {
+	margin: 0 0 8px;
+	font-size: 13px;
+}
+
+.alpl-written-top ul {
+	display: grid;
+	gap: 8px;
+	margin: 0;
+}
+
+.alpl-written-top li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 12px;
+	margin: 0;
+}
+
+.alpl-written-top li span {
+	flex: 1;
+	min-width: 120px;
+	overflow-wrap: anywhere;
+}
+
+.alpl-written-top li small {
+	color: var(--alpl-muted);
 }
 
 .alpl-written-pages {
@@ -2762,7 +2809,7 @@ button.alpl-poll-link {
 	margin: 2px 0 0;
 }
 
-.alpl-provider-note {
+.alpl-provider .alpl-field-note {
 	grid-column: 2;
 	color: var(--alpl-muted);
 }
@@ -2826,4 +2873,29 @@ button.alpl-poll-link {
 
 .alpl-settings-card > .alpl-error {
 	margin: 0;
+}
+
+/* Import polls from other plugins (src/dashboard/Import.js) */
+.alpl-import-list {
+	display: grid;
+	gap: 8px;
+	margin: 12px 0;
+}
+
+.alpl-import-list li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 16px;
+	margin: 0;
+	padding: 10px 12px;
+	border: 1px solid #e0e0e0;
+	border-radius: 8px;
+}
+
+.alpl-import .alpl-check {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
 }

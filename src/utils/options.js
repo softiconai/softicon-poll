@@ -12,6 +12,7 @@ export const showResultsOptions = [
 	{ label: __( 'Always', 'softicon-poll' ), value: 'always', icon: icons.always },
 	{ label: __( 'When closed', 'softicon-poll' ), value: 'closed', icon: icons.closed },
 	{ label: __( 'Never', 'softicon-poll' ), value: 'never', icon: icons.never },
+	{ label: __( 'On a date', 'softicon-poll' ), value: 'date', icon: icons.calendar },
 ];
 
 export const formats = [
@@ -34,6 +35,14 @@ export const voteAgainOptions = [
 	{ label: __( 'Hourly', 'softicon-poll' ), value: 'hour' },
 	{ label: __( 'Daily', 'softicon-poll' ), value: 'day' },
 	{ label: __( 'Weekly', 'softicon-poll' ), value: 'week' },
+];
+
+// how often the poll starts over with no votes (the Voting panel)
+export const startOverOptions = [
+	{ label: __( 'Never', 'softicon-poll' ), value: 'never' },
+	{ label: __( 'Daily', 'softicon-poll' ), value: 'day' },
+	{ label: __( 'Weekly', 'softicon-poll' ), value: 'week' },
+	{ label: __( 'Monthly', 'softicon-poll' ), value: 'month' },
 ];
 
 // the cards in the Help panel

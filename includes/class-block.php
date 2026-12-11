@@ -149,6 +149,10 @@ class Block {
 
 	public function register() {
 		register_block_type( ALPL_PLUGIN_PATH . 'build' );
+		// the block's scripts also read the translations kept in languages/
+		foreach ( array( 'editorScript', 'viewScript' ) as $script ) {
+			wp_set_script_translations( generate_block_asset_handle( self::NAME, $script ), 'softicon-poll', ALPL_PLUGIN_PATH . 'languages' );
+		}
 	}
 
 	// the HTML an answer may keep, the editor only offers bold and italic
@@ -180,8 +184,9 @@ class Block {
 			}
 			$text  = isset( $item['text'] ) ? self::option_text( $item['text'] ) : '';
 			$image = isset( $item['image'] ) && is_array( $item['image'] ) ? $item['image'] : array();
-			// an empty answer without an image is a row the author left blank
-			if ( '' === wp_strip_all_tags( $text ) && empty( $image['id'] ) && empty( $image['url'] ) ) {
+			$media = isset( $item['media'] ) ? Media::clean( $item['media'] ) : null;
+			// an empty answer without an image or a video is a row the author left blank
+			if ( '' === wp_strip_all_tags( $text ) && empty( $image['id'] ) && empty( $image['url'] ) && ! $media ) {
 				continue;
 			}
 			$seen[ $id ] = true;
@@ -189,6 +194,10 @@ class Block {
 				'id'    => $id,
 				'text'  => $text,
 				'image' => $image,
+				// a page about the answer, opened from a small link beside it, and the answer's own bar color
+				'link'  => isset( $item['link'] ) ? self::after_url( $item['link'] ) : '',
+				'color' => isset( $item['color'] ) ? self::color( $item['color'] ) : '',
+				'media' => $media,
 			);
 		}
 
@@ -202,7 +211,9 @@ class Block {
 			'multiple'    => $multiple,
 			// 0 means any number of answers
 			'max'         => $multiple ? ( $max && $max < count( $options ) ? $max : count( $options ) ) : 1,
-			'showResults' => self::pick( $attributes, 'showResults', array( 'after', 'always', 'closed', 'never' ) ),
+			'showResults' => self::pick( $attributes, 'showResults', array( 'after', 'always', 'closed', 'never', 'date' ) ),
+			// with "On a date": from then on everyone sees them
+			'resultsDate' => isset( $attributes['resultsDate'] ) ? self::end_date( $attributes['resultsDate'] ) : null,
 			'format'      => self::pick( $attributes, 'resultsFormat', array( 'both', 'percent', 'count' ) ),
 			'showTotal'   => ! isset( $attributes['showTotal'] ) || (bool) $attributes['showTotal'],
 			'animate'     => ! isset( $attributes['animateBars'] ) || (bool) $attributes['animateBars'],
@@ -212,7 +223,36 @@ class Block {
 			'loginOnly'   => ! empty( $attributes['loginOnly'] ),
 		);
 
-		return apply_filters( 'alpl_settings', $settings, $attributes );
+		return self::unhandled( apply_filters( 'alpl_settings', $settings, $attributes ), $attributes );
+	}
+
+	// A SoftIcon Poll Pro setting kept in a poll after Pro is gone or has no license: a password, or a written-answer
+	// poll. The poll stays closed and private, never open to everyone or turned into a different poll.
+	private static function unhandled( $settings, $attributes ) {
+		$password = ! empty( $attributes['pollPassword'] ) && ! isset( $settings['password'] );
+		$text     = isset( $attributes['pollType'] ) && 'text' === $attributes['pollType'] && 'text' !== ( $settings['type'] ?? '' );
+		if ( $text ) {
+			$settings['type']        = 'text';
+			$settings['multiple']    = false;
+			$settings['max']         = 1;
+			$settings['showResults'] = 'never';
+			$settings['options']     = array(
+				array(
+					'id'    => Other::ID,
+					'text'  => esc_html__( 'Written answer', 'softicon-poll' ),
+					'image' => array(),
+					'link'  => '',
+					'color' => '',
+					'media' => null,
+				),
+			);
+		}
+		// a members-only poll keeps its results to itself too
+		if ( $password || $text ) {
+			$settings['closed']      = true;
+			$settings['showResults'] = 'never';
+		}
+		return $settings;
 	}
 
 	public static function default_options() {

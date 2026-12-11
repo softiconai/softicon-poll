@@ -2,9 +2,9 @@
 Contributors: softiconai
 Tags: poll, survey, voting, block, poll block
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,13 +12,13 @@ A poll block for the block editor. Votes are saved on your own site, with no acc
 
 == Description ==
 
-**SoftIcon Poll** adds a **Poll** block to the block editor. Write the question and the answers right in the block, publish, and visitors vote. The votes stay in your own WordPress database: no sign-up, no outside service, and nothing about your visitors is sent anywhere (unless you turn on the optional CAPTCHA or Mailchimp, see the FAQ). For the Classic Editor and page builders, every poll also has a shortcode.
+**SoftIcon Poll** adds a **Poll** block to the block editor. Write the question and the answers right in the block, publish, and visitors vote. The votes stay in your own WordPress database: no sign-up, no outside service, and nothing about your visitors is sent anywhere (unless you turn on the optional CAPTCHA or Mailchimp, or add a YouTube or Vimeo video to an answer, see the FAQ). For the Classic Editor and page builders, every poll also has a shortcode.
 
 [Documentation](https://softiconai.com/docs/poll/) | [Demo](https://softiconai.com/products/poll/) | [Pricing](https://softiconai.com/products/poll/pricing/) | [Support](https://wordpress.org/support/plugin/softicon-poll/)
 
-https://www.youtube.com/watch?v=Q7-Jl0FcUY4
+https://www.youtube.com/watch?v=YZKtAIQkh1w
 
-Video tutorials: [what SoftIcon Poll 1.3 can do](https://www.youtube.com/watch?v=Q7-Jl0FcUY4), [turn votes into leads](https://www.youtube.com/watch?v=Mrano8spLEA), [delete fake votes](https://www.youtube.com/watch?v=FnhJpwEjiB4), [polls on autopilot](https://www.youtube.com/watch?v=SFusD0psGSQ), [SoftIcon Poll in 30 seconds](https://www.youtube.com/watch?v=rA7Lb3rCvKo) and [members-only polls](https://www.youtube.com/watch?v=xaLxre2veIs).
+Video tutorials: [what's new in SoftIcon Poll 1.4](https://www.youtube.com/watch?v=YZKtAIQkh1w), [move from WP-Polls, YOP Poll or Democracy Poll](https://www.youtube.com/watch?v=UfmlXpc6I8U), [a question of the week](https://www.youtube.com/watch?v=LVVPLs3vbHo), [leads, a vote log and scheduled polls](https://www.youtube.com/watch?v=Q7-Jl0FcUY4), [turn votes into leads](https://www.youtube.com/watch?v=Mrano8spLEA), [delete fake votes](https://www.youtube.com/watch?v=FnhJpwEjiB4), [polls on autopilot](https://www.youtube.com/watch?v=SFusD0psGSQ), [SoftIcon Poll in 30 seconds](https://www.youtube.com/watch?v=rA7Lb3rCvKo) and [members-only polls](https://www.youtube.com/watch?v=xaLxre2veIs).
 
 = Why choose SoftIcon Poll? =
 
@@ -35,7 +35,10 @@ Video tutorials: [what SoftIcon Poll 1.3 can do](https://www.youtube.com/watch?v
 * Shuffle the answers, so each visitor sees them in a new order
 * Ready-made polls in the inserter: Yes / No, Rating, Reactions (emoji) and Multiple choice
 * One answer, or several answers with an optional limit ("Choose up to 2 answers")
-* Show the results after voting, always (with a "View results" link), only when the poll is closed, or never
+* Poll types: your own answers, a star or face rating with the average in the results, or Like / Dislike; a rating and Like / Dislike vote with one click
+* A video or sound on an answer, from your media library or a YouTube or Vimeo link (YouTube and Vimeo load only when the visitor clicks play)
+* A link and a bar color for each answer
+* Show the results after voting, always (with a "View results" link), only when the poll is closed, from a date you choose, or never
 * Results as percent, number of votes or both, with animated bars and the total number of votes
 * Results sorted with the most votes first (optional), and a "Your vote" tag beside the visitor's answer
 * Four designs: Default, Card, Minimal and Pill
@@ -44,21 +47,39 @@ Video tutorials: [what SoftIcon Poll 1.3 can do](https://www.youtube.com/watch?v
 * Only logged-in users can vote (optional); others get a link to log in and come back
 * Voting by role: only the user roles you choose can vote
 * Vote again once an hour, a day or a week, for contests and daily polls
+* Start over every day, week or month, for a "question of the week"; earlier votes stay in the vote log and the CSV
 * Voters can change their vote while the poll is open (optional)
 * An "Other" answer where visitors write their own; read what they wrote under Poll → Dashboard → Polls
+* "Add as answer": a written answer becomes an answer of the poll, with the votes of everyone who wrote it
 * CAPTCHA against robot votes: Cloudflare Turnstile, hCaptcha or Google reCAPTCHA v3, checked on your server (optional, with your own free keys)
 * CSV export: every vote, a summary per answer, or all polls at once, for Excel, Numbers or Google Sheets
 * A message for each answer after voting, and a link after voting as a button, or sent there right away
 * Ask for the voter's name and email, with an optional consent checkbox, and add them to a Mailchimp audience (optional)
+* Your own fields for voters: text, a longer text, number, phone, date, a list to pick from or a checkbox
 * Vote log: every vote with its time, answers, the account of a logged-in voter, the written answer and the name and email; delete a single vote, or add votes counted on paper by hand
 * "Email me each vote": a short email per vote with the answer and the results so far
+* Share buttons after voting: Facebook, X, LinkedIn, WhatsApp, email and copy link
 * Duplicate a poll with all its settings, without the votes
+* Import polls and their vote counts from WP-Polls, YOP Poll and Democracy Poll; their old shortcodes show the new polls
 * A Poll List block and shortcode: a list of your polls, the newest one, or a random one for each visitor, for example `[softicon_poll show="random"]`
 * Current results and a "Reset votes" button in the block settings
 * Colors for the background, text, accent, bars, border and the Vote button; font size and corner radius; wide and full width alignment
 * Works in posts, pages, synced patterns, templates and template parts (for example a poll in the footer of every page)
 * A shortcode for the Classic Editor, widgets and page builders such as Elementor, Divi, Beaver Builder, WPBakery, Bricks and Oxygen, for example `[softicon_poll id="123"]`
-* Translation ready and right-to-left ready
+* 11 languages: Spanish, German, French, Portuguese (Brazil), Italian, Japanese, Dutch, Russian, Turkish, Polish and Arabic
+* Translation ready and right-to-left ready; WPML and Polylang can translate each poll's texts
+
+= Move from another poll plugin =
+
+Years of votes in WP-Polls, YOP Poll or Democracy Poll? Import them under Poll → Dashboard → Manage → Settings: each poll comes over with its answers and vote counts, and the old plugin's tables are only read. Then turn the old plugin off, and its shortcodes on your pages show the new polls, with no page to edit.
+
+https://www.youtube.com/watch?v=UfmlXpc6I8U
+
+= A question of the week =
+
+Set Start over to Weekly in the Voting panel, and one poll becomes a new question every week: everyone can vote again and the count starts fresh, while last week's votes stay in the vote log and the votes CSV. Pick the day the results come out, and add share buttons after voting.
+
+https://www.youtube.com/watch?v=LVVPLs3vbHo
 
 = Turn votes into leads =
 
@@ -122,7 +143,7 @@ The plugin is developed on GitHub: [github.com/softiconai/softicon-poll](https:/
 
 = Do I need an account or an outside service? =
 
-No. Everything runs on your own site, and the votes are saved in your own database (in a table named `wp_alpl_votes`, with your table prefix). Outside services are used only if you turn them on: CAPTCHA, Mailchimp and an optional opt-in for you, the site admin; see "Which outside services does the plugin use?".
+No. Everything runs on your own site, and the votes are saved in your own database (in a table named `wp_alpl_votes`, with your table prefix). Outside services are used only if you turn them on: CAPTCHA, Mailchimp, YouTube or Vimeo videos on answers, and an optional opt-in for you, the site admin; see "Which outside services does the plugin use?".
 
 = How does "one vote per person" work? =
 
@@ -166,11 +187,11 @@ Select the poll, open the Votes panel in the block settings and click "Reset vot
 
 = Is it GDPR friendly? =
 
-The plugin saves the chosen answers and a scrambled code made from the user account or the IP address; the code can't be turned back into the address. Visitors who are not logged in get a cookie named `alpl_voted_` followed by the poll's id, for one year. What visitors write in an "Other" answer is saved with their vote, and for logged-in voters the account that voted. A poll can ask for the voter's name and email, with a consent checkbox you write; they are saved with the vote and listed in the vote log, and Tools → Export Personal Data and Erase Personal Data include them. With the optional CAPTCHA or Mailchimp on, that service gets what it needs (see "Which outside services does the plugin use?"). Suggested text for your privacy policy is added under Settings > Privacy > Policy Guide.
+The plugin saves the chosen answers and a scrambled code made from the user account or the IP address; the code can't be turned back into the address. Visitors who are not logged in get a cookie named `alpl_voted_` followed by the poll's id, for one year. What visitors write in an "Other" answer is saved with their vote, and for logged-in voters the account that voted. A poll can also ask its own questions (your own voter fields); the answers are saved with the name and email. A poll can ask for the voter's name and email, with a consent checkbox you write; they are saved with the vote and listed in the vote log, and Tools → Export Personal Data and Erase Personal Data include them. With the optional CAPTCHA or Mailchimp on, or a YouTube or Vimeo video played, that service gets what it needs (see "Which outside services does the plugin use?"). Suggested text for your privacy policy is added under Settings > Privacy > Policy Guide.
 
 = Does the plugin collect any data? =
 
-**From your visitors: nothing.** The votes are saved on your own site, and nothing about your visitors is sent to us. If you turn on the optional CAPTCHA or Mailchimp, that service gets what it needs; see "Which outside services does the plugin use?".
+**From your visitors: nothing.** The votes are saved on your own site, and nothing about your visitors is sent to us. If you turn on the optional CAPTCHA or Mailchimp, or a visitor plays a YouTube or Vimeo video on an answer, that service gets what it needs; see "Which outside services does the plugin use?".
 
 **From you, the site admin: only if you say yes.** After activation, a short screen asks if you would like to opt in. Click "Skip" and nothing about you or your site is ever sent; the plugin works exactly the same either way. If you allow it, Freemius may email you a confirmation link (it can land in your spam folder); nothing is sent until you click it.
 
@@ -201,12 +222,14 @@ We only need the opt-in, so SoftIcon Poll uses its own small client in the vendo
 
 = Which outside services does the plugin use? =
 
-Polls on your pages use none, unless you turn on CAPTCHA or Mailchimp:
+Polls on your pages use none, unless you turn on CAPTCHA or Mailchimp, or add a YouTube or Vimeo video to an answer:
 
 * **CAPTCHA (optional, off until you set it up).** Only when you choose a service and save its keys under Poll → Dashboard → Manage → Settings, and then turn on CAPTCHA in a poll's Voting panel. On pages with such a poll, the visitor's browser loads the service's script from its site, and the service may set its own cookies. When the visitor votes, your site sends the CAPTCHA answer (a token), your secret key and the visitor's IP address to the service to check that a person voted. Nothing else is sent, and polls without CAPTCHA never contact it.
   * **Cloudflare Turnstile** (challenges.cloudflare.com): [terms](https://www.cloudflare.com/website-terms/), [privacy policy](https://www.cloudflare.com/privacypolicy/).
   * **hCaptcha** (js.hcaptcha.com, api.hcaptcha.com): [terms](https://www.hcaptcha.com/terms), [privacy policy](https://www.hcaptcha.com/privacy).
   * **Google reCAPTCHA v3** (www.google.com/recaptcha): [terms](https://policies.google.com/terms), [privacy policy](https://policies.google.com/privacy).
+* **YouTube and Vimeo videos on answers (optional, only when you paste such a link on an answer).** The page shows the video's picture: YouTube's from i.ytimg.com, loaded by the visitor's browser; Vimeo's address is asked of vimeo.com by your site once a week (only the video's address is sent). The video player loads from www.youtube-nocookie.com or player.vimeo.com only when the visitor clicks play, and then the service may set its own cookies. Videos and sounds from your media library play from your own site. YouTube: [terms](https://www.youtube.com/t/terms), [Google privacy policy](https://policies.google.com/privacy). Vimeo: [terms](https://vimeo.com/terms), [privacy policy](https://vimeo.com/privacy).
+* **Share buttons (optional, off until you turn on "Share buttons" in a poll).** They are plain links; nothing is sent to Facebook, X, LinkedIn or WhatsApp unless the visitor clicks one, which opens that site with the page's address and the question.
 * **Mailchimp (optional, off until you set it up)** (<dc>.api.mailchimp.com, such as us21.api.mailchimp.com). Only when you save an API key and audience under Poll → Dashboard → Manage → Settings, and then turn on "Add to Mailchimp" in a poll that asks for the voter's email. A moment after such a vote, your site sends the email address and the name the voter entered to your Mailchimp audience. When you save the settings, your site asks Mailchimp for the audience's name to check the key. Nothing else is sent, and other polls never contact it. [Terms](https://www.intuit.com/legal/terms/en-us/mailchimp/), [privacy policy](https://www.intuit.com/privacy/statement/).
 
 Only in the admin:
@@ -244,6 +267,20 @@ Ask in the [support forum](https://wordpress.org/support/plugin/softicon-poll/) 
 12. The After voting panel: a message for each answer, a link after voting and "Email me each vote".
 
 == Changelog ==
+
+= 1.4.0 =
+* New: poll types in the Answers panel: a star or face rating, with the average in the results, and Like / Dislike. Both vote with one click.
+* New: a video or sound on an answer, from your media library or a YouTube or Vimeo link. YouTube and Vimeo load only when the visitor clicks play.
+* New: a link and a bar color for each answer.
+* New: your own fields in Voter details (text, a longer text, number, phone, date, a list to pick from or a checkbox). They show in the vote log, the votes CSV and "Email me each vote".
+* New: "Add as answer" for written "Other" answers on the Polls tab: the text becomes an answer of the poll and the votes of everyone who wrote it move there. The answers written most often are listed on top.
+* New: Start over every day, week or month (Voting panel), for a "question of the week". The results count from the start of the period and everyone can vote again; earlier votes stay in the vote log and the votes CSV.
+* New: show the results from a date you choose (Results panel). Until then voters see when the results come.
+* New: share buttons after voting: Facebook, X, LinkedIn, WhatsApp, email and copy link.
+* New: import polls from WP-Polls, YOP Poll and Democracy Poll under Poll → Dashboard → Manage → Settings, with their vote counts. Once the old plugin is off, its shortcodes show the new polls.
+* New: WPML and Polylang can translate a poll's question, answers and messages.
+* New: the plugin in 11 languages: Spanish, German, French, Portuguese (Brazil), Italian, Japanese, Dutch, Russian, Turkish, Polish and Arabic. The Poll dashboard, the block's settings and the poll on the page follow your site's language (Settings → General → Site Language). A WordPress.org language pack, when there is one, still comes first.
+* Fix: when a vote is refused, for example by the CAPTCHA, the answers picked stay picked, so the visitor only tries again.
 
 = 1.3.0 =
 * New: an "Other" answer where visitors write their own (Answers panel). It is counted like the other answers, and you read what people wrote under Poll → Dashboard → Polls.

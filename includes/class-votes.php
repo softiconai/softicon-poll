@@ -214,8 +214,23 @@ class Votes {
 		return true;
 	}
 
-	// votes per answer and the number of people who voted (one ballot row each)
-	public static function results( $poll_id ) {
+	// votes per answer and the number of people who voted (one ballot row each); with $since (UTC), only the votes from
+	// then on, for a poll that starts over every day, week or month (not cached: a vote must show at once)
+	public static function results( $poll_id, $since = '' ) {
+		if ( '' !== (string) $since ) {
+			global $wpdb;
+			$rows   = (array) $wpdb->get_results( $wpdb->prepare( 'SELECT option_id, COUNT(*) AS votes FROM %i WHERE poll_id = %s AND created >= %s GROUP BY option_id', self::table(), $poll_id, $since ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- this plugin's own table, per period
+			$counts = array();
+			foreach ( $rows as $row ) {
+				$counts[ $row->option_id ] = (int) $row->votes;
+			}
+			$voters = isset( $counts[ self::BALLOT ] ) ? $counts[ self::BALLOT ] : 0;
+			unset( $counts[ self::BALLOT ] );
+			return array(
+				'counts' => $counts,
+				'voters' => $voters,
+			);
+		}
 		$cached = wp_cache_get( $poll_id, self::CACHE );
 		if ( is_array( $cached ) ) {
 			return $cached;

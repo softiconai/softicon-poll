@@ -30,6 +30,7 @@ const Voter = ( { vote } ) => {
 		{ ( vote.name || vote.email ) && <small className="alpl-log-contact">
 			{ vote.name }{ vote.name && vote.email && ' · ' }{ vote.email && <a href={ 'mailto:' + vote.email }>{ vote.email }</a> }
 		</small> }
+		{ !! vote.fields?.length && <small className="alpl-log-contact">{ vote.fields.join( ' · ' ) }</small> }
 	</>;
 };
 

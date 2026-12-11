@@ -21,6 +21,9 @@ class Poll_List {
 
 	public function register() {
 		register_block_type( ALPL_PLUGIN_PATH . 'build/poll-list' );
+		foreach ( array( 'editorScript', 'viewScript' ) as $script ) {
+			wp_set_script_translations( generate_block_asset_handle( 'softicon/poll-list', $script ), 'softicon-poll', ALPL_PLUGIN_PATH . 'languages' );
+		}
 	}
 
 	// the first Poll block of an All Polls post, with its settings
@@ -60,7 +63,7 @@ class Poll_List {
 		$items = array();
 		foreach ( $query->posts as $post ) {
 			$settings = self::settings( $post );
-			if ( ! $settings || '' === $settings['id'] || count( $settings['options'] ) < 2 ) {
+			if ( ! $settings || '' === $settings['id'] || count( $settings['options'] ) < ( 'choice' === ( $settings['type'] ?? 'choice' ) ? 2 : 1 ) ) {
 				continue;
 			}
 			// a poll that opens later is not closed

@@ -155,7 +155,11 @@ class Dashboard {
 	// at the top); the editor, the Polls tab and Settings link the ones about their own settings (src/utils/videos.js)
 	public static function videos() {
 		return array(
-			array( 'https://www.youtube.com/watch?v=Q7-Jl0FcUY4', __( 'What SoftIcon Poll 1.3 can do', 'softicon-poll' ), __( 'Getting votes, but nothing more?', 'softicon-poll' ), '0:56' ),
+			array( 'https://www.youtube.com/watch?v=YZKtAIQkh1w', __( 'What\'s new in SoftIcon Poll 1.4', 'softicon-poll' ), __( 'Need more than a list of answers?', 'softicon-poll' ), '1:01' ),
+			array( 'https://www.youtube.com/watch?v=UfmlXpc6I8U', __( 'Move from WP-Polls, YOP Poll or Democracy Poll', 'softicon-poll' ), __( 'Years of votes in an old poll plugin?', 'softicon-poll' ), '0:39' ),
+			array( 'https://www.youtube.com/watch?v=LVVPLs3vbHo', __( 'A question of the week, on autopilot', 'softicon-poll' ), __( 'A new poll by hand every week?', 'softicon-poll' ), '0:37' ),
+			array( 'https://www.youtube.com/watch?v=W1OU5OPvQic', __( 'Find out why people voted (Pro)', 'softicon-poll' ), __( 'Votes, but no idea why?', 'softicon-poll' ), '0:32' ),
+			array( 'https://www.youtube.com/watch?v=Q7-Jl0FcUY4', __( 'Leads, a vote log and scheduled polls', 'softicon-poll' ), __( 'Getting votes, but nothing more?', 'softicon-poll' ), '0:56' ),
 			array( 'https://www.youtube.com/watch?v=Mrano8spLEA', __( 'Turn votes into leads with Mailchimp', 'softicon-poll' ), __( 'Voters vote, then leave?', 'softicon-poll' ), '0:47' ),
 			array( 'https://www.youtube.com/watch?v=FnhJpwEjiB4', __( 'Delete fake votes with the vote log', 'softicon-poll' ), __( 'A fake or test vote in your results?', 'softicon-poll' ), '0:41' ),
 			array( 'https://www.youtube.com/watch?v=SFusD0psGSQ', __( 'Schedule polls and get votes by email', 'softicon-poll' ), __( 'Opening and checking polls by hand?', 'softicon-poll' ), '0:45' ),

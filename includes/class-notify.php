@@ -94,6 +94,7 @@ class Notify {
 			$contact = Contacts::of( $poll_id, array( $voter ) );
 			if ( isset( $contact[ $voter ] ) ) {
 				$lines[] = trim( implode( ' ', array_filter( array( $contact[ $voter ]['name'], $contact[ $voter ]['email'] ? '<' . $contact[ $voter ]['email'] . '>' : '' ) ) ) );
+				$lines   = array_values( array_filter( array_merge( $lines, Contacts::field_lines( $contact[ $voter ]['fields'] ) ), 'strlen' ) );
 			}
 			/* translators: %s: the date and time of the vote */
 			$lines[] = sprintf( __( 'When: %s', 'softicon-poll' ), Export::when( $log['created'] ) );

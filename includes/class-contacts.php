@@ -5,17 +5,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// The voter's name and email: fields above the Vote button, saved with the vote in a table of their own, shown in the
+// The voter's name and email, and the author's own fields (city, phone, a choice, a checkbox…): fields above the Vote button, saved with the vote in a table of their own, shown in the
 // vote log and the votes CSV, and sent to a Mailchimp audience when the poll asks for it. Sending happens a moment
 // later (WP-Cron), so a slow service never slows the vote; add-ons such as SoftIcon Poll Pro send to more places on
 // the alpl_contact_saved action.
 class Contacts {
 
-	const DB_VERSION = '1';
+	const DB_VERSION = '2';
 	const DB_OPTION  = 'alpl_contacts_db';
 	const MAILCHIMP  = 'alpl_mailchimp';
 	const SEND       = 'alpl_send_contact';
 	const MAX        = 100; // characters of a name
+	const FIELDS     = 10; // fields of the author's own per poll
+	const TYPES      = array( 'text', 'textarea', 'number', 'tel', 'date', 'select', 'checkbox' );
 
 	// the vote being saved, from alpl_vote_check to alpl_vote_recorded
 	private static $contact = null;
@@ -50,6 +52,7 @@ class Contacts {
             name varchar(100) NOT NULL DEFAULT \'\',
             email varchar(100) NOT NULL DEFAULT \'\',
             consent tinyint(1) NOT NULL DEFAULT 0,
+            fields text NOT NULL,
             created datetime NOT NULL,
             PRIMARY KEY  (id),
             KEY poll_voter (poll_id,voter_hash),
@@ -65,16 +68,51 @@ class Contacts {
 		}
 	}
 
+	// the author's own fields, checked: array( id, label, type, choices, required )
+	public static function fields( $attributes ) {
+		$items  = isset( $attributes['infoFields'] ) && is_array( $attributes['infoFields'] ) ? $attributes['infoFields'] : array();
+		$fields = array();
+		foreach ( $items as $item ) {
+			$id    = is_array( $item ) && isset( $item['id'] ) ? Block::option_id( $item['id'] ) : '';
+			$label = is_array( $item ) && isset( $item['label'] ) ? mb_substr( trim( sanitize_text_field( (string) $item['label'] ) ), 0, 100 ) : '';
+			if ( '' === $id || '' === $label || isset( $fields[ $id ] ) ) {
+				continue;
+			}
+			$type    = isset( $item['type'] ) && in_array( $item['type'], self::TYPES, true ) ? $item['type'] : 'text';
+			$choices = array();
+			if ( 'select' === $type ) {
+				$lines   = isset( $item['choices'] ) && is_string( $item['choices'] ) ? preg_split( '/\r\n|\r|\n/', $item['choices'] ) : array();
+				$choices = array_values( array_unique( array_filter( array_map( fn( $line ) => mb_substr( trim( sanitize_text_field( $line ) ), 0, 100 ), $lines ), 'strlen' ) ) );
+				if ( ! $choices ) {
+					continue;
+				}
+			}
+			$fields[ $id ] = array(
+				'id'       => $id,
+				'label'    => $label,
+				'type'     => $type,
+				'choices'  => $choices,
+				'required' => ! empty( $item['required'] ),
+			);
+			if ( count( $fields ) >= self::FIELDS ) {
+				break;
+			}
+		}
+		return array_values( $fields );
+	}
+
 	// the fields this poll asks for, or null
 	public function settings( $settings, $attributes ) {
-		$name  = ! empty( $attributes['askName'] );
-		$email = ! empty( $attributes['askEmail'] );
-		if ( ! $name && ! $email ) {
+		$name   = ! empty( $attributes['askName'] );
+		$email  = ! empty( $attributes['askEmail'] );
+		$fields = self::fields( $attributes );
+		if ( ! $name && ! $email && ! $fields ) {
 			return $settings;
 		}
 		$settings['info'] = array(
 			'name'      => $name,
 			'email'     => $email,
+			'fields'    => $fields,
 			'required'  => ! isset( $attributes['infoRequired'] ) || (bool) $attributes['infoRequired'],
 			'consent'   => isset( $attributes['consentText'] ) ? trim( sanitize_text_field( $attributes['consentText'] ) ) : '',
 			'mailchimp' => $email && ! empty( $attributes['mailchimp'] ),
@@ -99,6 +137,10 @@ class Contacts {
 			return new \WP_Error( 'alpl_info', __( 'Please enter a valid email address.', 'softicon-poll' ), array( 'status' => 400 ) );
 		}
 		$email = sanitize_email( $email );
+		$given = self::given_fields( $info, isset( $sent['fields'] ) && is_array( $sent['fields'] ) ? $sent['fields'] : array() );
+		if ( is_wp_error( $given ) ) {
+			return $given;
+		}
 		if ( $info['required'] && ( ( $info['name'] && '' === $name ) || ( $info['email'] && '' === $email ) ) ) {
 			return new \WP_Error( 'alpl_info', $info['email'] && $info['name'] ? __( 'Please enter your name and email to vote.', 'softicon-poll' ) : ( $info['email'] ? __( 'Please enter your email to vote.', 'softicon-poll' ) : __( 'Please enter your name to vote.', 'softicon-poll' ) ), array( 'status' => 400 ) );
 		}
@@ -109,14 +151,43 @@ class Contacts {
 			}
 			return $result;
 		}
-		if ( '' !== $name || '' !== $email ) {
+		if ( '' !== $name || '' !== $email || $given ) {
 			self::$contact = array(
 				'name'    => $name,
 				'email'   => $email,
 				'consent' => '' !== $info['consent'] && $consent,
+				'fields'  => $given,
 			);
 		}
 		return $result;
+	}
+
+	// the author's fields as the voter filled them in: a list of array( label, value ), empty ones left out;
+	// a WP_Error for a required one left empty or a value that doesn't fit
+	private static function given_fields( $info, $sent ) {
+		$given = array();
+		foreach ( $info['fields'] as $field ) {
+			$raw   = isset( $sent[ $field['id'] ] ) && is_scalar( $sent[ $field['id'] ] ) ? (string) $sent[ $field['id'] ] : '';
+			$value = 'textarea' === $field['type'] ? mb_substr( trim( sanitize_textarea_field( $raw ) ), 0, 1000 ) : mb_substr( trim( sanitize_text_field( $raw ) ), 0, 200 );
+			if ( 'checkbox' === $field['type'] ) {
+				$value = in_array( $raw, array( '1', 'true', 'on' ), true ) ? __( 'Yes', 'softicon-poll' ) : '';
+			}
+			/* translators: %s: the field's label, like City */
+			$wrong = sprintf( __( 'Please check the field "%s".', 'softicon-poll' ), $field['label'] );
+			if ( '' !== $value && ( ( 'number' === $field['type'] && ! is_numeric( $value ) )
+				|| ( 'date' === $field['type'] && ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $value ) )
+				|| ( 'select' === $field['type'] && ! in_array( $value, $field['choices'], true ) ) ) ) {
+				return new \WP_Error( 'alpl_info', $wrong, array( 'status' => 400 ) );
+			}
+			if ( '' === $value && $field['required'] ) {
+				/* translators: %s: the field's label, like City */
+				return new \WP_Error( 'alpl_info', sprintf( __( 'Please fill in "%s" to vote.', 'softicon-poll' ), $field['label'] ), array( 'status' => 400 ) );
+			}
+			if ( '' !== $value ) {
+				$given[] = array( $field['label'], $value );
+			}
+		}
+		return $given;
 	}
 
 	// a changed vote replaces the voter's earlier details
@@ -134,9 +205,10 @@ class Contacts {
 				'name'       => self::$contact['name'],
 				'email'      => self::$contact['email'],
 				'consent'    => self::$contact['consent'] ? 1 : 0,
+				'fields'     => self::$contact['fields'] ? wp_json_encode( self::$contact['fields'] ) : '',
 				'created'    => current_time( 'mysql', true ),
 			),
-			array( '%s', '%s', '%s', '%s', '%d', '%s' )
+			array( '%s', '%s', '%s', '%s', '%d', '%s', '%s' )
 		);
 		$id            = (int) $wpdb->insert_id;
 		self::$contact = null;
@@ -158,16 +230,28 @@ class Contacts {
 			return array();
 		}
 		$rows  = is_array( $voters )
-			? $wpdb->get_results( $wpdb->prepare( 'SELECT voter_hash, name, email FROM %i WHERE poll_id = %s AND voter_hash IN (' . implode( ', ', array_fill( 0, count( $voters ), '%s' ) ) . ')', self::table(), $poll_id, ...array_values( $voters ) ) ) // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- this plugin's own table, read on the dashboard only; one %s per voter, passed spread
-			: $wpdb->get_results( $wpdb->prepare( 'SELECT voter_hash, name, email FROM %i WHERE poll_id = %s', self::table(), $poll_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- this plugin's own table, read for an export only
+			? $wpdb->get_results( $wpdb->prepare( 'SELECT voter_hash, name, email, fields FROM %i WHERE poll_id = %s AND voter_hash IN (' . implode( ', ', array_fill( 0, count( $voters ), '%s' ) ) . ')', self::table(), $poll_id, ...array_values( $voters ) ) ) // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- this plugin's own table, read on the dashboard only; one %s per voter, passed spread
+			: $wpdb->get_results( $wpdb->prepare( 'SELECT voter_hash, name, email, fields FROM %i WHERE poll_id = %s', self::table(), $poll_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- this plugin's own table, read for an export only
 		$found = array();
 		foreach ( (array) $rows as $row ) {
 			$found[ $row->voter_hash ] = array(
-				'name'  => $row->name,
-				'email' => $row->email,
+				'name'   => $row->name,
+				'email'  => $row->email,
+				'fields' => self::decode( isset( $row->fields ) ? $row->fields : '' ),
 			);
 		}
 		return $found;
+	}
+
+	// the stored fields: a list of array( label, value )
+	public static function decode( $json ) {
+		$list = json_decode( (string) $json, true );
+		return is_array( $list ) ? array_values( array_filter( $list, fn( $pair ) => is_array( $pair ) && 2 === count( $pair ) ) ) : array();
+	}
+
+	// one voter's fields as "City: Dhaka" lines
+	public static function field_lines( $fields ) {
+		return array_map( fn( $pair ) => $pair[0] . ': ' . $pair[1], (array) $fields );
 	}
 
 	public static function forget_voter( $poll_id, $voter ) {
@@ -375,31 +459,41 @@ class Contacts {
 
 	public static function export_personal( $email ) {
 		global $wpdb;
-		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT id, poll_id, name, email, created FROM %i WHERE email = %s LIMIT 500', self::table(), $email ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- this plugin's own table, a privacy request
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT id, poll_id, name, email, fields, created FROM %i WHERE email = %s LIMIT 500', self::table(), $email ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- this plugin's own table, a privacy request
 		$data = array();
 		foreach ( (array) $rows as $row ) {
 			$info   = Export::poll( $row->poll_id );
+			$extra  = array_map(
+				fn( $pair ) => array(
+					'name'  => $pair[0],
+					'value' => $pair[1],
+				),
+				self::decode( $row->fields )
+			);
 			$data[] = array(
 				'group_id'    => 'softicon-poll',
 				'group_label' => __( 'Polls', 'softicon-poll' ),
 				'item_id'     => 'alpl-contact-' . $row->id,
-				'data'        => array(
+				'data'        => array_merge(
 					array(
-						'name'  => __( 'Poll', 'softicon-poll' ),
-						'value' => $info['settings'] ? Export::plain( $info['settings']['question'] ) : $row->poll_id,
+						array(
+							'name'  => __( 'Poll', 'softicon-poll' ),
+							'value' => $info['settings'] ? Export::plain( $info['settings']['question'] ) : $row->poll_id,
+						),
+						array(
+							'name'  => __( 'Name', 'softicon-poll' ),
+							'value' => $row->name,
+						),
+						array(
+							'name'  => __( 'Email', 'softicon-poll' ),
+							'value' => $row->email,
+						),
+						array(
+							'name'  => __( 'Date', 'softicon-poll' ),
+							'value' => Export::when( $row->created ),
+						),
 					),
-					array(
-						'name'  => __( 'Name', 'softicon-poll' ),
-						'value' => $row->name,
-					),
-					array(
-						'name'  => __( 'Email', 'softicon-poll' ),
-						'value' => $row->email,
-					),
-					array(
-						'name'  => __( 'Date', 'softicon-poll' ),
-						'value' => Export::when( $row->created ),
-					),
+					$extra
 				),
 			);
 		}

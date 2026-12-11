@@ -179,6 +179,10 @@ class Rest {
 			case 'never':
 				$shows = current_user_can( 'edit_post', $settings['owner'] );
 				break;
+			case 'date':
+				// voters wait for the date too, like with "When closed"; a poll that ends first shows them then
+				$shows = $ended || ( ! empty( $settings['resultsDate'] ) && $settings['resultsDate']->getTimestamp() <= time() );
+				break;
 			default:
 				$shows = $voted || $ended;
 		}
@@ -198,7 +202,7 @@ class Rest {
 
 		$results = null;
 		if ( self::shows( $settings, $voted, $open ) ) {
-			$all    = Votes::results( $id );
+			$all    = Votes::results( $id, isset( $settings['since'] ) ? $settings['since'] : '' );
 			$counts = array();
 			// votes for answers removed since then are left out
 			foreach ( $settings['options'] as $option ) {
@@ -268,7 +272,8 @@ class Rest {
 		foreach ( $found as $id => $settings ) {
 			$id    = (string) $id;
 			$voted = (bool) Votes::choices_of( $id, Votes::voter( $id ) ) || self::cookie( $settings );
-			if ( self::shows( $settings, $voted, Block::is_open( $settings ) ) ) {
+			// a poll that starts over counts its own period, not from the cache
+			if ( empty( $settings['since'] ) && self::shows( $settings, $voted, Block::is_open( $settings ) ) ) {
 				$shown[] = $id;
 			}
 		}
@@ -391,9 +396,11 @@ class Rest {
 		return self::respond( array( 'taken' => $owner && absint( $request['post'] ) !== $owner ) );
 	}
 
-	// every count, also for answers removed since; an empty list stays a JSON object
+	// every count, also for answers removed since; an empty list stays a JSON object. A poll that starts over every day,
+	// week or month counts this period, like its page
 	private static function raw_results( $poll_id ) {
-		$results           = Votes::results( $poll_id );
+		$settings          = self::poll( $poll_id );
+		$results           = Votes::results( $poll_id, is_wp_error( $settings ) || empty( $settings['since'] ) ? '' : $settings['since'] );
 		$results['counts'] = (object) $results['counts'];
 		return $results;
 	}

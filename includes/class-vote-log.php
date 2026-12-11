@@ -75,6 +75,8 @@ class Vote_Log {
 		$written = Other::of( $poll_id, $voters );
 		$details = Contacts::of( $poll_id, $voters );
 		$results = Votes::results( $poll_id );
+		// an add-on's own lines per voter, such as SoftIcon Poll Pro's reasons: voter => array( lines )
+		$extra = (array) apply_filters( 'alpl_vote_log_extra', array(), $poll_id, $voters );
 
 		$users = array();
 		foreach ( array_unique( array_filter( wp_list_pluck( $log, 'user' ) ) ) as $user_id ) {
@@ -104,6 +106,7 @@ class Vote_Log {
 				'written' => isset( $written[ $vote['voter'] ] ) ? $written[ $vote['voter'] ] : '',
 				'name'    => isset( $details[ $vote['voter'] ] ) ? $details[ $vote['voter'] ]['name'] : '',
 				'email'   => isset( $details[ $vote['voter'] ] ) ? $details[ $vote['voter'] ]['email'] : '',
+				'fields'  => array_merge( isset( $details[ $vote['voter'] ] ) ? Contacts::field_lines( $details[ $vote['voter'] ]['fields'] ) : array(), isset( $extra[ $vote['voter'] ] ) ? (array) $extra[ $vote['voter'] ] : array() ),
 			);
 		}
 
