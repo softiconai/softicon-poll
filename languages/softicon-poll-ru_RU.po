@@ -1,0 +1,3506 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: SoftIcon Poll\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: SoftIcon\n"
+"Language-Team: SoftIcon\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-11T13:41:56+00:00\n"
+"PO-Revision-Date: 2026-12-11 12:00+0000\n"
+"Language: ru_RU\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+"X-Domain: softicon-poll\n"
+
+#. Plugin Name of the plugin
+#: softicon-poll.php
+msgid "SoftIcon Poll – Poll & Survey Block"
+msgstr "SoftIcon Poll – блок опросов и анкет"
+
+#. Description of the plugin
+#: softicon-poll.php
+msgid "A poll block for the block editor. Votes are saved on your own site, no account or outside service needed."
+msgstr "Блок опросов для блочного редактора. Голоса сохраняются на вашем сайте, без аккаунта и внешних сервисов."
+
+#. Author of the plugin
+#: softicon-poll.php
+msgid "softiconai"
+msgstr "softiconai"
+
+#. Author URI of the plugin
+#: softicon-poll.php
+msgid "https://profiles.wordpress.org/softiconai/"
+msgstr "https://profiles.wordpress.org/softiconai/"
+
+#. translators: %d: how many answers a visitor may pick
+#: build/render.php:106
+#: build/index.js:12
+#, php-format,js-format
+msgid "Choose up to %d answer."
+msgid_plural "Choose up to %d answers."
+msgstr[0] "Выберите до %d ответа."
+msgstr[1] "Выберите до %d ответов."
+msgstr[2] "Выберите до %d ответов."
+
+#: build/render.php:107
+#: build/index.js:12
+msgid "Choose one or more answers."
+msgstr "Выберите один или несколько ответов."
+
+#. translators: %s: the date and time the poll opens
+#: build/render.php:113
+#: build/view.js:8
+#, php-format,js-format
+msgid "Voting opens on %s."
+msgstr "Голосование откроется %s."
+
+#: build/render.php:115
+#: includes/class-rest.php:336
+#: build/view.js:8
+msgid "This poll is closed."
+msgstr "Этот опрос закрыт."
+
+#. translators: %s: the date and time the poll closes
+#: build/render.php:118
+#: build/view.js:5
+#, php-format,js-format
+msgid "Voting ends on %s."
+msgstr "Голосование закончится %s."
+
+#. translators: %d: the answer's position, like 1
+#. translators: %d: the answer's number in the poll
+#: build/render.php:148
+#: includes/class-export.php:180
+#: build/index.js:5
+#: build/index.js:7
+#: build/index.js:13
+#, php-format,js-format
+msgid "Answer %d"
+msgstr "Ответ %d"
+
+#. translators: %s: the answer's text
+#: build/render.php:167
+#, php-format
+msgid "More about %s (opens in a new tab)"
+msgstr "Подробнее о %s (откроется в новой вкладке)"
+
+#: build/render.php:186
+#: includes/class-contacts.php:480
+#: includes/class-dashboard.php:179
+#: includes/class-duplicate.php:91
+#: includes/class-shortcode.php:35
+#: build/dashboard.js:1
+msgid "Poll"
+msgstr "Опрос"
+
+#: build/render.php:203
+#: includes/class-contacts.php:484
+#: includes/class-export.php:205
+msgid "Name"
+msgstr "Имя"
+
+#: build/render.php:206
+#: includes/class-contacts.php:488
+#: includes/class-export.php:206
+#: build/dashboard.js:18
+#: build/dashboard.js:21
+#: build/view.js:2
+msgid "Email"
+msgstr "Email"
+
+#: build/render.php:219
+msgid "Choose…"
+msgstr "Выберите…"
+
+#: build/render.php:238
+#: build/index.js:7
+#: build/index.js:13
+msgid "Vote"
+msgstr "Голосовать"
+
+#: build/render.php:240
+msgid "View results"
+msgstr "Посмотреть результаты"
+
+#: build/render.php:259
+msgid "Back to vote"
+msgstr "Вернуться к голосованию"
+
+#: build/render.php:267
+msgid "Please turn on JavaScript to vote."
+msgstr "Включите JavaScript, чтобы проголосовать."
+
+#: includes/class-black-friday.php:36
+#: includes/class-contacts.php:446
+#: includes/class-contacts.php:454
+#: includes/class-dashboard.php:178
+#: includes/class-dashboard.php:187
+#: includes/class-dashboard.php:552
+msgid "SoftIcon Poll"
+msgstr "SoftIcon Poll"
+
+#: includes/class-black-friday.php:40
+#: includes/class-dashboard.php:272
+msgid "Analytics"
+msgstr "Аналитика"
+
+#: includes/class-black-friday.php:40
+msgid "Live results"
+msgstr "Живые результаты"
+
+#: includes/class-black-friday.php:40
+msgid "QR code voting"
+msgstr "Голосование по QR-коду"
+
+#: includes/class-black-friday.php:40
+msgid "Presentation mode"
+msgstr "Режим презентации"
+
+#. translators: %s: the discount, e.g. 40%
+#: includes/class-black-friday.php:52
+#, php-format
+msgid "Black Friday: Save %s!"
+msgstr "Чёрная пятница: экономия %s!"
+
+#. translators: 1: plugin name, 2: the discount, e.g. 40%
+#: includes/class-black-friday.php:92
+#, php-format
+msgid "%1$s's Biggest Black Friday Sale is Live – %2$s OFF!"
+msgstr "Самая большая распродажа Чёрной пятницы от %1$s уже идёт – скидка %2$s!"
+
+#. translators: 1: plugin name, 2: the discount, 3: the coupon code
+#: includes/class-black-friday.php:96
+#, php-format
+msgid "The biggest deal of the year: get %1$s Pro at %2$s off until 5 December with code %3$s, and unlock every Pro feature at the lowest price of the year."
+msgstr "Лучшее предложение года: получите %1$s Pro со скидкой %2$s до 5 декабря по коду %3$s и откройте все функции Pro по самой низкой цене года."
+
+#: includes/class-black-friday.php:98
+msgid "Unlock PRO Features →"
+msgstr "Открыть функции PRO →"
+
+#: includes/class-black-friday.php:101
+msgid "Pro features"
+msgstr "Функции Pro"
+
+#: includes/class-black-friday.php:103
+msgid "And much more →"
+msgstr "И многое другое →"
+
+#: includes/class-black-friday.php:105
+msgid "Dismiss"
+msgstr "Скрыть"
+
+#: includes/class-block.php:238
+#: includes/class-export.php:198
+#: build/index.js:2
+msgid "Written answer"
+msgstr "Свой ответ"
+
+#: includes/class-captcha.php:74
+#: build/view.js:2
+msgid "Please confirm that you are not a robot, then vote again."
+msgstr "Подтвердите, что вы не робот, и проголосуйте ещё раз."
+
+#: includes/class-contacts.php:137
+msgid "Please enter a valid email address."
+msgstr "Введите корректный адрес email."
+
+#: includes/class-contacts.php:145
+msgid "Please enter your name and email to vote."
+msgstr "Введите имя и email, чтобы проголосовать."
+
+#: includes/class-contacts.php:145
+msgid "Please enter your email to vote."
+msgstr "Введите email, чтобы проголосовать."
+
+#: includes/class-contacts.php:145
+msgid "Please enter your name to vote."
+msgstr "Введите имя, чтобы проголосовать."
+
+#: includes/class-contacts.php:150
+msgid "Please tick the box to agree before you vote."
+msgstr "Отметьте флажок согласия перед голосованием."
+
+#: includes/class-contacts.php:173
+#: build/index.js:11
+msgid "Yes"
+msgstr "Да"
+
+#. translators: %s: the field's label, like City
+#: includes/class-contacts.php:176
+#, php-format
+msgid "Please check the field \"%s\"."
+msgstr "Проверьте поле «%s»."
+
+#. translators: %s: the field's label, like City
+#: includes/class-contacts.php:184
+#, php-format
+msgid "Please fill in \"%s\" to vote."
+msgstr "Заполните «%s», чтобы проголосовать."
+
+#: includes/class-contacts.php:314
+msgid "This does not look like a Mailchimp API key. It ends with the data center, such as -us21."
+msgstr "Это не похоже на API-ключ Mailchimp. Он заканчивается дата-центром, например -us21."
+
+#. translators: %s: Mailchimp's own error message
+#: includes/class-contacts.php:336
+#, php-format
+msgid "Mailchimp said: %s"
+msgstr "Ответ Mailchimp: %s"
+
+#: includes/class-contacts.php:422
+msgid "Please enter your Mailchimp API key."
+msgstr "Введите API-ключ Mailchimp."
+
+#: includes/class-contacts.php:475
+#: includes/class-dashboard.php:239
+#: includes/class-shortcode.php:34
+#: includes/class-shortcode.php:36
+#: build/poll-list/index.js:1
+msgid "Polls"
+msgstr "Опросы"
+
+#: includes/class-contacts.php:492
+#: build/index.js:3
+msgid "Date"
+msgstr "Дата"
+
+#: includes/class-dashboard.php:158
+msgid "What's new in SoftIcon Poll 1.4"
+msgstr "Что нового в SoftIcon Poll 1.4"
+
+#: includes/class-dashboard.php:158
+msgid "Need more than a list of answers?"
+msgstr "Нужно больше, чем список ответов?"
+
+#: includes/class-dashboard.php:159
+#: build/dashboard.js:19
+msgid "Move from WP-Polls, YOP Poll or Democracy Poll"
+msgstr "Переход с WP-Polls, YOP Poll или Democracy Poll"
+
+#: includes/class-dashboard.php:159
+msgid "Years of votes in an old poll plugin?"
+msgstr "Годы голосов в старом плагине опросов?"
+
+#: includes/class-dashboard.php:160
+msgid "A question of the week, on autopilot"
+msgstr "Вопрос недели на автопилоте"
+
+#: includes/class-dashboard.php:160
+msgid "A new poll by hand every week?"
+msgstr "Каждую неделю новый опрос вручную?"
+
+#: includes/class-dashboard.php:161
+msgid "Find out why people voted (Pro)"
+msgstr "Узнайте, почему люди так проголосовали (Pro)"
+
+#: includes/class-dashboard.php:161
+msgid "Votes, but no idea why?"
+msgstr "Голоса есть, а причины неизвестны?"
+
+#: includes/class-dashboard.php:162
+msgid "Leads, a vote log and scheduled polls"
+msgstr "Контакты, журнал голосов и запланированные опросы"
+
+#: includes/class-dashboard.php:162
+msgid "Getting votes, but nothing more?"
+msgstr "Голоса есть, а больше ничего?"
+
+#: includes/class-dashboard.php:163
+#: build/dashboard.js:22
+msgid "Turn votes into leads with Mailchimp"
+msgstr "Превращайте голоса в контакты с Mailchimp"
+
+#: includes/class-dashboard.php:163
+msgid "Voters vote, then leave?"
+msgstr "Посетители голосуют и уходят?"
+
+#: includes/class-dashboard.php:164
+#: build/dashboard.js:12
+msgid "Delete fake votes with the vote log"
+msgstr "Удаляйте фальшивые голоса в журнале голосов"
+
+#: includes/class-dashboard.php:164
+msgid "A fake or test vote in your results?"
+msgstr "Фальшивый или тестовый голос в результатах?"
+
+#: includes/class-dashboard.php:165
+#: build/dashboard.js:21
+msgid "Schedule polls and get votes by email"
+msgstr "Планируйте опросы и получайте голоса по email"
+
+#: includes/class-dashboard.php:165
+msgid "Opening and checking polls by hand?"
+msgstr "Открываете и проверяете опросы вручную?"
+
+#: includes/class-dashboard.php:166
+msgid "SoftIcon Poll in 30 seconds"
+msgstr "SoftIcon Poll за 30 секунд"
+
+#: includes/class-dashboard.php:166
+msgid "New to SoftIcon Poll?"
+msgstr "Впервые в SoftIcon Poll?"
+
+#: includes/class-dashboard.php:167
+msgid "Members-only polls: only logged-in users can vote"
+msgstr "Опросы только для участников: голосуют только вошедшие пользователи"
+
+#: includes/class-dashboard.php:167
+msgid "Only your members should vote?"
+msgstr "Голосовать должны только ваши участники?"
+
+#: includes/class-dashboard.php:187
+#: includes/class-dashboard.php:199
+msgid "Dashboard"
+msgstr "Консоль"
+
+#: includes/class-dashboard.php:201
+#: includes/class-dashboard.php:250
+msgid "Free vs Pro"
+msgstr "Free и Pro"
+
+#: includes/class-dashboard.php:208
+#: build/dashboard.js:3
+msgid "Video tutorials"
+msgstr "Видеоуроки"
+
+#: includes/class-dashboard.php:238
+msgid "Welcome"
+msgstr "Добро пожаловать"
+
+#: includes/class-dashboard.php:249
+#: build/dashboard.js:33
+msgid "Pricing"
+msgstr "Цены"
+
+#: includes/class-dashboard.php:252
+#: build/index.js:7
+msgid "Help"
+msgstr "Справка"
+
+#: includes/class-dashboard.php:270
+msgid "Manage"
+msgstr "Управление"
+
+#: includes/class-dashboard.php:272
+msgid "Votes over time, by period"
+msgstr "Голоса во времени, по периодам"
+
+#: includes/class-dashboard.php:273
+msgid "Settings"
+msgstr "Настройки"
+
+#: includes/class-dashboard.php:273
+msgid "CAPTCHA, email and Mailchimp"
+msgstr "CAPTCHA, email и Mailchimp"
+
+#: includes/class-dashboard.php:354
+#: includes/class-dashboard.php:448
+#: includes/class-export.php:46
+msgid "(no title)"
+msgstr "(без названия)"
+
+#: includes/class-dashboard.php:552
+msgid "SoftIcon Poll Pro"
+msgstr "SoftIcon Poll Pro"
+
+#: includes/class-dashboard.php:556
+msgid "The Poll dashboard needs JavaScript."
+msgstr "Для панели опросов нужен JavaScript."
+
+#: includes/class-duplicate.php:41
+#: build/dashboard.js:15
+msgid "Duplicate"
+msgstr "Дублировать"
+
+#: includes/class-duplicate.php:78
+msgid "You cannot duplicate this poll."
+msgstr "Вы не можете дублировать этот опрос."
+
+#: includes/class-duplicate.php:82
+#: includes/class-rest.php:156
+#: includes/class-vote-log.php:149
+msgid "This poll could not be found."
+msgstr "Этот опрос не найден."
+
+#. translators: %s: the name of the poll that was copied
+#: includes/class-duplicate.php:106
+#, php-format
+msgid "%s (copy)"
+msgstr "%s (копия)"
+
+#: includes/class-export.php:140
+msgid "Sorry, you are not allowed to export polls."
+msgstr "У вас нет прав на экспорт опросов."
+
+#: includes/class-export.php:155
+msgid "This poll was not found."
+msgstr "Этот опрос не найден."
+
+#: includes/class-export.php:193
+#: includes/class-notify.php:81
+#: includes/class-vote-log.php:105
+msgid "(removed answer)"
+msgstr "(удалённый ответ)"
+
+#: includes/class-export.php:196
+msgid "Date and time"
+msgstr "Дата и время"
+
+#: includes/class-export.php:196
+#: build/index.js:3
+#: build/index.js:7
+msgid "Answers"
+msgstr "Ответы"
+
+#: includes/class-export.php:212
+msgid "Account"
+msgstr "Аккаунт"
+
+#: includes/class-export.php:242
+#: build/dashboard.js:9
+msgid "Added by hand"
+msgstr "Добавлено вручную"
+
+#: includes/class-export.php:291
+#: includes/class-export.php:322
+#: build/dashboard.js:18
+#: build/index.js:13
+msgid "Question"
+msgstr "Вопрос"
+
+#: includes/class-export.php:292
+#: build/dashboard.js:34
+msgid "Period"
+msgstr "Период"
+
+#: includes/class-export.php:294
+#: build/dashboard.js:11
+#: build/dashboard.js:12
+#: build/index.js:7
+msgid "Answer"
+msgstr "Ответ"
+
+#: includes/class-export.php:294
+#: build/dashboard.js:11
+#: build/dashboard.js:15
+#: build/dashboard.js:34
+#: build/index.js:2
+#: build/index.js:8
+msgid "Votes"
+msgstr "Голоса"
+
+#: includes/class-export.php:294
+msgid "Percent of voters"
+msgstr "Доля проголосовавших"
+
+#: includes/class-export.php:302
+msgid "(removed answers)"
+msgstr "(удалённые ответы)"
+
+#: includes/class-export.php:305
+#: includes/class-export.php:322
+#: build/dashboard.js:18
+#: build/dashboard.js:34
+msgid "Voters"
+msgstr "Проголосовавшие"
+
+#: includes/class-export.php:322
+#: build/dashboard.js:18
+msgid "Where"
+msgstr "Где"
+
+#: includes/class-export.php:322
+#: build/index.js:4
+msgid "Type"
+msgstr "Тип"
+
+#: includes/class-export.php:322
+#: build/dashboard.js:18
+msgid "Status"
+msgstr "Состояние"
+
+#: includes/class-export.php:322
+msgid "First vote"
+msgstr "Первый голос"
+
+#: includes/class-export.php:322
+msgid "Last vote"
+msgstr "Последний голос"
+
+#: includes/class-export.php:322
+#: includes/class-shortcode.php:107
+#: includes/class-shortcode.php:112
+#: build/dashboard.js:3
+#: build/dashboard.js:18
+#: build/index.js:8
+msgid "Shortcode"
+msgstr "Шорткод"
+
+#: includes/class-export.php:322
+msgid "Poll ID"
+msgstr "ID опроса"
+
+#: includes/class-export.php:324
+#: build/dashboard.js:15
+msgid "Not found"
+msgstr "Не найдено"
+
+#: includes/class-export.php:324
+#: build/dashboard.js:14
+msgid "Open"
+msgstr "Открыть"
+
+#: includes/class-export.php:324
+#: build/dashboard.js:14
+msgid "Closed"
+msgstr "Закрыт"
+
+#: includes/class-import.php:118
+msgid "No polls of this plugin were found."
+msgstr "Опросы этого плагина не найдены."
+
+#: includes/class-import.php:306
+msgid "Imported poll"
+msgstr "Импортированный опрос"
+
+#. translators: %s: the answer's text
+#: includes/class-media.php:131
+#, php-format
+msgid "Play video: %s"
+msgstr "Воспроизвести видео: %s"
+
+#. translators: %s: a number of people
+#. translators: %s: number of people who voted
+#: includes/class-notify.php:67
+#: build/index.js:6
+#, php-format,js-format
+msgid "%s person voted."
+msgid_plural "%s people voted."
+msgstr[0] "Проголосовал %s человек."
+msgstr[1] "Проголосовали %s человека."
+msgstr[2] "Проголосовали %s человек."
+
+#. translators: %s: the answers the voter chose
+#: includes/class-notify.php:83
+#, php-format
+msgid "Answer: %s"
+msgstr "Ответ: %s"
+
+#. translators: %s: what the voter wrote in "Other"
+#: includes/class-notify.php:87
+#, php-format
+msgid "Written answer: %s"
+msgstr "Свой ответ: %s"
+
+#. translators: %s: the voter's display name
+#: includes/class-notify.php:92
+#, php-format
+msgid "Account: %s"
+msgstr "Аккаунт: %s"
+
+#. translators: %s: the date and time of the vote
+#: includes/class-notify.php:100
+#, php-format
+msgid "When: %s"
+msgstr "Когда: %s"
+
+#: includes/class-notify.php:103
+msgid "Results so far:"
+msgstr "Результаты на данный момент:"
+
+#: includes/class-notify.php:106
+msgid "Every vote of this poll:"
+msgstr "Все голоса этого опроса:"
+
+#. translators: %s: the title of the page or post with the poll
+#: includes/class-notify.php:109
+#, php-format
+msgid "In: %s"
+msgstr "Где: %s"
+
+#: includes/class-notify.php:112
+msgid "You get this email because \"Email me each vote\" is on in this poll's settings."
+msgstr "Вы получили это письмо, потому что в настройках этого опроса включено «Присылать мне каждый голос»."
+
+#: includes/class-notify.php:114
+msgid "New vote"
+msgstr "Новый голос"
+
+#. translators: %s: what was typed instead of an email address
+#: includes/class-notify.php:157
+#, php-format
+msgid "\"%s\" is not an email address."
+msgstr "«%s» — это не адрес email."
+
+#: includes/class-other.php:77
+#: vendor/fs-lite/fs-lite.php:527
+#: build/dashboard.js:34
+#: build/index.js:7
+msgid "Other"
+msgstr "Другое"
+
+#: includes/class-other.php:105
+#: build/view.js:2
+msgid "Please write your answer."
+msgstr "Напишите свой ответ."
+
+#: includes/class-other.php:245
+msgid "This answer could not be added."
+msgstr "Не удалось добавить этот ответ."
+
+#: includes/class-other.php:252
+msgid "The poll was not found in its post."
+msgstr "Опрос не найден в своей записи."
+
+#: includes/class-rest.php:239
+msgid "Please vote on the site itself."
+msgstr "Голосуйте на самом сайте."
+
+#: includes/class-rest.php:323
+msgid "Too many votes from your network. Please try again in a minute."
+msgstr "Слишком много голосов из вашей сети. Попробуйте снова через минуту."
+
+#: includes/class-rest.php:333
+msgid "Voting has not started yet."
+msgstr "Голосование ещё не началось."
+
+#: includes/class-rest.php:339
+#: build/view.js:8
+msgid "Please log in to vote."
+msgstr "Войдите, чтобы проголосовать."
+
+#: includes/class-rest.php:341
+msgid "You have already voted."
+msgstr "Вы уже проголосовали."
+
+#: includes/class-rest.php:346
+msgid "You cannot vote in this poll."
+msgstr "Вы не можете голосовать в этом опросе."
+
+#: includes/class-rest.php:352
+#: includes/class-vote-log.php:152
+msgid "Please choose a valid answer."
+msgstr "Выберите корректный ответ."
+
+#: includes/class-rules.php:111
+msgid "Your account cannot vote in this poll."
+msgstr "Ваш аккаунт не может голосовать в этом опросе."
+
+#: includes/class-rules.php:127
+msgid "You can vote again next hour."
+msgstr "Проголосовать снова можно в следующий час."
+
+#: includes/class-rules.php:128
+msgid "You can vote again tomorrow."
+msgstr "Проголосовать снова можно завтра."
+
+#: includes/class-rules.php:129
+msgid "You can vote again next week."
+msgstr "Проголосовать снова можно на следующей неделе."
+
+#: includes/class-rules.php:130
+msgid "You can vote again next month."
+msgstr "Проголосовать снова можно в следующем месяце."
+
+#: includes/class-rules.php:132
+#: build/index.js:7
+#: build/view.js:9
+msgid "Thanks for voting!"
+msgstr "Спасибо за ваш голос!"
+
+#: includes/class-shortcode.php:37
+#: includes/class-shortcode.php:38
+#: build/dashboard.js:3
+#: build/dashboard.js:13
+#: build/dashboard.js:18
+msgid "Add a poll"
+msgstr "Добавить опрос"
+
+#: includes/class-shortcode.php:39
+msgid "Edit poll"
+msgstr "Редактировать опрос"
+
+#: includes/class-shortcode.php:40
+msgid "All Polls"
+msgstr "Все опросы"
+
+#: includes/class-shortcode.php:41
+msgid "No polls yet."
+msgstr "Опросов пока нет."
+
+#: includes/class-shortcode.php:42
+msgid "No polls in the trash."
+msgstr "В корзине нет опросов."
+
+#: includes/class-shortcode.php:43
+#: build/dashboard.js:18
+msgid "Search polls"
+msgstr "Искать опросы"
+
+#: includes/class-shortcode.php:112
+msgid "Click to copy"
+msgstr "Нажмите, чтобы скопировать"
+
+#: includes/class-shortcode.php:122
+#: build/dashboard.js:1
+#: build/dashboard.js:19
+#: build/index.js:8
+#: build/view.js:2
+msgid "Copied"
+msgstr "Скопировано"
+
+#: includes/class-types.php:57
+#: build/index.js:2
+msgid "Very bad"
+msgstr "Очень плохо"
+
+#: includes/class-types.php:58
+#: build/index.js:2
+#: build/index.js:11
+msgid "Bad"
+msgstr "Плохо"
+
+#: includes/class-types.php:59
+#: build/index.js:2
+#: build/index.js:11
+msgid "Okay"
+msgstr "Нормально"
+
+#: includes/class-types.php:60
+#: build/index.js:2
+#: build/index.js:11
+msgid "Good"
+msgstr "Хорошо"
+
+#: includes/class-types.php:61
+#: build/index.js:2
+#: build/index.js:11
+msgid "Excellent"
+msgstr "Отлично"
+
+#. translators: 1: a rating, like 4, 2: the highest rating, like 5
+#: includes/class-types.php:68
+#: build/index.js:3
+#, php-format,js-format
+msgid "%1$d star out of %2$d"
+msgid_plural "%1$d stars out of %2$d"
+msgstr[0] "%1$d звезда из %2$d"
+msgstr[1] "%1$d звезды из %2$d"
+msgstr[2] "%1$d звёзд из %2$d"
+
+#: includes/class-types.php:84
+#: build/index.js:2
+#: build/index.js:11
+msgid "Like"
+msgstr "Нравится"
+
+#: includes/class-types.php:85
+#: build/index.js:2
+#: build/index.js:11
+msgid "Dislike"
+msgstr "Не нравится"
+
+#. translators: %d: the id of a user account that was deleted
+#: includes/class-vote-log.php:89
+#, php-format
+msgid "Deleted user #%d"
+msgstr "Удалённый пользователь #%d"
+
+#: includes/class-vote-log.php:138
+msgid "This vote could not be found."
+msgstr "Этот голос не найден."
+
+#: includes/class-votes.php:33
+msgid "When you vote in a poll on this site, we save which answers you chose. To allow one vote per person, we also save a scrambled code made from your user account if you are logged in, or else from your IP address. Your IP address itself is not saved, and the code cannot be turned back into it."
+msgstr "Когда вы голосуете в опросе на этом сайте, мы сохраняем выбранные вами ответы. Чтобы каждый человек голосовал один раз, мы также сохраняем зашифрованный код, созданный из вашего аккаунта, если вы вошли, а иначе — из вашего IP-адреса. Сам IP-адрес не сохраняется, и код нельзя превратить обратно в него."
+
+#: includes/class-votes.php:34
+msgid "If you are not logged in, your browser also gets a cookie named alpl_voted_ followed by the poll's id, for one year, so the site remembers that you voted. The votes stay on this site and are not sent to anyone else."
+msgstr "Если вы не вошли, ваш браузер также получает cookie с именем alpl_voted_ и ID опроса на один год, чтобы сайт помнил, что вы проголосовали. Голоса остаются на этом сайте и никому больше не отправляются."
+
+#: includes/class-votes.php:35
+msgid "If a poll has an \"Other\" answer and you write your own, the text you write is saved on this site with your vote. If you are logged in, the site also saves which account voted, so its administrators can see it in the list of votes."
+msgstr "Если в опросе есть ответ «Другое» и вы пишете свой, ваш текст сохраняется на этом сайте вместе с голосом. Если вы вошли, сайт также сохраняет, какой аккаунт проголосовал, чтобы администраторы видели это в списке голосов."
+
+#: includes/class-votes.php:36
+msgid "Some polls ask for your name and email address. What you enter is saved on this site with your vote. If the poll says so, your email address and name are also added to the site's mailing list at Mailchimp, which sends its own emails under its own privacy policy."
+msgstr "Некоторые опросы спрашивают ваше имя и email. Введённые данные сохраняются на этом сайте вместе с голосом. Если в опросе это указано, ваш email и имя также добавляются в список рассылки сайта в Mailchimp, который отправляет свои письма по своей политике конфиденциальности."
+
+#: includes/class-votes.php:39
+msgid "Some polls check that a person is voting with a CAPTCHA service. On those polls your browser loads the service's script, which may set its own cookies, and when you vote, the CAPTCHA answer and your IP address are sent to the service to be checked."
+msgstr "Некоторые опросы проверяют с помощью сервиса CAPTCHA, что голосует человек. В таких опросах ваш браузер загружает скрипт сервиса, который может устанавливать свои cookie, а при голосовании ответ CAPTCHA и ваш IP-адрес отправляются сервису для проверки."
+
+#: vendor/fs-lite/fs-lite.php:75
+#: vendor/fs-lite/fs-lite.php:92
+msgid "Opt in"
+msgstr "Подписаться"
+
+#: vendor/fs-lite/fs-lite.php:375
+msgid "You are not allowed to do this."
+msgstr "У вас нет прав на это действие."
+
+#: vendor/fs-lite/fs-lite.php:391
+msgid "This link has expired. Please opt in again from the Poll dashboard."
+msgstr "Срок действия ссылки истёк. Подпишитесь снова из панели опросов."
+
+#: vendor/fs-lite/fs-lite.php:495
+#: vendor/fs-lite/fs-lite.php:569
+msgid "Could not reach Freemius. Please try again."
+msgstr "Не удалось связаться с Freemius. Попробуйте ещё раз."
+
+#: vendor/fs-lite/fs-lite.php:507
+msgid "Opt Out"
+msgstr "Отказаться"
+
+#: vendor/fs-lite/fs-lite.php:509
+msgid "Opt In"
+msgstr "Подписаться"
+
+#: vendor/fs-lite/fs-lite.php:518
+msgid "I no longer need the plugin"
+msgstr "Плагин мне больше не нужен"
+
+#: vendor/fs-lite/fs-lite.php:519
+msgid "I could not figure out how to set it up"
+msgstr "Я не разобрался, как его настроить"
+
+#: vendor/fs-lite/fs-lite.php:519
+msgid "Where did you get stuck?"
+msgstr "На чём вы застряли?"
+
+#: vendor/fs-lite/fs-lite.php:520
+msgid "It is not what I was looking for"
+msgstr "Это не то, что я искал"
+
+#: vendor/fs-lite/fs-lite.php:520
+msgid "What were you looking for?"
+msgstr "Что вы искали?"
+
+#: vendor/fs-lite/fs-lite.php:521
+msgid "I found a better plugin"
+msgstr "Я нашёл плагин лучше"
+
+#: vendor/fs-lite/fs-lite.php:521
+msgid "Which plugin?"
+msgstr "Какой плагин?"
+
+#: vendor/fs-lite/fs-lite.php:522
+msgid "I only needed it for a short time"
+msgstr "Он был нужен мне только на короткое время"
+
+#: vendor/fs-lite/fs-lite.php:523
+msgid "It is not working"
+msgstr "Он не работает"
+
+#: vendor/fs-lite/fs-lite.php:523
+msgid "What did not work? We would like to fix it."
+msgstr "Что не заработало? Мы хотим это исправить."
+
+#: vendor/fs-lite/fs-lite.php:524
+msgid "I need a feature it does not have"
+msgstr "Мне нужна функция, которой нет"
+
+#: vendor/fs-lite/fs-lite.php:524
+msgid "Which feature?"
+msgstr "Какая функция?"
+
+#: vendor/fs-lite/fs-lite.php:525
+msgid "It broke my site"
+msgstr "Он сломал мой сайт"
+
+#: vendor/fs-lite/fs-lite.php:526
+msgid "It is a temporary deactivation, I am fixing something"
+msgstr "Это временная деактивация, я кое-что исправляю"
+
+#: vendor/fs-lite/fs-lite.php:527
+msgid "A few words help us improve the plugin"
+msgstr "Пара слов поможет нам улучшить плагин"
+
+#: vendor/fs-lite/fs-lite.php:568
+msgid "Stop sending usage data to SoftIcon through Freemius? You can opt in again at any time."
+msgstr "Прекратить отправку данных об использовании в SoftIcon через Freemius? Вы можете снова подписаться в любой момент."
+
+#: vendor/fs-lite/fs-lite.php:572
+msgid "Quick question before you go"
+msgstr "Короткий вопрос перед уходом"
+
+#: vendor/fs-lite/fs-lite.php:573
+msgid "Why are you deactivating SoftIcon Poll? Your answer helps us make it better."
+msgstr "Почему вы деактивируете SoftIcon Poll? Ваш ответ поможет нам сделать его лучше."
+
+#: vendor/fs-lite/fs-lite.php:575
+msgid "Only your answer and an anonymous site ID are sent, when the plugin is deleted. No name or email unless you opted in before."
+msgstr "При удалении плагина отправляются только ваш ответ и анонимный ID сайта. Никаких имён и email, если вы не подписывались раньше."
+
+#: vendor/fs-lite/fs-lite.php:576
+msgid "Skip & Deactivate"
+msgstr "Пропустить и деактивировать"
+
+#: vendor/fs-lite/fs-lite.php:577
+#: build/index.js:6
+msgid "Cancel"
+msgstr "Отмена"
+
+#: vendor/fs-lite/fs-lite.php:578
+msgid "Submit & Deactivate"
+msgstr "Отправить и деактивировать"
+
+#: vendor/fs-lite/fs-lite.php:597
+msgid "Never miss an important update"
+msgstr "Не пропустите важные обновления"
+
+#. translators: %s: the admin's first name or user name
+#: vendor/fs-lite/fs-lite.php:599
+#, php-format
+msgid "Hi %s! Opt in to get emails about security fixes and new features, and to share some basic site data with SoftIcon through Freemius. It helps us make SoftIcon Poll better. If you skip, the plugin works just the same."
+msgstr "Здравствуйте, %s! Подпишитесь, чтобы получать письма об исправлениях безопасности и новых функциях и делиться базовыми данными сайта с SoftIcon через Freemius. Это помогает нам улучшать SoftIcon Poll. Если пропустите, плагин будет работать так же."
+
+#: vendor/fs-lite/fs-lite.php:600
+msgid "What is shared"
+msgstr "Что передаётся"
+
+#: vendor/fs-lite/fs-lite.php:602
+msgid "Your profile"
+msgstr "Ваш профиль"
+
+#: vendor/fs-lite/fs-lite.php:602
+msgid "Name and email address"
+msgstr "Имя и адрес email"
+
+#: vendor/fs-lite/fs-lite.php:603
+msgid "Your site"
+msgstr "Ваш сайт"
+
+#: vendor/fs-lite/fs-lite.php:603
+msgid "Site address, title and language, WordPress and PHP versions"
+msgstr "Адрес, название и язык сайта, версии WordPress и PHP"
+
+#: vendor/fs-lite/fs-lite.php:604
+msgid "Plugin events"
+msgstr "События плагина"
+
+#: vendor/fs-lite/fs-lite.php:604
+msgid "SoftIcon Poll version, activation, deactivation and uninstall"
+msgstr "Версия SoftIcon Poll, активация, деактивация и удаление"
+
+#: vendor/fs-lite/fs-lite.php:606
+msgid "Nothing about your posts, visitors, other plugins or themes. You can opt out at any time from the Plugins page."
+msgstr "Ничего о ваших записях, посетителях, других плагинах или темах. Вы можете отказаться в любой момент на странице «Плагины»."
+
+#: vendor/fs-lite/fs-lite.php:607
+msgid "Freemius privacy policy"
+msgstr "Политика конфиденциальности Freemius"
+
+#: vendor/fs-lite/fs-lite.php:611
+msgid "Allow & Continue"
+msgstr "Разрешить и продолжить"
+
+#: vendor/fs-lite/fs-lite.php:611
+msgid "Connecting…"
+msgstr "Подключение…"
+
+#: vendor/fs-lite/fs-lite.php:611
+#: vendor/fs-lite/fs-lite.php:649
+msgid "Could not reach Freemius right now. Please try again later."
+msgstr "Сейчас не удаётся связаться с Freemius. Попробуйте позже."
+
+#: vendor/fs-lite/fs-lite.php:613
+msgid "Skip"
+msgstr "Пропустить"
+
+#: vendor/fs-lite/fs-lite.php:617
+msgid "Check your email"
+msgstr "Проверьте почту"
+
+#: vendor/fs-lite/fs-lite.php:618
+msgid "We sent a confirmation email to"
+msgstr "Мы отправили письмо с подтверждением на"
+
+#: vendor/fs-lite/fs-lite.php:620
+msgid "Click the button in that email to finish. Until then, nothing is sent."
+msgstr "Нажмите кнопку в этом письме, чтобы завершить. До этого ничего не отправляется."
+
+#: vendor/fs-lite/fs-lite.php:621
+msgid "Not in your inbox?"
+msgstr "Нет во входящих?"
+
+#: vendor/fs-lite/fs-lite.php:622
+msgid "Look in your Spam or Junk folder (and Promotions in Gmail). Mark the email as \"Not spam\", then click the button in it."
+msgstr "Проверьте папку «Спам» или «Нежелательная почта» (и «Промоакции» в Gmail). Отметьте письмо как «Не спам», затем нажмите кнопку в нём."
+
+#: vendor/fs-lite/fs-lite.php:623
+msgid "Go to the Poll dashboard"
+msgstr "Перейти в панель опросов"
+
+#: vendor/fs-lite/fs-lite.php:624
+msgid "Send the email again"
+msgstr "Отправить письмо ещё раз"
+
+#: vendor/fs-lite/fs-lite.php:627
+msgid "Powered by Freemius"
+msgstr "Работает на Freemius"
+
+#: vendor/fs-lite/fs-lite.php:628
+msgid "Privacy Policy"
+msgstr "Политика конфиденциальности"
+
+#: vendor/fs-lite/fs-lite.php:629
+msgid "Terms of Service"
+msgstr "Условия обслуживания"
+
+#: vendor/fs-lite/fs-lite.php:642
+msgid "Thank you! You will now hear about important SoftIcon Poll updates."
+msgstr "Спасибо! Теперь вы будете узнавать о важных обновлениях SoftIcon Poll."
+
+#. translators: %s: email address
+#: vendor/fs-lite/fs-lite.php:646
+#, php-format
+msgid "Almost done: open the email we sent to %s and click the button in it. Not in your inbox? Look in your Spam or Junk folder and mark it as \"Not spam\"."
+msgstr "Почти готово: откройте письмо, которое мы отправили на %s, и нажмите кнопку в нём. Нет во входящих? Проверьте папку «Спам» или «Нежелательная почта» и отметьте письмо как «Не спам»."
+
+#: build/dashboard.js:1
+msgid "Locked"
+msgstr "Заблокировано"
+
+#: build/dashboard.js:1
+msgid "Poll Pro"
+msgstr "Poll Pro"
+
+#: build/dashboard.js:1
+msgid "Poll dashboard"
+msgstr "Панель опросов"
+
+#: build/dashboard.js:1
+msgid "Our plugins"
+msgstr "Наши плагины"
+
+#: build/dashboard.js:1
+msgid "Pro active"
+msgstr "Pro активен"
+
+#: build/dashboard.js:1
+msgid "Upgrade to Pro"
+msgstr "Перейти на Pro"
+
+#: build/dashboard.js:1
+#: build/dashboard.js:18
+msgid "Video"
+msgstr "Видео"
+
+#: build/dashboard.js:1
+msgid "Close"
+msgstr "Закрыть"
+
+#: build/dashboard.js:1
+#: build/dashboard.js:19
+msgid "Enjoying SoftIcon Poll?"
+msgstr "Нравится SoftIcon Poll?"
+
+#: build/dashboard.js:1
+msgid "A quick review on WordPress.org helps other people find it, and it means a lot to our small team."
+msgstr "Короткий отзыв на WordPress.org помогает другим найти плагин и очень много значит для нашей небольшой команды."
+
+#: build/dashboard.js:1
+#: build/dashboard.js:19
+msgid "Leave a review"
+msgstr "Оставить отзыв"
+
+#: build/dashboard.js:1
+msgid "Maybe later"
+msgstr "Может быть, позже"
+
+#: build/dashboard.js:1
+msgid "I already did"
+msgstr "Я уже оставил отзыв"
+
+#: build/dashboard.js:1
+#: build/dashboard.js:22
+#: build/dashboard.js:24
+#: build/dashboard.js:34
+#: build/dashboard.js:35
+#: build/index.js:8
+msgid "Pro"
+msgstr "Pro"
+
+#: build/dashboard.js:1
+msgid "This is a Pro feature."
+msgstr "Это функция Pro."
+
+#: build/dashboard.js:1
+#: build/dashboard.js:19
+#: build/index.js:8
+msgid "Copy"
+msgstr "Копировать"
+
+#: build/dashboard.js:1
+#: build/dashboard.js:16
+msgid "Your polls"
+msgstr "Ваши опросы"
+
+#. translators: %s: poll title
+#. translators: %s: the poll's question
+#: build/dashboard.js:2
+#: build/dashboard.js:16
+#, js-format
+msgid "Copy the shortcode of %s"
+msgstr "Скопировать шорткод «%s»"
+
+#. translators: %d: number of polls
+#: build/dashboard.js:3
+#, js-format
+msgid "See all %d poll"
+msgid_plural "See all %d polls"
+msgstr[0] "Все %d опрос"
+msgstr[1] "Все %d опроса"
+msgstr[2] "Все %d опросов"
+
+#: build/dashboard.js:3
+msgid "No polls yet. Make one and its shortcode shows up here, ready to copy."
+msgstr "Опросов пока нет. Создайте опрос, и его шорткод появится здесь, готовый к копированию."
+
+#: build/dashboard.js:3
+msgid "Make the poll"
+msgstr "Создайте опрос"
+
+#: build/dashboard.js:3
+msgid "Go to Poll → All Polls → Add a poll. It opens with the Poll block: write the question and the answers, then publish."
+msgstr "Откройте Опрос → Все опросы → Добавить опрос. Он откроется с блоком «Опрос»: напишите вопрос и ответы, затем опубликуйте."
+
+#: build/dashboard.js:3
+msgid "Copy its shortcode"
+msgstr "Скопируйте его шорткод"
+
+#: build/dashboard.js:3
+msgid "Every poll has a shortcode in the All Polls list and in the block's Shortcode panel. Your polls are listed here too."
+msgstr "У каждого опроса есть шорткод в списке «Все опросы» и в панели «Шорткод» блока. Ваши опросы также перечислены здесь."
+
+#: build/dashboard.js:3
+msgid "Block editor"
+msgstr "Редактор блоков"
+
+#: build/dashboard.js:3
+msgid "Add the Poll block"
+msgstr "Добавьте блок «Опрос»"
+
+#: build/dashboard.js:3
+#: build/dashboard.js:13
+msgid "Create a page"
+msgstr "Создать страницу"
+
+#: build/dashboard.js:3
+msgid "In any page or post, click <b>+</b> and search for <b>Poll</b>, or type <code>/poll</code> in an empty line."
+msgstr "На любой странице или в записи нажмите <b>+</b> и найдите <b>Poll</b> или введите <code>/poll</code> в пустой строке."
+
+#: build/dashboard.js:3
+msgid "Write the question and the answers"
+msgstr "Напишите вопрос и ответы"
+
+#: build/dashboard.js:3
+msgid "Type them right in the block, with an image for any answer. The inserter also has ready-made polls: Yes / No, Rating, Reactions and Multiple choice."
+msgstr "Пишите их прямо в блоке, с изображением для любого ответа. В инструменте вставки есть и готовые опросы: Да / Нет, Оценка, Реакции и Множественный выбор."
+
+#: build/dashboard.js:3
+msgid "Choose when the results show, and publish"
+msgstr "Выберите, когда показывать результаты, и опубликуйте"
+
+#: build/dashboard.js:3
+msgid "The results, an end date, the design and the colors are in the block's sidebar. Visitors vote as soon as the page is published."
+msgstr "Результаты, дата окончания, оформление и цвета находятся в боковой панели блока. Посетители могут голосовать сразу после публикации страницы."
+
+#: build/dashboard.js:3
+msgid "Classic editor"
+msgstr "Классический редактор"
+
+#: build/dashboard.js:3
+msgid "Paste it in the Classic Editor"
+msgstr "Вставьте его в Классический редактор"
+
+#: build/dashboard.js:3
+msgid "Paste the shortcode where the poll goes, in the Visual or the Text tab, then update the page. It works in text and Shortcode widgets too."
+msgstr "Вставьте шорткод туда, где должен быть опрос, на вкладке «Визуально» или «Текст», затем обновите страницу. Он работает и в виджетах «Текст» и «Шорткод»."
+
+#: build/dashboard.js:3
+msgid "Copy the shortcode"
+msgstr "Скопируйте шорткод"
+
+#: build/dashboard.js:3
+msgid "Elementor & builders"
+msgstr "Elementor и конструкторы"
+
+#: build/dashboard.js:3
+msgid "Add a Shortcode widget"
+msgstr "Добавьте виджет «Шорткод»"
+
+#: build/dashboard.js:3
+msgid "In <b>Elementor</b>, drag the <b>Shortcode</b> widget onto the page and paste the shortcode; the poll shows in Elementor's preview too. Other builders work the same way:"
+msgstr "В <b>Elementor</b> перетащите виджет <b>Shortcode</b> на страницу и вставьте шорткод; опрос виден и в предпросмотре Elementor. Другие конструкторы работают так же:"
+
+#: build/dashboard.js:3
+msgid "Code module"
+msgstr "Модуль Code"
+
+#: build/dashboard.js:3
+msgid "HTML module"
+msgstr "Модуль HTML"
+
+#: build/dashboard.js:3
+msgid "Text Block"
+msgstr "Text Block"
+
+#: build/dashboard.js:3
+msgid "Shortcode element"
+msgstr "Элемент Shortcode"
+
+#: build/dashboard.js:3
+msgid "Theme / PHP"
+msgstr "Тема / PHP"
+
+#: build/dashboard.js:3
+msgid "Block theme: add the block to a template"
+msgstr "Блочная тема: добавьте блок в шаблон"
+
+#: build/dashboard.js:3
+msgid "Open the Site Editor"
+msgstr "Открыть редактор сайта"
+
+#: build/dashboard.js:3
+msgid "Your theme is a block theme. In Appearance → Editor, open a template or a template part, such as the footer, and add the Poll block like on any page."
+msgstr "Ваша тема — блочная. В разделе Внешний вид → Редактор откройте шаблон или часть шаблона, например подвал, и добавьте блок «Опрос», как на любой странице."
+
+#: build/dashboard.js:3
+msgid "Any theme: print the shortcode"
+msgstr "Любая тема: выведите шорткод"
+
+#: build/dashboard.js:3
+msgid "Make the poll under Poll → All Polls, then show it from a template file, such as <code>single.php</code>, with:"
+msgstr "Создайте опрос в Опрос → Все опросы, затем выведите его из файла шаблона, например <code>single.php</code>, так:"
+
+#: build/dashboard.js:3
+msgid "Copy the PHP code"
+msgstr "Скопировать PHP-код"
+
+#: build/dashboard.js:3
+msgid "Getting started"
+msgstr "Начало работы"
+
+#: build/dashboard.js:3
+msgid "Pick where you build your pages; the steps follow."
+msgstr "Выберите, где вы создаёте страницы, — шаги будут ниже."
+
+#: build/dashboard.js:3
+msgid "Where you build your pages"
+msgstr "Где вы создаёте страницы"
+
+#: build/dashboard.js:3
+msgid "On this site"
+msgstr "На этом сайте"
+
+#: build/dashboard.js:3
+msgid "Fastest start"
+msgstr "Самый быстрый старт"
+
+#: build/dashboard.js:3
+msgid "Open a new page, type <code>/poll</code> and press Enter: the block is ready for your question."
+msgstr "Откройте новую страницу, введите <code>/poll</code> и нажмите Enter: блок готов для вашего вопроса."
+
+#: build/dashboard.js:3
+msgid "Block"
+msgstr "Блок"
+
+#: build/dashboard.js:3
+msgid "Add the poll right inside a page or post, in the block editor."
+msgstr "Добавьте опрос прямо на страницу или в запись, в блочном редакторе."
+
+#: build/dashboard.js:3
+msgid "Open a new page"
+msgstr "Открыть новую страницу"
+
+#: build/dashboard.js:3
+msgid "Make the poll once, then paste its shortcode in the Classic Editor, Elementor or any page builder."
+msgstr "Создайте опрос один раз, затем вставьте его шорткод в классический редактор, Elementor или любой конструктор страниц."
+
+#: build/dashboard.js:3
+msgid "Make a poll"
+msgstr "Создать опрос"
+
+#: build/dashboard.js:3
+msgid "How do you want to add your poll?"
+msgstr "Как вы хотите добавить опрос?"
+
+#: build/dashboard.js:3
+msgid "Fits this site"
+msgstr "Подходит этому сайту"
+
+#: build/dashboard.js:3
+msgid "See your polls"
+msgstr "Ваши опросы"
+
+#: build/dashboard.js:3
+msgid "Ask your visitors, right on your own site"
+msgstr "Спросите посетителей прямо на своём сайте"
+
+#: build/dashboard.js:3
+msgid "Polls and quick surveys made in the block editor. The votes stay in your own database, work on cached pages and need no account."
+msgstr "Опросы и короткие анкеты, созданные в блочном редакторе. Голоса хранятся в вашей собственной базе данных, работают на кэшированных страницах и не требуют аккаунта."
+
+#: build/dashboard.js:3
+msgid "Something went wrong. Please try again."
+msgstr "Что-то пошло не так. Попробуйте ещё раз."
+
+#: build/dashboard.js:3
+#: build/dashboard.js:12
+#: build/index.js:6
+msgid "Loading…"
+msgstr "Загрузка…"
+
+#. translators: %s: what a visitor wrote
+#: build/dashboard.js:4
+#, js-format
+msgid "Add \"%s\" as an answer of the poll? It shows on the page for everyone, and the votes of people who wrote it move there. If the post is open in the editor, reload it after this."
+msgstr "Добавить «%s» как ответ опроса? Он появится на странице для всех, а голоса тех, кто его написал, перейдут к нему. Если запись открыта в редакторе, перезагрузите её после этого."
+
+#. translators: 1: the new answer, 2: a number of votes
+#: build/dashboard.js:5
+#, js-format
+msgid "\"%1$s\" is now an answer, with %2$s vote."
+msgid_plural "\"%1$s\" is now an answer, with %2$s votes."
+msgstr[0] "«%1$s» теперь ответ, у него %2$s голос."
+msgstr[1] "«%1$s» теперь ответ, у него %2$s голоса."
+msgstr[2] "«%1$s» теперь ответ, у него %2$s голосов."
+
+#: build/dashboard.js:5
+#: build/dashboard.js:15
+#: build/dashboard.js:34
+msgid "Written answers"
+msgstr "Свои ответы"
+
+#. translators: %s: a number of answers
+#: build/dashboard.js:6
+#, js-format
+msgid "%s answer in \"Other\""
+msgid_plural "%s answers in \"Other\""
+msgstr[0] "%s ответ в «Другое»"
+msgstr[1] "%s ответа в «Другое»"
+msgstr[2] "%s ответов в «Другое»"
+
+#: build/dashboard.js:6
+msgid "Written most often"
+msgstr "Чаще всего пишут"
+
+#. translators: %s: a number of people
+#: build/dashboard.js:7
+#, js-format
+msgid "%s person"
+msgid_plural "%s people"
+msgstr[0] "%s человек"
+msgstr[1] "%s человека"
+msgstr[2] "%s человек"
+
+#: build/dashboard.js:7
+msgid "Add as answer"
+msgstr "Добавить как ответ"
+
+#: build/dashboard.js:7
+msgid "Nobody has written an answer yet."
+msgstr "Пока никто не написал ответ."
+
+#: build/dashboard.js:7
+msgid "Delete this answer? The vote stays counted."
+msgstr "Удалить этот ответ? Голос останется засчитанным."
+
+#: build/dashboard.js:7
+#: build/dashboard.js:12
+msgid "Delete"
+msgstr "Удалить"
+
+#: build/dashboard.js:7
+msgid "Pages of written answers"
+msgstr "Страницы своих ответов"
+
+#: build/dashboard.js:7
+#: build/dashboard.js:12
+msgid "Newer"
+msgstr "Новее"
+
+#. translators: 1: the page shown, 2: the number of pages
+#: build/dashboard.js:8
+#: build/dashboard.js:13
+#, js-format
+msgid "Page %1$d of %2$d"
+msgstr "Страница %1$d из %2$d"
+
+#: build/dashboard.js:8
+#: build/dashboard.js:13
+msgid "Older"
+msgstr "Старее"
+
+#: build/dashboard.js:8
+#: build/index.js:4
+#, js-format
+msgid "Watch how it works (%s)"
+msgstr "Как это работает (%s)"
+
+#. translators: %s: the name of the admin who added the vote
+#: build/dashboard.js:9
+#, js-format
+msgid "Added by %s"
+msgstr "Добавил(а) %s"
+
+#: build/dashboard.js:9
+msgid "A visitor who was not logged in. The IP address is never saved; the same code means the same visitor."
+msgstr "Посетитель, который не вошёл. IP-адрес никогда не сохраняется; одинаковый код означает одного и того же посетителя."
+
+#. translators: %s: a short code for a visitor
+#: build/dashboard.js:10
+#, js-format
+msgid "Visitor %s"
+msgstr "Посетитель %s"
+
+#. translators: %s: a number of votes
+#: build/dashboard.js:11
+#, js-format
+msgid "%s vote added."
+msgid_plural "%s votes added."
+msgstr[0] "Добавлен %s голос."
+msgstr[1] "Добавлено %s голоса."
+msgstr[2] "Добавлено %s голосов."
+
+#: build/dashboard.js:11
+msgid "Add votes by hand"
+msgstr "Добавить голоса вручную"
+
+#: build/dashboard.js:11
+msgid "Votes counted somewhere else, such as on paper or by a show of hands."
+msgstr "Голоса, подсчитанные в другом месте, например на бумаге или поднятием рук."
+
+#: build/dashboard.js:11
+msgid "Number of votes"
+msgstr "Количество голосов"
+
+#: build/dashboard.js:11
+msgid "Adding…"
+msgstr "Добавление…"
+
+#: build/dashboard.js:11
+msgid "Add"
+msgstr "Добавить"
+
+#. translators: %s: a number of people
+#: build/dashboard.js:12
+#, js-format
+msgid "%s person voted"
+msgid_plural "%s people voted"
+msgstr[0] "Проголосовал %s человек"
+msgstr[1] "Проголосовали %s человека"
+msgstr[2] "Проголосовали %s человек"
+
+#: build/dashboard.js:12
+msgid "A fake or test vote? Delete just that one. Votes counted on paper? Add them below."
+msgstr "Фальшивый или тестовый голос? Удалите только его. Голоса подсчитаны на бумаге? Добавьте их ниже."
+
+#: build/dashboard.js:12
+msgid "Nobody has voted yet."
+msgstr "Пока никто не проголосовал."
+
+#: build/dashboard.js:12
+msgid "When"
+msgstr "Когда"
+
+#: build/dashboard.js:12
+msgid "Voter"
+msgstr "Проголосовавший"
+
+#: build/dashboard.js:12
+msgid "Actions"
+msgstr "Действия"
+
+#: build/dashboard.js:12
+msgid "Delete this vote? It is taken out of the results, with its written answer and details. This cannot be undone."
+msgstr "Удалить этот голос? Он будет убран из результатов вместе со своим ответом и данными. Это действие нельзя отменить."
+
+#: build/dashboard.js:12
+msgid "Pages of votes"
+msgstr "Страницы голосов"
+
+#: build/dashboard.js:13
+msgid "No polls yet"
+msgstr "Опросов пока нет"
+
+#: build/dashboard.js:13
+msgid "Add the Poll block to any page or post, or make a poll under Poll → All Polls and use its shortcode. Every poll shows up here once it is saved."
+msgstr "Добавьте блок «Опрос» на любую страницу или в запись либо создайте опрос в Опрос → Все опросы и используйте его шорткод. Каждый опрос появится здесь после сохранения."
+
+#: build/dashboard.js:13
+msgid "Scheduled"
+msgstr "Запланирован"
+
+#. translators: %s: the date and time the poll opens
+#: build/dashboard.js:14
+#, js-format
+msgid "Opens %s"
+msgstr "Откроется %s"
+
+#. translators: %s: the date and time the poll closes
+#: build/dashboard.js:15
+#, js-format
+msgid "Ends %s"
+msgstr "Закончится %s"
+
+#: build/dashboard.js:15
+msgid "(no question)"
+msgstr "(без вопроса)"
+
+#: build/dashboard.js:15
+msgid "Hide votes"
+msgstr "Скрыть голоса"
+
+#: build/dashboard.js:15
+msgid "Every vote, one row per voter, as a CSV file for Excel, Numbers or Google Sheets"
+msgstr "Все голоса, по строке на каждого проголосовавшего, в файле CSV для Excel, Numbers или Google Sheets"
+
+#: build/dashboard.js:15
+msgid "Votes CSV"
+msgstr "CSV голосов"
+
+#: build/dashboard.js:15
+msgid "The votes and percent of each answer, as a CSV file"
+msgstr "Голоса и процент каждого ответа в файле CSV"
+
+#: build/dashboard.js:15
+msgid "Summary CSV"
+msgstr "CSV сводки"
+
+#: build/dashboard.js:15
+msgid "Hide written answers"
+msgstr "Скрыть свои ответы"
+
+#: build/dashboard.js:15
+msgid "A new poll under All Polls with the same question, answers and settings, without the votes"
+msgstr "Новый опрос в разделе «Все опросы» с тем же вопросом, ответами и настройками, но без голосов"
+
+#: build/dashboard.js:15
+msgid "View"
+msgstr "Просмотреть"
+
+#: build/dashboard.js:16
+msgid "Only polls made under Poll → All Polls have a shortcode."
+msgstr "Шорткод есть только у опросов, созданных в Опрос → Все опросы."
+
+#. translators: %d: the number of polls shown
+#: build/dashboard.js:17
+#, js-format
+msgid "The newest %d polls on this site."
+msgstr "%d самых новых опросов на этом сайте."
+
+#. translators: %d: the number of polls
+#: build/dashboard.js:18
+#, js-format
+msgid "%d poll on this site, in pages, posts, patterns, templates and under All Polls."
+msgid_plural "%d polls on this site, in pages, posts, patterns, templates and under All Polls."
+msgstr[0] "%d опрос на этом сайте: на страницах, в записях, паттернах, шаблонах и в разделе «Все опросы»."
+msgstr[1] "%d опроса на этом сайте: на страницах, в записях, паттернах, шаблонах и в разделе «Все опросы»."
+msgstr[2] "%d опросов на этом сайте: на страницах, в записях, паттернах, шаблонах и в разделе «Все опросы»."
+
+#: build/dashboard.js:18
+msgid "Export all (CSV)"
+msgstr "Экспортировать всё (CSV)"
+
+#: build/dashboard.js:18
+msgid "No poll matches your search."
+msgstr "Нет опросов, подходящих под ваш запрос."
+
+#: build/dashboard.js:18
+msgid "Plugin"
+msgstr "Плагин"
+
+#: build/dashboard.js:18
+msgid "Theme"
+msgstr "Тема"
+
+#: build/dashboard.js:18
+msgid "Browser"
+msgstr "Браузер"
+
+#: build/dashboard.js:18
+msgid "Do I need an account or an outside service?"
+msgstr "Нужен ли мне аккаунт или внешний сервис?"
+
+#: build/dashboard.js:18
+msgid "No. Everything runs on your own site, and the votes are saved in your own database, in a table named wp_alpl_votes (with your table prefix). The only outside service is an optional opt-in for you, the site admin."
+msgstr "Нет. Всё работает на вашем сайте, а голоса сохраняются в вашей собственной базе данных, в таблице wp_alpl_votes (с вашим префиксом таблиц). Единственный внешний сервис — необязательная подписка для вас, администратора сайта."
+
+#: build/dashboard.js:18
+msgid "How does \"one vote per person\" work?"
+msgstr "Как работает «один голос на человека»?"
+
+#: build/dashboard.js:18
+msgid "A logged-in visitor votes once per account. Other visitors are recognised by a browser cookie and by a scrambled code made from the IP address, so clearing cookies does not allow a second vote. People who share one connection, like a family or an office, share one IP address: turn on \"Only logged-in users\" in the Voting panel if every account should vote once."
+msgstr "Вошедший посетитель голосует один раз на аккаунт. Остальные посетители распознаются по cookie браузера и по зашифрованному коду из IP-адреса, поэтому очистка cookie не даёт проголосовать второй раз. Люди с одним подключением, например семья или офис, имеют один IP-адрес: включите «Только вошедшие пользователи» в панели «Голосование», если каждый аккаунт должен голосовать один раз."
+
+#: build/dashboard.js:18
+msgid "Does it work with the Classic Editor or page builders?"
+msgstr "Работает ли он с классическим редактором или конструкторами страниц?"
+
+#: build/dashboard.js:18
+msgid "Yes. Go to Poll → All Polls, click Add a poll, write the question and the answers and publish. The list shows its shortcode, such as [softicon_poll id=\"123\"]; paste it in the Classic Editor, a widget, Elementor's Shortcode widget, a Code module in Divi, an HTML module in Beaver Builder, a Text Block in WPBakery or the Shortcode element in Bricks and Oxygen."
+msgstr "Да. Откройте Опрос → Все опросы, нажмите «Добавить опрос», напишите вопрос и ответы и опубликуйте. В списке показан его шорткод, например [softicon_poll id=\"123\"]; вставьте его в классический редактор, виджет, виджет Shortcode в Elementor, модуль Code в Divi, модуль HTML в Beaver Builder, Text Block в WPBakery или элемент Shortcode в Bricks и Oxygen."
+
+#: build/dashboard.js:18
+msgid "Does it work with caching plugins?"
+msgstr "Работает ли он с плагинами кэширования?"
+
+#: build/dashboard.js:18
+msgid "Yes. The page holds only the question and the answers. Whether the visitor has voted, and the results, are loaded from your site when the poll comes into view, so a cached page still shows the current results and a poll you have closed."
+msgstr "Да. На странице есть только вопрос и ответы. Проголосовал ли посетитель и сами результаты загружаются с вашего сайта, когда опрос появляется на экране, поэтому кэшированная страница всё равно показывает актуальные результаты и закрытый вами опрос."
+
+#: build/dashboard.js:18
+msgid "My site is behind Cloudflare or another proxy. Does that matter?"
+msgstr "Мой сайт работает за Cloudflare или другим прокси. Это важно?"
+
+#: build/dashboard.js:18
+msgid "Behind Cloudflare the plugin reads the visitor's real address from Cloudflare's header, but only when the request really comes from Cloudflare. Behind another proxy every visitor may seem to have the same address; return the real one with the alpl_voter_ip filter."
+msgstr "За Cloudflare плагин берёт настоящий адрес посетителя из заголовка Cloudflare, но только если запрос действительно пришёл от Cloudflare. За другим прокси у всех посетителей может оказаться один адрес; верните настоящий с помощью фильтра alpl_voter_ip."
+
+#: build/dashboard.js:18
+msgid "Why do the percentages add up to more than 100%?"
+msgstr "Почему проценты в сумме больше 100%?"
+
+#: build/dashboard.js:18
+msgid "Only in polls that allow several answers. The percent is the share of people who voted that picked that answer, so if every voter picks two answers the shares add up to 200%."
+msgstr "Только в опросах с несколькими ответами. Процент — это доля проголосовавших, выбравших этот ответ, поэтому если каждый выбирает два ответа, доли в сумме дают 200%."
+
+#: build/dashboard.js:18
+msgid "Can I put a poll in the sidebar or footer?"
+msgstr "Можно ли разместить опрос в боковой колонке или подвале?"
+
+#: build/dashboard.js:18
+msgid "Yes. With a block theme, add it to a template or template part, such as the footer, in the Site Editor. With a classic theme, put the poll's shortcode in a Shortcode or Text widget, or put the poll in a synced pattern and add that pattern to the widget area."
+msgstr "Да. В блочной теме добавьте его в шаблон или часть шаблона, например подвал, в редакторе сайта. В классической теме поместите шорткод опроса в виджет «Шорткод» или «Текст» либо поместите опрос в синхронизированный паттерн и добавьте этот паттерн в область виджетов."
+
+#: build/dashboard.js:18
+msgid "What happens if I copy a poll to another post?"
+msgstr "Что будет, если скопировать опрос в другую запись?"
+
+#: build/dashboard.js:18
+msgid "The copy gets its own new id when you open it in the editor, so the two polls keep separate votes. A poll inside a synced pattern keeps one set of votes wherever the pattern is used."
+msgstr "Копия получает свой новый ID, когда вы открываете её в редакторе, поэтому у двух опросов отдельные голоса. Опрос внутри синхронизированного паттерна сохраняет один набор голосов везде, где используется паттерн."
+
+#: build/dashboard.js:18
+msgid "How do I reset the votes?"
+msgstr "Как сбросить голоса?"
+
+#: build/dashboard.js:18
+msgid "Select the poll, open the Votes panel in the block settings and click \"Reset votes\". You are asked to confirm first."
+msgstr "Выберите опрос, откройте панель «Голоса» в настройках блока и нажмите «Сбросить голоса». Сначала нужно подтвердить."
+
+#: build/dashboard.js:18
+msgid "Is it GDPR friendly?"
+msgstr "Соответствует ли он GDPR?"
+
+#: build/dashboard.js:18
+msgid "The plugin saves the chosen answers and a scrambled code made from the user account or the IP address, which can't be turned back into the address. Visitors who are not logged in get a cookie for one year. Suggested text for your privacy policy is under Settings → Privacy → Policy Guide."
+msgstr "Плагин сохраняет выбранные ответы и зашифрованный код из аккаунта или IP-адреса, который нельзя превратить обратно в адрес. Посетители, не вошедшие на сайт, получают cookie на один год. Предлагаемый текст для вашей политики конфиденциальности находится в Настройки → Конфиденциальность → Руководство."
+
+#: build/dashboard.js:18
+msgid "Does the plugin collect any data?"
+msgstr "Собирает ли плагин какие-либо данные?"
+
+#: build/dashboard.js:18
+msgid "Nothing from your visitors. From you, only if you click \"Allow & Continue\" on the opt-in: your name and email, your site address, title and language, and the WordPress, PHP and plugin versions, through Freemius. You can opt out from the Plugins page at any time."
+msgstr "С ваших посетителей — ничего. С вас — только если вы нажмёте «Разрешить и продолжить» при подписке: ваше имя и email, адрес, название и язык сайта, версии WordPress, PHP и плагина, через Freemius. Отписаться можно в любой момент на странице «Плагины»."
+
+#: build/dashboard.js:18
+msgid "What is removed when I delete the plugin?"
+msgstr "Что удаляется при удалении плагина?"
+
+#: build/dashboard.js:18
+msgid "The votes table, its settings, the opt-in choice and the note of which post each poll belongs to. The polls in your posts stay as blocks. Deleting a post for good also deletes the votes of the polls made in it."
+msgstr "Таблица голосов, его настройки, выбор подписки и пометка, к какой записи относится каждый опрос. Опросы в ваших записях остаются блоками. Окончательное удаление записи удаляет и голоса созданных в ней опросов."
+
+#: build/dashboard.js:18
+msgid "Support forum"
+msgstr "Форум поддержки"
+
+#: build/dashboard.js:18
+msgid "Ask on WordPress.org; the people who build the plugin answer, and you can search past answers."
+msgstr "Спросите на WordPress.org; отвечают те, кто делает плагин, и можно искать прежние ответы."
+
+#: build/dashboard.js:18
+msgid "Visit the forum"
+msgstr "Перейти на форум"
+
+#: build/dashboard.js:18
+msgid "Questions and answers"
+msgstr "Вопросы и ответы"
+
+#: build/dashboard.js:18
+msgid "Every question from the plugin page, in one list."
+msgstr "Все вопросы со страницы плагина в одном списке."
+
+#: build/dashboard.js:18
+msgid "Read the FAQ"
+msgstr "Читать FAQ"
+
+#: build/dashboard.js:18
+msgid "The whole plugin in half a minute."
+msgstr "Весь плагин за полминуты."
+
+#: build/dashboard.js:18
+msgid "Watch here"
+msgstr "Смотреть здесь"
+
+#: build/dashboard.js:18
+msgid "Write to us"
+msgstr "Напишите нам"
+
+#: build/dashboard.js:18
+msgid "Support"
+msgstr "Поддержка"
+
+#: build/dashboard.js:18
+msgid "How can we help?"
+msgstr "Чем мы можем помочь?"
+
+#: build/dashboard.js:18
+msgid "A real person reads every message: the developers who build SoftIcon Poll."
+msgstr "Каждое сообщение читает живой человек: разработчики SoftIcon Poll."
+
+#: build/dashboard.js:18
+msgid "Search the answers"
+msgstr "Поиск по ответам"
+
+#: build/dashboard.js:18
+msgid "Quick answers"
+msgstr "Быстрые ответы"
+
+#. translators: %d: the number of answers that match the search
+#: build/dashboard.js:19
+#, js-format
+msgid "%d found"
+msgstr "Найдено: %d"
+
+#: build/dashboard.js:19
+msgid "The questions people ask most"
+msgstr "Самые частые вопросы"
+
+#: build/dashboard.js:19
+msgid "No quick answer for that."
+msgstr "Быстрого ответа на это нет."
+
+#: build/dashboard.js:19
+msgid "Ask in the forum"
+msgstr "Спросить на форуме"
+
+#: build/dashboard.js:19
+msgid "All questions and answers"
+msgstr "Все вопросы и ответы"
+
+#: build/dashboard.js:19
+msgid "Your site details"
+msgstr "Данные вашего сайта"
+
+#: build/dashboard.js:19
+msgid "Paste these into your forum topic or email, with the address of the page and what you see. They are only copied, never sent."
+msgstr "Вставьте эти данные в тему на форуме или в письмо вместе с адресом страницы и описанием того, что вы видите. Они только копируются и никуда не отправляются."
+
+#: build/dashboard.js:19
+msgid "A review helps other people find it and keeps it free."
+msgstr "Отзыв помогает другим найти плагин и сохранить его бесплатным."
+
+#: build/dashboard.js:19
+#: build/index.js:2
+msgid "More plugins"
+msgstr "Другие плагины"
+
+#: build/dashboard.js:19
+msgid "Source on GitHub"
+msgstr "Исходный код на GitHub"
+
+#: build/dashboard.js:19
+msgid "Import polls"
+msgstr "Импорт опросов"
+
+#: build/dashboard.js:19
+msgid "Moving from another poll plugin? Its polls become polls under Poll → All Polls, with their answers, multiple choice, closed state, end date and vote counts. Its tables are only read, nothing there changes."
+msgstr "Переходите с другого плагина опросов? Его опросы станут опросами в Опрос → Все опросы, с ответами, множественным выбором, статусом «закрыт», датой окончания и числом голосов. Его таблицы только читаются, там ничего не меняется."
+
+#: build/dashboard.js:19
+msgid "Then turn the old plugin off: its shortcodes in your posts, such as [poll id=\"3\"], show the new polls by themselves."
+msgstr "Затем отключите старый плагин: его шорткоды в ваших записях, например [poll id=\"3\"], сами покажут новые опросы."
+
+#. translators: 1: a number of polls, 2: how many of them are imported
+#: build/dashboard.js:20
+#, js-format
+msgid "%1$s poll, %2$s imported"
+msgid_plural "%1$s polls, %2$s imported"
+msgstr[0] "%1$s опрос, импортировано %2$s"
+msgstr[1] "%1$s опроса, импортировано %2$s"
+msgstr[2] "%1$s опросов, импортировано %2$s"
+
+#. translators: 1: a number of polls, 2: a number of votes, 3: the other plugin's name
+#: build/dashboard.js:21
+#, js-format
+msgid "%1$s poll with %2$s votes imported from %3$s."
+msgid_plural "%1$s polls with %2$s votes imported from %3$s."
+msgstr[0] "Импортирован %1$s опрос с %2$s голосами из %3$s."
+msgstr[1] "Импортировано %1$s опроса с %2$s голосами из %3$s."
+msgstr[2] "Импортировано %1$s опросов с %2$s голосами из %3$s."
+
+#: build/dashboard.js:21
+msgid "Importing…"
+msgstr "Импорт…"
+
+#: build/dashboard.js:21
+msgid "Import"
+msgstr "Импорт"
+
+#: build/dashboard.js:21
+msgid "Bring the vote counts too. They show as votes added by hand, dated the day the poll was made; people who voted before can vote again, because the old plugin keeps IP addresses and this one never does."
+msgstr "Перенесите и число голосов. Они появятся как голоса, добавленные вручную, с датой создания опроса; те, кто голосовал раньше, смогут проголосовать снова, потому что старый плагин хранит IP-адреса, а этот — никогда."
+
+#: build/dashboard.js:21
+msgid "None"
+msgstr "Нет"
+
+#: build/dashboard.js:21
+msgid "Free, and usually no puzzle for visitors."
+msgstr "Бесплатно и обычно без головоломки для посетителей."
+
+#: build/dashboard.js:21
+msgid "Free plan; visitors may get a picture puzzle."
+msgstr "Бесплатный тариф; посетителям может попасться задача с картинками."
+
+#: build/dashboard.js:21
+msgid "No box to tick; Google scores each vote. Choose \"Score based (v3)\" when you make the keys."
+msgstr "Никаких флажков; Google оценивает каждый голос. При создании ключей выберите «Score based (v3)»."
+
+#: build/dashboard.js:21
+msgid "Settings saved."
+msgstr "Настройки сохранены."
+
+#: build/dashboard.js:21
+#: build/index.js:8
+msgid "CAPTCHA"
+msgstr "CAPTCHA"
+
+#: build/dashboard.js:21
+msgid "Stops robots from voting. Pick a service and paste its two keys here once; then turn on CAPTCHA in a poll's Voting panel. Its script loads only on pages with such a poll."
+msgstr "Не даёт роботам голосовать. Выберите сервис и один раз вставьте сюда два его ключа; затем включите CAPTCHA в панели «Голосование» опроса. Его скрипт загружается только на страницах с таким опросом."
+
+#: build/dashboard.js:21
+msgid "Service"
+msgstr "Сервис"
+
+#: build/dashboard.js:21
+msgid "Get the keys"
+msgstr "Получить ключи"
+
+#: build/dashboard.js:21
+msgid "Site key"
+msgstr "Ключ сайта"
+
+#: build/dashboard.js:21
+msgid "Secret key"
+msgstr "Секретный ключ"
+
+#: build/dashboard.js:21
+#: build/dashboard.js:22
+msgid "Saved. Type a new one to change it."
+msgstr "Сохранено. Введите новый, чтобы изменить."
+
+#: build/dashboard.js:21
+#: build/dashboard.js:22
+msgid "Saving…"
+msgstr "Сохранение…"
+
+#: build/dashboard.js:21
+#: build/dashboard.js:22
+msgid "Save settings"
+msgstr "Сохранить настройки"
+
+#: build/dashboard.js:21
+msgid "CAPTCHA ready"
+msgstr "CAPTCHA готова"
+
+#: build/dashboard.js:21
+msgid "CAPTCHA off"
+msgstr "CAPTCHA выключена"
+
+#: build/dashboard.js:21
+msgid "Where poll emails go, such as \"Email me each vote\" (turn it on in a poll's After voting settings). Your site sends them with WordPress; if they don't arrive, an SMTP plugin helps."
+msgstr "Куда приходят письма опросов, например «Присылать мне каждый голос» (включается в настройках опроса «После голосования»). Ваш сайт отправляет их через WordPress; если они не доходят, поможет SMTP-плагин."
+
+#: build/dashboard.js:21
+msgid "Send to"
+msgstr "Кому отправлять"
+
+#. translators: %s: the site's admin email address
+#: build/dashboard.js:22
+#, js-format
+msgid "One or more addresses, separated by commas. Empty: %s, the site's admin email."
+msgstr "Один или несколько адресов через запятую. Пусто: %s, email администратора сайта."
+
+#: build/dashboard.js:22
+msgid "An email at 10, 100 or 1,000 votes, a weekly summary of every poll and the final results when a poll closes."
+msgstr "Письмо на 10, 100 или 1 000 голосах, еженедельная сводка по всем опросам и итоговые результаты при закрытии опроса."
+
+#: build/dashboard.js:22
+#: build/dashboard.js:24
+msgid "See Pro"
+msgstr "Смотреть Pro"
+
+#: build/dashboard.js:22
+msgid "Mailchimp"
+msgstr "Mailchimp"
+
+#: build/dashboard.js:22
+msgid "Polls that ask for the voter's email can add it to a Mailchimp audience (turn on \"Add to Mailchimp\" in a poll's Voter details). The email and name are sent to Mailchimp only for those polls."
+msgstr "Опросы, которые спрашивают email, могут добавлять его в аудиторию Mailchimp (включите «Добавлять в Mailchimp» в разделе «Данные проголосовавших» опроса). Email и имя отправляются в Mailchimp только для таких опросов."
+
+#: build/dashboard.js:22
+msgid "Get an API key"
+msgstr "Получить API-ключ"
+
+#: build/dashboard.js:22
+msgid "API key"
+msgstr "API-ключ"
+
+#: build/dashboard.js:22
+msgid "Audience ID"
+msgstr "ID аудитории"
+
+#: build/dashboard.js:22
+msgid "In Mailchimp: Audience → All contacts → Settings → Audience name and defaults. Leave empty and save to turn Mailchimp off."
+msgstr "В Mailchimp: Audience → All contacts → Settings → Audience name and defaults. Оставьте пустым и сохраните, чтобы отключить Mailchimp."
+
+#: build/dashboard.js:22
+msgid "Double opt-in: Mailchimp asks new people to confirm first (recommended)"
+msgstr "Двойное подтверждение: Mailchimp сначала просит новых людей подтвердить подписку (рекомендуется)"
+
+#: build/dashboard.js:22
+msgid "Checking…"
+msgstr "Проверка…"
+
+#. translators: %s: the name of a Mailchimp audience
+#: build/dashboard.js:23
+#, js-format
+msgid "Connected: %s"
+msgstr "Подключено: %s"
+
+#: build/dashboard.js:23
+msgid "Mailchimp off"
+msgstr "Mailchimp выключен"
+
+#. translators: %s: an error message from Mailchimp
+#: build/dashboard.js:24
+#, js-format
+msgid "The last contact could not be added: %s"
+msgstr "Не удалось добавить последний контакт: %s"
+
+#: build/dashboard.js:24
+msgid "More apps"
+msgstr "Другие приложения"
+
+#: build/dashboard.js:24
+msgid "Send each vote, with the voter's name and email, to Zapier, Make, Slack, Google Sheets or any app with a webhook, and add voters to FluentCRM or MailPoet."
+msgstr "Отправляйте каждый голос с именем и email в Zapier, Make, Slack, Google Sheets или любое приложение с вебхуком и добавляйте проголосовавших в FluentCRM или MailPoet."
+
+#: build/dashboard.js:24
+msgid "Try Pro without risk"
+msgstr "Попробуйте Pro без риска"
+
+#. translators: %d: number of days
+#: build/dashboard.js:25
+#, js-format
+msgid "If Pro is not right for you, tell us within %d days and you get all your money back, no questions asked."
+msgstr "Если Pro вам не подойдёт, сообщите нам в течение %d дн., и мы вернём все деньги без лишних вопросов."
+
+#: build/dashboard.js:25
+msgid "If Pro is not right for you, tell us and we will make it right."
+msgstr "Если Pro вам не подойдёт, сообщите нам, и мы всё исправим."
+
+#. translators: %s: email address
+#: build/dashboard.js:26
+#, js-format
+msgid "Any problem or question? Email us at %s, a real person from our team will help you."
+msgstr "Возникла проблема или вопрос? Напишите нам на %s — вам поможет живой человек из нашей команды."
+
+#: build/dashboard.js:26
+msgid "We build SoftIcon Poll for the people who use it, and your satisfaction comes first."
+msgstr "Мы создаём SoftIcon Poll для тех, кто им пользуется, и ваше удовлетворение для нас на первом месте."
+
+#. translators: %d: number of days
+#: build/dashboard.js:27
+#, js-format
+msgid "%d-day money-back guarantee"
+msgstr "Гарантия возврата денег — %d дн."
+
+#. translators: %s: email address
+#: build/dashboard.js:28
+#, js-format
+msgid "Questions? %s"
+msgstr "Вопросы? %s"
+
+#. translators: %d: percent off, e.g. 40
+#: build/dashboard.js:29
+#, js-format
+msgid "Black Friday: %d%% off"
+msgstr "Чёрная пятница: скидка %d%%"
+
+#: build/dashboard.js:29
+msgid "one-time"
+msgstr "разово"
+
+#: build/dashboard.js:29
+msgid "per year"
+msgstr "в год"
+
+#: build/dashboard.js:29
+msgid "per month"
+msgstr "в месяц"
+
+#. translators: %s: coupon code
+#: build/dashboard.js:30
+#, js-format
+msgid "Code %s is applied at checkout. The sale ends on 5 December."
+msgstr "Код %s применяется при оформлении заказа. Распродажа заканчивается 5 декабря."
+
+#: build/dashboard.js:30
+msgid "Unlimited websites"
+msgstr "Неограниченное число сайтов"
+
+#. translators: %d: number of websites
+#: build/dashboard.js:31
+#, js-format
+msgid "%d website"
+msgid_plural "%d websites"
+msgstr[0] "%d сайт"
+msgstr[1] "%d сайта"
+msgstr[2] "%d сайтов"
+
+#: build/dashboard.js:31
+msgid "Get Pro"
+msgstr "Получить Pro"
+
+#. translators: %d: number of days
+#: build/dashboard.js:32
+#, js-format
+msgid "Start %d-day free trial"
+msgid_plural "Start %d-day free trial"
+msgstr[0] "Начать бесплатный пробный период на %d день"
+msgstr[1] "Начать бесплатный пробный период на %d дня"
+msgstr[2] "Начать бесплатный пробный период на %d дней"
+
+#. translators: %d: number of days
+#: build/dashboard.js:33
+#, js-format
+msgid "Try Pro free for %d day"
+msgid_plural "Try Pro free for %d days"
+msgstr[0] "Попробуйте Pro бесплатно %d день"
+msgstr[1] "Попробуйте Pro бесплатно %d дня"
+msgstr[2] "Попробуйте Pro бесплатно %d дней"
+
+#: build/dashboard.js:33
+msgid "Every Pro feature on one website. Cancel before the trial ends and you pay nothing."
+msgstr "Все функции Pro на одном сайте. Отмените до конца пробного периода, и вы ничего не заплатите."
+
+#: build/dashboard.js:33
+msgid "Every Pro feature on one website, no card needed. When the trial ends, pick a plan or keep using the free plugin."
+msgstr "Все функции Pro на одном сайте, карта не нужна. Когда пробный период закончится, выберите план или продолжайте пользоваться бесплатным плагином."
+
+#: build/dashboard.js:33
+msgid "The Pro plans could not be loaded right now. Please try again later."
+msgstr "Сейчас не удаётся загрузить планы Pro. Попробуйте позже."
+
+#: build/dashboard.js:33
+msgid "SoftIcon Poll Pro is coming soon."
+msgstr "SoftIcon Poll Pro скоро появится."
+
+#: build/dashboard.js:33
+msgid "Pay once, use it for life"
+msgstr "Заплатите один раз, пользуйтесь всегда"
+
+#: build/dashboard.js:33
+msgid "Pick your plan"
+msgstr "Выберите план"
+
+#: build/dashboard.js:33
+msgid "Every plan has all Pro features; pick how many websites you need."
+msgstr "В каждом плане есть все функции Pro; выберите, сколько сайтов вам нужно."
+
+#: build/dashboard.js:33
+msgid "Every free feature"
+msgstr "Все бесплатные функции"
+
+#: build/dashboard.js:33
+msgid "Secure checkout by Freemius. Pro replaces the free plugin and keeps every poll and vote."
+msgstr "Безопасная оплата через Freemius. Pro заменяет бесплатный плагин и сохраняет все опросы и голоса."
+
+#: build/dashboard.js:33
+#: build/dashboard.js:35
+msgid "Compare Free and Pro"
+msgstr "Сравнить Free и Pro"
+
+#: build/dashboard.js:33
+msgid "Included"
+msgstr "Включено"
+
+#: build/dashboard.js:33
+msgid "Not included"
+msgstr "Не включено"
+
+#: build/dashboard.js:33
+msgid "In Free and Pro"
+msgstr "В Free и Pro"
+
+#: build/dashboard.js:33
+msgid "Only in Pro"
+msgstr "Только в Pro"
+
+#: build/dashboard.js:33
+msgid "Compare"
+msgstr "Сравнить"
+
+#: build/dashboard.js:33
+msgid "Free vs Pro at a glance"
+msgstr "Free и Pro: кратко"
+
+#. translators: %s: number of features
+#: build/dashboard.js:34
+#, js-format
+msgid "See what you get when you upgrade. %s features are only in Pro."
+msgstr "Посмотрите, что вы получите при переходе. Функций только в Pro: %s."
+
+#: build/dashboard.js:34
+msgid "Free"
+msgstr "Free"
+
+#: build/dashboard.js:34
+msgid "Free forever, everything you need to run polls on your site."
+msgstr "Бесплатно навсегда — всё, что нужно для опросов на вашем сайте."
+
+#: build/dashboard.js:34
+msgid "forever"
+msgstr "навсегда"
+
+#: build/dashboard.js:34
+msgid "You already have it"
+msgstr "У вас это уже есть"
+
+#: build/dashboard.js:34
+msgid "Plans for more websites"
+msgstr "Планы для большего числа сайтов"
+
+#: build/dashboard.js:34
+msgid "Feature breakdown"
+msgstr "Подробное сравнение функций"
+
+#: build/dashboard.js:34
+msgid "Filter features"
+msgstr "Фильтр функций"
+
+#: build/dashboard.js:34
+msgid "Filter features…"
+msgstr "Фильтр функций…"
+
+#: build/dashboard.js:34
+msgid "Feature"
+msgstr "Функция"
+
+#: build/dashboard.js:34
+msgid "No features match."
+msgstr "Нет подходящих функций."
+
+#: build/dashboard.js:34
+msgid "Saturday morning"
+msgstr "Суббота утром"
+
+#: build/dashboard.js:34
+msgid "Friday evening"
+msgstr "Пятница вечером"
+
+#: build/dashboard.js:34
+msgid "Sunday afternoon"
+msgstr "Воскресенье днём"
+
+#: build/dashboard.js:34
+msgid "7 days"
+msgstr "7 дней"
+
+#: build/dashboard.js:34
+msgid "30 days"
+msgstr "30 дней"
+
+#: build/dashboard.js:34
+msgid "90 days"
+msgstr "90 дней"
+
+#: build/dashboard.js:34
+msgid "Download CSV"
+msgstr "Скачать CSV"
+
+#: build/dashboard.js:34
+msgid "Votes per day"
+msgstr "Голоса по дням"
+
+#: build/dashboard.js:34
+msgid "Which day suits the workshop?"
+msgstr "Какой день подходит для мастер-класса?"
+
+#: build/dashboard.js:34
+msgid "Share"
+msgstr "Поделиться"
+
+#: build/dashboard.js:34
+msgid "Try it"
+msgstr "Попробовать"
+
+#. translators: %s: the Pro feature, such as Poll analytics
+#: build/dashboard.js:35
+#, js-format
+msgid "A working demo of %s with sample data. Click around; nothing is saved."
+msgstr "Рабочее демо функции «%s» с примерными данными. Нажимайте что угодно — ничего не сохраняется."
+
+#: build/dashboard.js:35
+msgid "Insights"
+msgstr "Показатели"
+
+#: build/dashboard.js:35
+msgid "Poll analytics"
+msgstr "Аналитика опросов"
+
+#: build/dashboard.js:35
+msgid "See when people vote, how each answer does, and share a poll with a QR code."
+msgstr "Смотрите, когда люди голосуют, как идёт каждый ответ, и делитесь опросом через QR-код."
+
+#: build/dashboard.js:35
+msgid "Votes over time, by hour, day or month"
+msgstr "Голоса во времени: по часам, дням или месяцам"
+
+#: build/dashboard.js:35
+msgid "Today, 7, 30 or 90 days, all time, or your own dates"
+msgstr "Сегодня, 7, 30 или 90 дней, всё время или свои даты"
+
+#: build/dashboard.js:35
+msgid "Every vote or a summary of any period as a CSV file"
+msgstr "Каждый голос или сводка за любой период в файле CSV"
+
+#: build/dashboard.js:35
+msgid "A QR code, a vote page and a full-screen presentation for each poll"
+msgstr "QR-код, страница голосования и полноэкранная презентация для каждого опроса"
+
+#: build/dashboard.js:35
+msgid "See Pro plans"
+msgstr "Смотреть планы Pro"
+
+#: build/dashboard.js:35
+msgid "Watch it in action"
+msgstr "Посмотреть в действии"
+
+#: build/index.js:2
+#, js-format
+msgid "%s color"
+msgstr "Цвет: %s"
+
+#: build/index.js:2
+msgid "(opens in a new tab)"
+msgstr "(откроется в новой вкладке)"
+
+#: build/index.js:2
+msgid "General"
+msgstr "Общие"
+
+#: build/index.js:2
+msgid "Style"
+msgstr "Стиль"
+
+#: build/index.js:2
+#: build/index.js:7
+msgid "After voting"
+msgstr "После голосования"
+
+#: build/index.js:2
+msgid "Always"
+msgstr "Всегда"
+
+#: build/index.js:2
+msgid "When closed"
+msgstr "После закрытия"
+
+#: build/index.js:2
+msgid "Never"
+msgstr "Никогда"
+
+#: build/index.js:2
+msgid "On a date"
+msgstr "С даты"
+
+#: build/index.js:2
+msgid "Both"
+msgstr "Оба"
+
+#: build/index.js:2
+msgid "Percent"
+msgstr "Проценты"
+
+#: build/index.js:2
+#: build/poll-list/index.js:1
+msgid "List"
+msgstr "Список"
+
+#: build/index.js:2
+msgid "2 cols"
+msgstr "2 кол."
+
+#: build/index.js:2
+msgid "3 cols"
+msgstr "3 кол."
+
+#: build/index.js:2
+msgid "4 cols"
+msgstr "4 кол."
+
+#: build/index.js:2
+msgid "Once"
+msgstr "Один раз"
+
+#: build/index.js:2
+msgid "Hourly"
+msgstr "Каждый час"
+
+#: build/index.js:2
+msgid "Daily"
+msgstr "Каждый день"
+
+#: build/index.js:2
+msgid "Weekly"
+msgstr "Каждую неделю"
+
+#: build/index.js:2
+msgid "Monthly"
+msgstr "Каждый месяц"
+
+#: build/index.js:2
+msgid "Get support"
+msgstr "Получить поддержку"
+
+#: build/index.js:2
+msgid "Rate Poll"
+msgstr "Оценить Poll"
+
+#: build/index.js:3
+msgid "Rating"
+msgstr "Оценка"
+
+#: build/index.js:3
+msgid "Like / Dislike"
+msgstr "Нравится / Не нравится"
+
+#: build/index.js:3
+msgid "Stars"
+msgstr "Звёзды"
+
+#: build/index.js:3
+msgid "Faces"
+msgstr "Смайлики"
+
+#: build/index.js:3
+msgid "Pro feature"
+msgstr "Функция Pro"
+
+#: build/index.js:3
+msgid "Unlock with Pro"
+msgstr "Открыть с Pro"
+
+#: build/index.js:3
+msgid "Short text"
+msgstr "Короткий текст"
+
+#: build/index.js:3
+msgid "Long text"
+msgstr "Длинный текст"
+
+#: build/index.js:3
+msgid "Number"
+msgstr "Число"
+
+#: build/index.js:3
+msgid "Phone"
+msgstr "Телефон"
+
+#: build/index.js:3
+msgid "Choice list"
+msgstr "Список вариантов"
+
+#: build/index.js:3
+msgid "Checkbox"
+msgstr "Флажок"
+
+#: build/index.js:3
+msgid "More fields"
+msgstr "Дополнительные поля"
+
+#: build/index.js:3
+msgid "Ask for more, such as the city, a phone number, a choice from a list or a checkbox. They are saved with the vote and shown in the vote log and the votes CSV."
+msgstr "Спрашивайте больше: город, телефон, вариант из списка или флажок. Они сохраняются вместе с голосом и видны в журнале голосов и в CSV голосов."
+
+#. translators: %d: the field's position, like 1
+#: build/index.js:4
+#, js-format
+msgid "Field %d"
+msgstr "Поле %d"
+
+#: build/index.js:4
+msgid "City"
+msgstr "Город"
+
+#: build/index.js:4
+msgid "Choices, one per line"
+msgstr "Варианты, по одному в строке"
+
+#: build/index.js:4
+msgid "Required"
+msgstr "Обязательно"
+
+#: build/index.js:4
+#: build/index.js:11
+msgid "Remove"
+msgstr "Удалить"
+
+#: build/index.js:4
+msgid "A field without a label is not shown."
+msgstr "Поле без подписи не показывается."
+
+#: build/index.js:4
+msgid "Add a field"
+msgstr "Добавить поле"
+
+#: build/index.js:6
+msgid "Refresh"
+msgstr "Обновить"
+
+#: build/index.js:6
+msgid "Reset votes"
+msgstr "Сбросить голоса"
+
+#: build/index.js:6
+msgid "Reset votes?"
+msgstr "Сбросить голоса?"
+
+#: build/index.js:6
+msgid "Every vote of this poll is deleted and everyone can vote again. This cannot be undone."
+msgstr "Все голоса этого опроса будут удалены, и все смогут проголосовать снова. Это действие нельзя отменить."
+
+#: build/index.js:6
+msgid "The votes show here once the post is saved."
+msgstr "Голоса появятся здесь после сохранения записи."
+
+#: build/index.js:6
+msgid "A message for each answer"
+msgstr "Сообщение для каждого ответа"
+
+#: build/index.js:6
+msgid "Voters see the message of the answer they picked instead of the thank-you message, such as a tip, a fact or a next step. Leave one empty for the thank-you message."
+msgstr "Проголосовавшие видят сообщение выбранного ответа вместо благодарности — совет, факт или следующий шаг. Оставьте поле пустым для обычной благодарности."
+
+#: build/index.js:7
+msgid "Link after voting"
+msgstr "Ссылка после голосования"
+
+#: build/index.js:7
+msgid "A button under the poll for people who voted, such as your newsletter, a product or the full report. Leave empty for none."
+msgstr "Кнопка под опросом для проголосовавших, например на рассылку, товар или полный отчёт. Оставьте пустым, чтобы не показывать."
+
+#: build/index.js:7
+msgid "Start the link with https:// or with / for a page of this site."
+msgstr "Начните ссылку с https:// или с / для страницы этого сайта."
+
+#: build/index.js:7
+#: build/index.js:8
+msgid "Button text"
+msgstr "Текст кнопки"
+
+#: build/index.js:7
+msgid "Leave empty for \"Continue\" in the visitor's language."
+msgstr "Оставьте пустым для «Продолжить» на языке посетителя."
+
+#: build/index.js:7
+#: build/view.js:6
+msgid "Continue"
+msgstr "Продолжить"
+
+#: build/index.js:7
+msgid "Go there right after voting"
+msgstr "Переходить сразу после голосования"
+
+#: build/index.js:7
+msgid "Voters are taken to the link a moment after the thank-you, instead of clicking the button. Only for pages of this site; a link to another site stays a button. People who come back still see the button."
+msgstr "Проголосовавшие переходят по ссылке через мгновение после благодарности, без нажатия на кнопку. Только для страниц этого сайта; ссылка на другой сайт остаётся кнопкой. Вернувшиеся по-прежнему видят кнопку."
+
+#: build/index.js:7
+msgid "Email:"
+msgstr "Email:"
+
+#: build/index.js:7
+msgid "This poll was set up with SoftIcon Poll Pro (a password or written answers), so it stays closed on the page while Pro is not active."
+msgstr "Этот опрос настроен в SoftIcon Poll Pro (пароль или свои ответы), поэтому он остаётся закрытым на странице, пока Pro не активен."
+
+#: build/index.js:7
+msgid "Poll type"
+msgstr "Тип опроса"
+
+#: build/index.js:7
+msgid "Answers: you write them. Rating: stars or faces, with the average in the results. Like / Dislike: two thumbs. A rating and Like / Dislike vote with one click. Your written answers are kept if you switch back."
+msgstr "Ответы: вы пишете их сами. Оценка: звёзды или смайлики, со средним значением в результатах. Нравится / Не нравится: два больших пальца. За оценку и «Нравится / Не нравится» голосуют одним кликом. Написанные ответы сохранятся, если вы переключитесь обратно."
+
+#: build/index.js:7
+msgid "Rate with"
+msgstr "Оценивать"
+
+#: build/index.js:7
+msgid "Number of stars"
+msgstr "Количество звёзд"
+
+#: build/index.js:7
+msgid "From 3 to 10."
+msgstr "От 3 до 10."
+
+#: build/index.js:7
+msgid "Allow more than one answer"
+msgstr "Разрешить несколько ответов"
+
+#: build/index.js:7
+msgid "Visitors tick boxes instead of picking one answer."
+msgstr "Посетители отмечают флажки вместо выбора одного ответа."
+
+#: build/index.js:7
+msgid "Most answers per visitor"
+msgstr "Максимум ответов на посетителя"
+
+#: build/index.js:7
+msgid "0 means any number of answers."
+msgstr "0 — любое количество ответов."
+
+#: build/index.js:7
+msgid "Shuffle the answers"
+msgstr "Перемешивать ответы"
+
+#: build/index.js:7
+msgid "Each visitor sees the answers in a new order, so the first one gets no extra votes. The editor and the results keep your order."
+msgstr "Каждый посетитель видит ответы в новом порядке, чтобы первый не получал лишних голосов. Редактор и результаты сохраняют ваш порядок."
+
+#: build/index.js:7
+msgid "\"Other\" with a text box"
+msgstr "«Другое» с текстовым полем"
+
+#: build/index.js:7
+msgid "A last answer where visitors write their own. It is counted like the others; what they write is listed under Poll → Dashboard → Polls and in the votes CSV."
+msgstr "Последний ответ, где посетители пишут свой. Он считается как остальные; написанное видно в Опрос → Консоль → Опросы и в CSV голосов."
+
+#: build/index.js:7
+msgid "Answer text"
+msgstr "Текст ответа"
+
+#: build/index.js:7
+msgid "Leave empty for \"Other\" in the visitor's language."
+msgstr "Оставьте пустым для «Другое» на языке посетителя."
+
+#: build/index.js:7
+msgid "It shows on the page as the last answer, after the ones you wrote."
+msgstr "Он показывается на странице последним, после ваших ответов."
+
+#: build/index.js:7
+msgid "Layout"
+msgstr "Макет"
+
+#: build/index.js:7
+msgid "Columns show the answers as cards, best with an image on each answer. Phones show two columns at most."
+msgstr "Колонки показывают ответы карточками, лучше всего с изображением у каждого ответа. На телефонах не больше двух колонок."
+
+#: build/index.js:7
+msgid "Write the answers in the block. Press Enter for the next one."
+msgstr "Пишите ответы в блоке. Нажмите Enter для следующего."
+
+#: build/index.js:7
+msgid "Results"
+msgstr "Результаты"
+
+#: build/index.js:7
+msgid "Show results"
+msgstr "Показывать результаты"
+
+#: build/index.js:7
+msgid "When visitors see the votes. Always adds a \"View results\" link before voting. With Never, visitors never see them; people who can edit this post see them here and on the page. On a date keeps them hidden until the day you announce them."
+msgstr "Когда посетители видят голоса. «Всегда» добавляет ссылку «Посмотреть результаты» до голосования. При «Никогда» посетители их не видят; те, кто может редактировать эту запись, видят их здесь и на странице. «С даты» скрывает их до дня, когда вы их объявите."
+
+#: build/index.js:7
+msgid "Results date"
+msgstr "Дата результатов"
+
+#: build/index.js:7
+msgid "From this time on, everyone sees the results, in your site's time zone. If the poll closes first, they show then."
+msgstr "С этого момента все видят результаты, в часовом поясе вашего сайта. Если опрос закроется раньше, они появятся тогда."
+
+#: build/index.js:7
+msgid "Pick a date"
+msgstr "Выберите дату"
+
+#: build/index.js:7
+msgid "Pick a date, or the results show only when the poll closes."
+msgstr "Выберите дату, иначе результаты появятся только после закрытия опроса."
+
+#: build/index.js:7
+msgid "Show as"
+msgstr "Показывать как"
+
+#: build/index.js:7
+msgid "Total votes"
+msgstr "Всего голосов"
+
+#: build/index.js:7
+msgid "The number of people who voted, under the results."
+msgstr "Число проголосовавших под результатами."
+
+#: build/index.js:7
+msgid "Most votes first"
+msgstr "Сначала с наибольшим числом голосов"
+
+#: build/index.js:7
+msgid "The results are sorted by votes. Answers with the same number keep their order."
+msgstr "Результаты сортируются по голосам. Ответы с одинаковым числом сохраняют свой порядок."
+
+#: build/index.js:7
+msgid "Results that update by themselves while people watch, pie, donut and column charts, and results shown only after enough votes or to some roles are available in Pro."
+msgstr "Результаты, которые обновляются сами, пока люди смотрят, круговые, кольцевые и столбчатые диаграммы, а также показ результатов только после достаточного числа голосов или определённым ролям доступны в Pro."
+
+#: build/index.js:7
+msgid "Texts"
+msgstr "Тексты"
+
+#: build/index.js:7
+msgid "Vote button"
+msgstr "Кнопка голосования"
+
+#: build/index.js:7
+msgid "Leave empty for \"Vote\" in the visitor's language."
+msgstr "Оставьте пустым для «Голосовать» на языке посетителя."
+
+#: build/index.js:7
+msgid "Thank-you message"
+msgstr "Сообщение благодарности"
+
+#: build/index.js:7
+msgid "Shown after voting. Leave empty for \"Thanks for voting!\" in the visitor's language."
+msgstr "Показывается после голосования. Оставьте пустым для «Спасибо за ваш голос!» на языке посетителя."
+
+#: build/index.js:7
+msgid "Voters often vote and leave. Show each answer its own message, and send them on to your next page."
+msgstr "Люди часто голосуют и уходят. Покажите для каждого ответа своё сообщение и отправьте их на следующую страницу."
+
+#: build/index.js:7
+msgid "Share buttons"
+msgstr "Кнопки «Поделиться»"
+
+#: build/index.js:7
+msgid "After voting, people see buttons to share the poll on Facebook, X, LinkedIn, WhatsApp and by email, and to copy its link. More visitors, more votes."
+msgstr "После голосования люди видят кнопки, чтобы поделиться опросом в Facebook, X, LinkedIn, WhatsApp и по email, а также скопировать ссылку. Больше посетителей — больше голосов."
+
+#: build/index.js:7
+msgid "Email me each vote"
+msgstr "Присылать мне каждый голос"
+
+#. translators: %s: email addresses
+#: build/index.js:8
+#, js-format
+msgid "A short email with the answer and the results so far, to %s. Change the address under Poll → Dashboard → Manage → Settings."
+msgstr "Короткое письмо с ответом и текущими результатами на %s. Изменить адрес можно в Опрос → Консоль → Управление → Настройки."
+
+#: build/index.js:8
+msgid "the site's admin email"
+msgstr "email администратора сайта"
+
+#: build/index.js:8
+msgid "An email at 10, 100 or 1,000 votes, a weekly summary and the final results when the poll closes are available in Pro."
+msgstr "Письмо на 10, 100 или 1 000 голосах, еженедельная сводка и итоговые результаты при закрытии опроса доступны в Pro."
+
+#: build/index.js:8
+msgid "Voter details"
+msgstr "Данные проголосовавших"
+
+#: build/index.js:8
+msgid "Turn votes into leads: ask for the name and email, and add voters to Mailchimp."
+msgstr "Превращайте голоса в контакты: спрашивайте имя и email и добавляйте проголосовавших в Mailchimp."
+
+#: build/index.js:8
+msgid "Ask for the name"
+msgstr "Спрашивать имя"
+
+#: build/index.js:8
+msgid "A Name field above the Vote button."
+msgstr "Поле «Имя» над кнопкой «Голосовать»."
+
+#: build/index.js:8
+msgid "Ask for the email"
+msgstr "Спрашивать email"
+
+#: build/index.js:8
+msgid "An Email field above the Vote button. Good for giveaways, follow-ups and growing your list."
+msgstr "Поле «Email» над кнопкой «Голосовать». Подходит для розыгрышей, последующих писем и роста вашего списка."
+
+#: build/index.js:8
+msgid "Name and email required"
+msgstr "Имя и email обязательны"
+
+#: build/index.js:8
+msgid "Off: visitors may leave the name and email empty and still vote. Your own fields have their own Required box."
+msgstr "Выключено: посетители могут оставить имя и email пустыми и всё равно проголосовать. У ваших полей есть свой флажок «Обязательно»."
+
+#: build/index.js:8
+msgid "Consent checkbox"
+msgstr "Флажок согласия"
+
+#: build/index.js:8
+msgid "A box visitors tick to agree, such as to get your newsletter. Leave empty for none. With a box, the details are kept only when it is ticked."
+msgstr "Флажок, который посетители отмечают в знак согласия, например на получение рассылки. Оставьте пустым, чтобы не показывать. С флажком данные сохраняются, только если он отмечен."
+
+#: build/index.js:8
+msgid "I agree to get emails from this site."
+msgstr "Я согласен получать письма с этого сайта."
+
+#: build/index.js:8
+msgid "Add to Mailchimp"
+msgstr "Добавлять в Mailchimp"
+
+#: build/index.js:8
+msgid "The email (and name) goes to your Mailchimp audience a moment after the vote. Set the API key and audience once under Poll → Dashboard → Manage → Settings."
+msgstr "Email (и имя) уходит в вашу аудиторию Mailchimp через мгновение после голосования. Один раз укажите API-ключ и аудиторию в Опрос → Консоль → Управление → Настройки."
+
+#: build/index.js:8
+msgid "No Mailchimp audience is set up yet."
+msgstr "Аудитория Mailchimp ещё не настроена."
+
+#: build/index.js:8
+msgid "Set it up"
+msgstr "Настроить"
+
+#: build/index.js:8
+msgid "The details are listed with each vote under Poll → Dashboard → Polls → Votes, and in the votes CSV. Mention them in your privacy policy."
+msgstr "Данные видны у каждого голоса в Опрос → Консоль → Опросы → Голоса и в CSV голосов. Упомяните их в политике конфиденциальности."
+
+#: build/index.js:8
+msgid "Sending the details to FluentCRM, Zapier or any app with a webhook is available in Pro."
+msgstr "Отправка данных в FluentCRM, Zapier или любое приложение с вебхуком доступна в Pro."
+
+#: build/index.js:8
+msgid "Voting"
+msgstr "Голосование"
+
+#: build/index.js:8
+msgid "Only logged-in users"
+msgstr "Только вошедшие пользователи"
+
+#: build/index.js:8
+msgid "Visitors who are not logged in see a link to log in. Each account votes once."
+msgstr "Посетители, не вошедшие на сайт, видят ссылку для входа. Каждый аккаунт голосует один раз."
+
+#: build/index.js:8
+msgid "Each visitor votes once, checked by browser and by a scrambled form of the IP address. The address itself is never saved."
+msgstr "Каждый посетитель голосует один раз; проверка по браузеру и по зашифрованному IP-адресу. Сам адрес никогда не сохраняется."
+
+#: build/index.js:8
+msgid "Each visitor votes"
+msgstr "Каждый посетитель голосует"
+
+#: build/index.js:8
+msgid "Daily lets the same person vote again every day, as in a contest. The day, hour and week follow the site's time zone."
+msgstr "«Каждый день» позволяет одному человеку голосовать снова каждый день, как в конкурсе. День, час и неделя считаются по часовому поясу сайта."
+
+#: build/index.js:8
+msgid "Start over"
+msgstr "Начинать заново"
+
+#: build/index.js:8
+msgid "A fresh poll every day, week (from Monday) or month, such as \"Question of the week\": the results count from the start of the period and everyone votes again. Earlier votes are kept in the vote log and the votes CSV."
+msgstr "Новый опрос каждый день, неделю (с понедельника) или месяц, например «Вопрос недели»: результаты считаются с начала периода, и все голосуют снова. Прежние голоса остаются в журнале голосов и в CSV голосов."
+
+#: build/index.js:8
+msgid "Allow changing the vote"
+msgstr "Разрешить менять голос"
+
+#: build/index.js:8
+msgid "Voters see a \"Change your vote\" link under the results while the poll is open. Only when the vote is surely theirs: by account, or by the same browser."
+msgstr "Пока опрос открыт, проголосовавшие видят ссылку «Изменить голос» под результатами. Только если голос точно их: по аккаунту или в том же браузере."
+
+#: build/index.js:8
+msgid "Only these roles vote"
+msgstr "Голосуют только эти роли"
+
+#: build/index.js:8
+msgid "None ticked: everyone can vote. Ticked: visitors log in, and only accounts with one of these roles vote."
+msgstr "Ничего не отмечено: голосовать могут все. Отмечено: посетители входят на сайт, и голосуют только аккаунты с одной из этих ролей."
+
+#: build/index.js:8
+msgid "With roles ticked, visitors must log in to vote."
+msgstr "Если роли отмечены, посетителям нужно войти, чтобы проголосовать."
+
+#: build/index.js:8
+msgid "Visitors prove they are not a robot before the vote counts. Set the service and its keys once under Poll → Dashboard → Manage → Settings."
+msgstr "Посетители доказывают, что они не роботы, прежде чем голос засчитается. Один раз укажите сервис и его ключи в Опрос → Консоль → Управление → Настройки."
+
+#: build/index.js:8
+msgid "No CAPTCHA service is set up yet, so votes are not checked."
+msgstr "Сервис CAPTCHA ещё не настроен, поэтому голоса не проверяются."
+
+#: build/index.js:8
+msgid "Poll closed"
+msgstr "Опрос закрыт"
+
+#: build/index.js:8
+msgid "No more votes. Visitors see the results unless they are set to Never."
+msgstr "Голосов больше нет. Посетители видят результаты, если не выбрано «Никогда»."
+
+#: build/index.js:8
+msgid "Start date"
+msgstr "Дата начала"
+
+#: build/index.js:8
+msgid "The poll opens by itself at this time, in your site's time zone. Until then visitors see the question and when voting opens."
+msgstr "Опрос откроется сам в это время, по часовому поясу вашего сайта. До этого посетители видят вопрос и время начала голосования."
+
+#: build/index.js:8
+msgid "Open now"
+msgstr "Открыть сейчас"
+
+#: build/index.js:8
+msgid "End date"
+msgstr "Дата окончания"
+
+#: build/index.js:8
+msgid "The poll closes by itself at this time, in your site's time zone."
+msgstr "Опрос закроется сам в это время, по часовому поясу вашего сайта."
+
+#: build/index.js:8
+msgid "Set an end date"
+msgstr "Задать дату окончания"
+
+#: build/index.js:8
+msgid "The start date is after the end date, so the poll never opens."
+msgstr "Дата начала позже даты окончания, поэтому опрос никогда не откроется."
+
+#: build/index.js:8
+msgid "Countdown"
+msgstr "Обратный отсчёт"
+
+#: build/index.js:8
+msgid "Shows the time left, like \"Voting opens in 2 days\" or \"Voting ends in 3 hours\", instead of the date."
+msgstr "Показывает оставшееся время, например «Голосование откроется через 2 дня» или «Голосование закончится через 3 часа», вместо даты."
+
+#: build/index.js:8
+msgid "The end date has passed, the poll is closed."
+msgstr "Дата окончания прошла, опрос закрыт."
+
+#: build/index.js:8
+msgid "A vote limit that closes the poll by itself after a number of votes is available in Pro."
+msgstr "Лимит голосов, который сам закрывает опрос после заданного числа голосов, доступен в Pro."
+
+#: build/index.js:8
+msgid "Every single vote, to delete a fake one or add votes counted on paper, is under Poll → Dashboard → Polls → Votes."
+msgstr "Каждый отдельный голос — чтобы удалить фальшивый или добавить подсчитанные на бумаге — находится в Опрос → Консоль → Опросы → Голоса."
+
+#: build/index.js:8
+msgid "Live results & sharing"
+msgstr "Живые результаты и публикация"
+
+#: build/index.js:8
+msgid "Results that update by themselves, a share link, a QR code and a full-screen presentation for events and classes are available in Pro."
+msgstr "Результаты, которые обновляются сами, ссылка для публикации, QR-код и полноэкранная презентация для мероприятий и занятий доступны в Pro."
+
+#: build/index.js:8
+msgid "Who sees the results"
+msgstr "Кто видит результаты"
+
+#: build/index.js:8
+msgid "Showing the results only after a number of votes, or only to the user roles you choose, is available in Pro."
+msgstr "Показ результатов только после заданного числа голосов или только выбранным ролям пользователей доступен в Pro."
+
+#: build/index.js:8
+msgid "Colors"
+msgstr "Цвета"
+
+#: build/index.js:8
+msgid "Background"
+msgstr "Фон"
+
+#: build/index.js:8
+msgid "Text"
+msgstr "Текст"
+
+#: build/index.js:8
+msgid "Accent"
+msgstr "Акцент"
+
+#: build/index.js:8
+msgid "Bar background"
+msgstr "Фон полосы"
+
+#: build/index.js:8
+msgid "Border"
+msgstr "Рамка"
+
+#: build/index.js:8
+msgid "Button"
+msgstr "Кнопка"
+
+#: build/index.js:8
+msgid "Accent colors the bars, the chosen answer and the Vote button. Button colors win over the accent. Without either the button follows your theme. Font size and corner radius are in the Typography and Border panels. The toolbar's chart button previews the results."
+msgstr "Акцентный цвет окрашивает полосы, выбранный ответ и кнопку «Голосовать». Цвета кнопки важнее акцента. Без них кнопка следует вашей теме. Размер шрифта и радиус углов находятся в панелях «Типографика» и «Рамка». Кнопка диаграммы на панели инструментов показывает предпросмотр результатов."
+
+#: build/index.js:8
+msgid "Result bars"
+msgstr "Полосы результатов"
+
+#: build/index.js:8
+msgid "Animate the bars"
+msgstr "Анимировать полосы"
+
+#: build/index.js:8
+msgid "The bars grow when the results appear. Visitors who prefer less motion see them without it."
+msgstr "Полосы растут, когда появляются результаты. Посетители, предпочитающие меньше движения, видят их без анимации."
+
+#: build/index.js:8
+msgid "Results chart"
+msgstr "Диаграмма результатов"
+
+#: build/index.js:8
+msgid "Showing the results as columns, a pie or a donut, each answer in its own color, is available in Pro."
+msgstr "Показ результатов столбцами, круговой или кольцевой диаграммой, с отдельным цветом для каждого ответа, доступен в Pro."
+
+#: build/index.js:8
+msgid "Publish the poll first, the shortcode shows only published polls."
+msgstr "Сначала опубликуйте опрос: шорткод показывает только опубликованные опросы."
+
+#: build/index.js:8
+msgid "Paste it in the Classic Editor, a widget, or a page builder: the Shortcode widget in Elementor, a Code module in Divi, an HTML module in Beaver Builder, a Text Block in WPBakery, or the Shortcode element in Bricks and Oxygen."
+msgstr "Вставьте его в классический редактор, виджет или конструктор страниц: виджет Shortcode в Elementor, модуль Code в Divi, модуль HTML в Beaver Builder, Text Block в WPBakery или элемент Shortcode в Bricks и Oxygen."
+
+#: build/index.js:8
+#: build/view.js:1
+#, js-format
+msgid "%1$d%%"
+msgstr "%1$d%%"
+
+#: build/index.js:8
+#: build/index.js:10
+#: build/view.js:1
+#: build/view.js:9
+#, js-format
+msgid "%s vote"
+msgid_plural "%s votes"
+msgstr[0] "%s голос"
+msgstr[1] "%s голоса"
+msgstr[2] "%s голосов"
+
+#. translators: %1$d: a share of the votes, like 40
+#: build/index.js:9
+msgid "Sample results, this poll has no votes yet."
+msgstr "Примерные результаты, в этом опросе пока нет голосов."
+
+#. translators: 1: the average rating, like 4.2, 2: the highest rating, like 5
+#: build/index.js:10
+#: build/view.js:3
+#, js-format
+msgid "%1$s out of %2$s"
+msgstr "%1$s из %2$s"
+
+#: build/index.js:10
+#: build/view.js:9
+#, js-format
+msgid "%s voter"
+msgid_plural "%s voters"
+msgstr[0] "%s проголосовавший"
+msgstr[1] "%s проголосовавших"
+msgstr[2] "%s проголосовавших"
+
+#: build/index.js:11
+msgid "This link cannot be used here."
+msgstr "Эту ссылку нельзя использовать здесь."
+
+#: build/index.js:11
+msgid "Apply"
+msgstr "Применить"
+
+#: build/index.js:11
+msgid "Change video or sound"
+msgstr "Изменить видео или аудио"
+
+#: build/index.js:11
+msgid "Add video or sound"
+msgstr "Добавить видео или аудио"
+
+#: build/index.js:11
+msgid "Video or sound"
+msgstr "Видео или аудио"
+
+#: build/index.js:11
+msgid "Media Library"
+msgstr "Медиафайлы"
+
+#: build/index.js:11
+msgid "Or paste a link"
+msgstr "Или вставьте ссылку"
+
+#: build/index.js:11
+msgid "YouTube, Vimeo, or an MP4 or MP3 file. YouTube and Vimeo load only when the visitor clicks play."
+msgstr "YouTube, Vimeo или файл MP4 или MP3. YouTube и Vimeo загружаются только когда посетитель нажимает «воспроизвести»."
+
+#: build/index.js:11
+msgid "Change link"
+msgstr "Изменить ссылку"
+
+#: build/index.js:11
+msgid "Add link"
+msgstr "Добавить ссылку"
+
+#: build/index.js:11
+msgid "Link"
+msgstr "Ссылка"
+
+#: build/index.js:11
+msgid "A page about this answer"
+msgstr "Страница об этом ответе"
+
+#: build/index.js:11
+msgid "A small link icon beside the answer opens it in a new tab, such as the product or the person."
+msgstr "Маленький значок ссылки рядом с ответом открывает её в новой вкладке, например товар или человека."
+
+#: build/index.js:11
+msgid "Bar color"
+msgstr "Цвет полосы"
+
+#: build/index.js:11
+msgid "The color of this answer in the results, such as a team or brand color. Empty: the accent color."
+msgstr "Цвет этого ответа в результатах, например цвет команды или бренда. Пусто: акцентный цвет."
+
+#: build/index.js:11
+msgid "Write your question and at least two answers, right here in the block."
+msgstr "Напишите вопрос и минимум два ответа прямо здесь, в блоке."
+
+#: build/index.js:11
+msgid "Give the poll a title, then click Publish."
+msgstr "Дайте опросу название и нажмите «Опубликовать»."
+
+#: build/index.js:11
+msgid "Copy its shortcode from the Shortcode panel in the sidebar and paste it in your page: the Classic Editor, an Elementor Shortcode widget or any page builder."
+msgstr "Скопируйте его шорткод из панели «Шорткод» в боковой колонке и вставьте на свою страницу: в классический редактор, виджет Shortcode в Elementor или любой конструктор."
+
+#: build/index.js:11
+msgid "Choose when the results show, and the colors, in the sidebar on the right."
+msgstr "Выберите, когда показывать результаты, и цвета — в боковой колонке справа."
+
+#: build/index.js:11
+msgid "Click Publish: the poll shows on the page."
+msgstr "Нажмите «Опубликовать»: опрос появится на странице."
+
+#: build/index.js:11
+msgid "Yes / No poll"
+msgstr "Опрос «Да / Нет»"
+
+#: build/index.js:11
+msgid "A quick question with a Yes and a No."
+msgstr "Быстрый вопрос с ответами «Да» и «Нет»."
+
+#: build/index.js:11
+msgid "yes"
+msgstr "да"
+
+#: build/index.js:11
+msgid "no"
+msgstr "нет"
+
+#: build/index.js:11
+msgid "feedback"
+msgstr "отзыв"
+
+#: build/index.js:11
+msgid "helpful"
+msgstr "полезно"
+
+#: build/index.js:11
+msgid "Was this article helpful?"
+msgstr "Была ли эта статья полезной?"
+
+#: build/index.js:11
+msgid "No"
+msgstr "Нет"
+
+#: build/index.js:11
+msgid "Rating poll"
+msgstr "Опрос с оценкой"
+
+#: build/index.js:11
+msgid "Visitors rate from 1 to 5 stars."
+msgstr "Посетители ставят от 1 до 5 звёзд."
+
+#: build/index.js:11
+msgid "rating"
+msgstr "оценка"
+
+#: build/index.js:11
+msgid "stars"
+msgstr "звёзды"
+
+#: build/index.js:11
+msgid "score"
+msgstr "баллы"
+
+#: build/index.js:11
+msgid "review"
+msgstr "отзыв"
+
+#: build/index.js:11
+msgid "How would you rate this?"
+msgstr "Как бы вы это оценили?"
+
+#: build/index.js:11
+msgid "Poor"
+msgstr "Плохо"
+
+#: build/index.js:11
+msgid "Reactions poll"
+msgstr "Опрос с реакциями"
+
+#: build/index.js:11
+msgid "Visitors react with an emoji."
+msgstr "Посетители реагируют эмодзи."
+
+#: build/index.js:11
+msgid "reaction"
+msgstr "реакция"
+
+#: build/index.js:11
+msgid "emoji"
+msgstr "эмодзи"
+
+#: build/index.js:11
+msgid "like"
+msgstr "нравится"
+
+#: build/index.js:11
+msgid "mood"
+msgstr "настроение"
+
+#: build/index.js:11
+msgid "What do you think?"
+msgstr "Что вы думаете?"
+
+#: build/index.js:11
+msgid "Love"
+msgstr "Обожаю"
+
+#: build/index.js:11
+msgid "Funny"
+msgstr "Смешно"
+
+#: build/index.js:11
+msgid "Surprised"
+msgstr "Удивлён"
+
+#: build/index.js:11
+msgid "Multiple choice poll"
+msgstr "Опрос с множественным выбором"
+
+#: build/index.js:11
+msgid "Visitors tick every answer that fits."
+msgstr "Посетители отмечают все подходящие ответы."
+
+#: build/index.js:11
+msgid "checkbox"
+msgstr "флажок"
+
+#: build/index.js:11
+msgid "multiple"
+msgstr "несколько"
+
+#: build/index.js:11
+msgid "survey"
+msgstr "анкета"
+
+#: build/index.js:11
+msgid "Which of these do you use?"
+msgstr "Чем из этого вы пользуетесь?"
+
+#: build/index.js:11
+msgid "Your poll is ready. Give it a title and click Publish, then copy its shortcode from the Shortcode panel in the sidebar."
+msgstr "Ваш опрос готов. Дайте ему название и нажмите «Опубликовать», затем скопируйте шорткод из панели «Шорткод» в боковой колонке."
+
+#: build/index.js:11
+msgid "Your poll is ready. Choose when the results show in the sidebar, then click Publish."
+msgstr "Ваш опрос готов. Выберите в боковой колонке, когда показывать результаты, и нажмите «Опубликовать»."
+
+#: build/index.js:13
+msgid "Add answer"
+msgstr "Добавить ответ"
+
+#: build/index.js:13
+msgid "Preview results"
+msgstr "Предпросмотр результатов"
+
+#: build/index.js:13
+msgid "Ask a question…"
+msgstr "Задайте вопрос…"
+
+#: build/index.js:13
+#: build/view.js:2
+msgid "Write your answer"
+msgstr "Напишите ответ"
+
+#: build/index.js:13
+msgid "Visitors vote with one click. Change the type under Answers in the sidebar."
+msgstr "Посетители голосуют одним кликом. Тип можно изменить в разделе «Ответы» боковой колонки."
+
+#: build/index.js:13
+msgid "YouTube video"
+msgstr "Видео YouTube"
+
+#: build/index.js:13
+msgid "Vimeo video"
+msgstr "Видео Vimeo"
+
+#: build/index.js:13
+msgid "Replace image"
+msgstr "Заменить изображение"
+
+#: build/index.js:13
+msgid "Add image"
+msgstr "Добавить изображение"
+
+#: build/index.js:13
+msgid "Remove image"
+msgstr "Удалить изображение"
+
+#: build/index.js:13
+msgid "Move up"
+msgstr "Переместить вверх"
+
+#: build/index.js:13
+msgid "Move down"
+msgstr "Переместить вниз"
+
+#: build/index.js:13
+msgid "Remove answer"
+msgstr "Удалить ответ"
+
+#: build/index.js:13
+msgid "Write at least two answers, the poll shows on the page only then."
+msgstr "Напишите минимум два ответа — только тогда опрос появится на странице."
+
+#: build/poll-list/index.js:1
+msgid "Newest"
+msgstr "Самый новый"
+
+#: build/poll-list/index.js:1
+msgid "Random"
+msgstr "Случайный"
+
+#: build/poll-list/index.js:1
+msgid "The newest polls, one under the other."
+msgstr "Самые новые опросы, один под другим."
+
+#: build/poll-list/index.js:1
+msgid "Only the newest poll. Publish a new one and it takes its place."
+msgstr "Только самый новый опрос. Опубликуйте новый, и он займёт его место."
+
+#: build/poll-list/index.js:1
+msgid "Each visitor gets one of the newest polls at random, also on a cached page."
+msgstr "Каждый посетитель получает случайный опрос из самых новых, даже на кэшированной странице."
+
+#: build/poll-list/index.js:1
+msgid "Poll List"
+msgstr "Список опросов"
+
+#: build/poll-list/index.js:1
+msgid "No published polls yet. Make one under Poll → All Polls; this block shows them here."
+msgstr "Опубликованных опросов пока нет. Создайте опрос в Опрос → Все опросы; этот блок покажет их здесь."
+
+#: build/poll-list/index.js:1
+msgid "Show"
+msgstr "Показать"
+
+#: build/poll-list/index.js:1
+msgid "Pick from the newest"
+msgstr "Выбирать из самых новых"
+
+#: build/poll-list/index.js:1
+msgid "Number of polls"
+msgstr "Количество опросов"
+
+#: build/poll-list/index.js:1
+msgid "Hide closed polls"
+msgstr "Скрывать закрытые опросы"
+
+#: build/poll-list/index.js:1
+msgid "Show poll titles"
+msgstr "Показывать названия опросов"
+
+#: build/poll-list/index.js:1
+msgid "The title each poll has under All Polls, above it."
+msgstr "Название каждого опроса из раздела «Все опросы» над ним."
+
+#: build/poll-list/index.js:1
+msgid "Only polls made under Poll → All Polls show here, not polls inside pages and posts."
+msgstr "Здесь показываются только опросы, созданные в Опрос → Все опросы, а не опросы внутри страниц и записей."
+
+#. translators: %1$d: a share of the votes, like 40
+#: build/view.js:2
+msgid "Protected by reCAPTCHA."
+msgstr "Защищено reCAPTCHA."
+
+#: build/view.js:2
+msgid "The anti-robot check could not be loaded. Please reload the page."
+msgstr "Не удалось загрузить защиту от роботов. Перезагрузите страницу."
+
+#: build/view.js:2
+msgid "Your answer"
+msgstr "Ваш ответ"
+
+#: build/view.js:2
+msgid "Change your vote"
+msgstr "Изменить голос"
+
+#: build/view.js:2
+msgid "Please fill in the fields above the button."
+msgstr "Заполните поля над кнопкой."
+
+#: build/view.js:2
+msgid "Share this poll:"
+msgstr "Поделиться опросом:"
+
+#: build/view.js:2
+msgid "Copy link"
+msgstr "Копировать ссылку"
+
+#: build/view.js:3
+msgid "No ratings yet."
+msgstr "Оценок пока нет."
+
+#. translators: %s: how long until the poll opens, like "in 3 hours"
+#: build/view.js:4
+#, js-format
+msgid "Voting opens %s."
+msgstr "Голосование откроется %s."
+
+#. translators: %s: how long until the poll closes, like "in 3 hours"
+#: build/view.js:5
+#, js-format
+msgid "Voting ends %s."
+msgstr "Голосование закончится %s."
+
+#: build/view.js:6
+msgid "The poll could not be loaded. Please reload the page."
+msgstr "Не удалось загрузить опрос. Перезагрузите страницу."
+
+#: build/view.js:8
+msgid "Your vote"
+msgstr "Ваш голос"
+
+#. translators: %s: the date and time the results are shown
+#: build/view.js:9
+#, js-format
+msgid "The results will be shown on %s."
+msgstr "Результаты будут показаны %s."
+
+#: build/view.js:9
+msgid "The results will be shown when the poll closes."
+msgstr "Результаты будут показаны после закрытия опроса."
+
+#: build/view.js:10
+msgid "Your vote could not be saved. Please try again."
+msgstr "Не удалось сохранить ваш голос. Попробуйте ещё раз."
+
+#: build/block.json
+msgctxt "block title"
+msgid "Poll"
+msgstr "Опрос"
+
+#: build/block.json
+msgctxt "block description"
+msgid "Ask a question and let visitors vote. Votes are saved on your own site."
+msgstr "Задайте вопрос и дайте посетителям проголосовать. Голоса сохраняются на вашем сайте."
+
+#: build/block.json
+#: build/poll-list/block.json
+msgctxt "block keyword"
+msgid "poll"
+msgstr "опрос"
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "vote"
+msgstr "голос"
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "voting"
+msgstr "голосование"
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "survey"
+msgstr "анкета"
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "question"
+msgstr "вопрос"
+
+#: build/block.json
+msgctxt "block style label"
+msgid "Default"
+msgstr "По умолчанию"
+
+#: build/block.json
+msgctxt "block style label"
+msgid "Card"
+msgstr "Карточка"
+
+#: build/block.json
+msgctxt "block style label"
+msgid "Minimal"
+msgstr "Минимальный"
+
+#: build/block.json
+msgctxt "block style label"
+msgid "Pill"
+msgstr "Пилюля"
+
+#: build/poll-list/block.json
+msgctxt "block title"
+msgid "Poll List"
+msgstr "Список опросов"
+
+#: build/poll-list/block.json
+msgctxt "block description"
+msgid "Show the polls made under Poll → All Polls: a list of them, the newest one, or a random one."
+msgstr "Показывает опросы, созданные в Опрос → Все опросы: список, самый новый или случайный."
+
+#: build/poll-list/block.json
+msgctxt "block keyword"
+msgid "polls"
+msgstr "опросы"
+
+#: build/poll-list/block.json
+msgctxt "block keyword"
+msgid "archive"
+msgstr "архив"
+
+#: build/poll-list/block.json
+msgctxt "block keyword"
+msgid "random poll"
+msgstr "случайный опрос"
+
+#: build/poll-list/block.json
+msgctxt "block keyword"
+msgid "latest poll"
+msgstr "последний опрос"

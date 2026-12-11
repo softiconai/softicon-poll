@@ -1,0 +1,3489 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: SoftIcon Poll\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: SoftIcon\n"
+"Language-Team: SoftIcon\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-11T13:41:56+00:00\n"
+"PO-Revision-Date: 2026-12-11 12:00+0000\n"
+"Language: tr_TR\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Domain: softicon-poll\n"
+
+#. Plugin Name of the plugin
+#: softicon-poll.php
+msgid "SoftIcon Poll – Poll & Survey Block"
+msgstr "SoftIcon Poll – Anket ve Oylama Bloğu"
+
+#. Description of the plugin
+#: softicon-poll.php
+msgid "A poll block for the block editor. Votes are saved on your own site, no account or outside service needed."
+msgstr "Blok düzenleyici için bir anket bloğu. Oylar kendi sitenizde kaydedilir, hesap veya dış hizmet gerekmez."
+
+#. Author of the plugin
+#: softicon-poll.php
+msgid "softiconai"
+msgstr "softiconai"
+
+#. Author URI of the plugin
+#: softicon-poll.php
+msgid "https://profiles.wordpress.org/softiconai/"
+msgstr "https://profiles.wordpress.org/softiconai/"
+
+#. translators: %d: how many answers a visitor may pick
+#: build/render.php:106
+#: build/index.js:12
+#, php-format,js-format
+msgid "Choose up to %d answer."
+msgid_plural "Choose up to %d answers."
+msgstr[0] "En fazla %d cevap seçin."
+msgstr[1] "En fazla %d cevap seçin."
+
+#: build/render.php:107
+#: build/index.js:12
+msgid "Choose one or more answers."
+msgstr "Bir veya daha fazla cevap seçin."
+
+#. translators: %s: the date and time the poll opens
+#: build/render.php:113
+#: build/view.js:8
+#, php-format,js-format
+msgid "Voting opens on %s."
+msgstr "Oylama %s tarihinde açılır."
+
+#: build/render.php:115
+#: includes/class-rest.php:336
+#: build/view.js:8
+msgid "This poll is closed."
+msgstr "Bu anket kapandı."
+
+#. translators: %s: the date and time the poll closes
+#: build/render.php:118
+#: build/view.js:5
+#, php-format,js-format
+msgid "Voting ends on %s."
+msgstr "Oylama %s tarihinde biter."
+
+#. translators: %d: the answer's position, like 1
+#. translators: %d: the answer's number in the poll
+#: build/render.php:148
+#: includes/class-export.php:180
+#: build/index.js:5
+#: build/index.js:7
+#: build/index.js:13
+#, php-format,js-format
+msgid "Answer %d"
+msgstr "Cevap %d"
+
+#. translators: %s: the answer's text
+#: build/render.php:167
+#, php-format
+msgid "More about %s (opens in a new tab)"
+msgstr "%s hakkında daha fazla (yeni sekmede açılır)"
+
+#: build/render.php:186
+#: includes/class-contacts.php:480
+#: includes/class-dashboard.php:179
+#: includes/class-duplicate.php:91
+#: includes/class-shortcode.php:35
+#: build/dashboard.js:1
+msgid "Poll"
+msgstr "Anket"
+
+#: build/render.php:203
+#: includes/class-contacts.php:484
+#: includes/class-export.php:205
+msgid "Name"
+msgstr "Ad"
+
+#: build/render.php:206
+#: includes/class-contacts.php:488
+#: includes/class-export.php:206
+#: build/dashboard.js:18
+#: build/dashboard.js:21
+#: build/view.js:2
+msgid "Email"
+msgstr "E-posta"
+
+#: build/render.php:219
+msgid "Choose…"
+msgstr "Seçin…"
+
+#: build/render.php:238
+#: build/index.js:7
+#: build/index.js:13
+msgid "Vote"
+msgstr "Oy ver"
+
+#: build/render.php:240
+msgid "View results"
+msgstr "Sonuçları gör"
+
+#: build/render.php:259
+msgid "Back to vote"
+msgstr "Oylamaya dön"
+
+#: build/render.php:267
+msgid "Please turn on JavaScript to vote."
+msgstr "Oy vermek için JavaScript'i açın."
+
+#: includes/class-black-friday.php:36
+#: includes/class-contacts.php:446
+#: includes/class-contacts.php:454
+#: includes/class-dashboard.php:178
+#: includes/class-dashboard.php:187
+#: includes/class-dashboard.php:552
+msgid "SoftIcon Poll"
+msgstr "SoftIcon Poll"
+
+#: includes/class-black-friday.php:40
+#: includes/class-dashboard.php:272
+msgid "Analytics"
+msgstr "Analizler"
+
+#: includes/class-black-friday.php:40
+msgid "Live results"
+msgstr "Canlı sonuçlar"
+
+#: includes/class-black-friday.php:40
+msgid "QR code voting"
+msgstr "QR koduyla oylama"
+
+#: includes/class-black-friday.php:40
+msgid "Presentation mode"
+msgstr "Sunum modu"
+
+#. translators: %s: the discount, e.g. 40%
+#: includes/class-black-friday.php:52
+#, php-format
+msgid "Black Friday: Save %s!"
+msgstr "Black Friday: %s tasarruf edin!"
+
+#. translators: 1: plugin name, 2: the discount, e.g. 40%
+#: includes/class-black-friday.php:92
+#, php-format
+msgid "%1$s's Biggest Black Friday Sale is Live – %2$s OFF!"
+msgstr "%1$s'in En Büyük Black Friday İndirimi Başladı – %2$s İNDİRİM!"
+
+#. translators: 1: plugin name, 2: the discount, 3: the coupon code
+#: includes/class-black-friday.php:96
+#, php-format
+msgid "The biggest deal of the year: get %1$s Pro at %2$s off until 5 December with code %3$s, and unlock every Pro feature at the lowest price of the year."
+msgstr "Yılın en iyi fırsatı: %3$s koduyla 5 Aralık'a kadar %1$s Pro'yu %2$s indirimle alın ve tüm Pro özelliklerinin kilidini yılın en düşük fiyatına açın."
+
+#: includes/class-black-friday.php:98
+msgid "Unlock PRO Features →"
+msgstr "PRO Özelliklerinin Kilidini Aç →"
+
+#: includes/class-black-friday.php:101
+msgid "Pro features"
+msgstr "Pro özellikleri"
+
+#: includes/class-black-friday.php:103
+msgid "And much more →"
+msgstr "Ve çok daha fazlası →"
+
+#: includes/class-black-friday.php:105
+msgid "Dismiss"
+msgstr "Kapat"
+
+#: includes/class-block.php:238
+#: includes/class-export.php:198
+#: build/index.js:2
+msgid "Written answer"
+msgstr "Yazılı cevap"
+
+#: includes/class-captcha.php:74
+#: build/view.js:2
+msgid "Please confirm that you are not a robot, then vote again."
+msgstr "Robot olmadığınızı onaylayın ve tekrar oy verin."
+
+#: includes/class-contacts.php:137
+msgid "Please enter a valid email address."
+msgstr "Lütfen geçerli bir e-posta adresi girin."
+
+#: includes/class-contacts.php:145
+msgid "Please enter your name and email to vote."
+msgstr "Oy vermek için adınızı ve e-postanızı girin."
+
+#: includes/class-contacts.php:145
+msgid "Please enter your email to vote."
+msgstr "Oy vermek için e-postanızı girin."
+
+#: includes/class-contacts.php:145
+msgid "Please enter your name to vote."
+msgstr "Oy vermek için adınızı girin."
+
+#: includes/class-contacts.php:150
+msgid "Please tick the box to agree before you vote."
+msgstr "Oy vermeden önce onay kutusunu işaretleyin."
+
+#: includes/class-contacts.php:173
+#: build/index.js:11
+msgid "Yes"
+msgstr "Evet"
+
+#. translators: %s: the field's label, like City
+#: includes/class-contacts.php:176
+#, php-format
+msgid "Please check the field \"%s\"."
+msgstr "\"%s\" alanını kontrol edin."
+
+#. translators: %s: the field's label, like City
+#: includes/class-contacts.php:184
+#, php-format
+msgid "Please fill in \"%s\" to vote."
+msgstr "Oy vermek için \"%s\" alanını doldurun."
+
+#: includes/class-contacts.php:314
+msgid "This does not look like a Mailchimp API key. It ends with the data center, such as -us21."
+msgstr "Bu bir Mailchimp API anahtarına benzemiyor. Anahtar, -us21 gibi veri merkeziyle biter."
+
+#. translators: %s: Mailchimp's own error message
+#: includes/class-contacts.php:336
+#, php-format
+msgid "Mailchimp said: %s"
+msgstr "Mailchimp'in yanıtı: %s"
+
+#: includes/class-contacts.php:422
+msgid "Please enter your Mailchimp API key."
+msgstr "Mailchimp API anahtarınızı girin."
+
+#: includes/class-contacts.php:475
+#: includes/class-dashboard.php:239
+#: includes/class-shortcode.php:34
+#: includes/class-shortcode.php:36
+#: build/poll-list/index.js:1
+msgid "Polls"
+msgstr "Anketler"
+
+#: includes/class-contacts.php:492
+#: build/index.js:3
+msgid "Date"
+msgstr "Tarih"
+
+#: includes/class-dashboard.php:158
+msgid "What's new in SoftIcon Poll 1.4"
+msgstr "SoftIcon Poll 1.4'teki yenilikler"
+
+#: includes/class-dashboard.php:158
+msgid "Need more than a list of answers?"
+msgstr "Bir cevap listesinden fazlasına mı ihtiyacınız var?"
+
+#: includes/class-dashboard.php:159
+#: build/dashboard.js:19
+msgid "Move from WP-Polls, YOP Poll or Democracy Poll"
+msgstr "WP-Polls, YOP Poll veya Democracy Poll'dan geçin"
+
+#: includes/class-dashboard.php:159
+msgid "Years of votes in an old poll plugin?"
+msgstr "Eski bir anket eklentisinde yılların oyları mı var?"
+
+#: includes/class-dashboard.php:160
+msgid "A question of the week, on autopilot"
+msgstr "Otomatik pilotta haftanın sorusu"
+
+#: includes/class-dashboard.php:160
+msgid "A new poll by hand every week?"
+msgstr "Her hafta elle yeni bir anket mi?"
+
+#: includes/class-dashboard.php:161
+msgid "Find out why people voted (Pro)"
+msgstr "İnsanların neden oy verdiğini öğrenin (Pro)"
+
+#: includes/class-dashboard.php:161
+msgid "Votes, but no idea why?"
+msgstr "Oylar var ama nedeni bilinmiyor mu?"
+
+#: includes/class-dashboard.php:162
+msgid "Leads, a vote log and scheduled polls"
+msgstr "Potansiyel müşteriler, oy kaydı ve zamanlanmış anketler"
+
+#: includes/class-dashboard.php:162
+msgid "Getting votes, but nothing more?"
+msgstr "Oy alıyorsunuz ama fazlası yok mu?"
+
+#: includes/class-dashboard.php:163
+#: build/dashboard.js:22
+msgid "Turn votes into leads with Mailchimp"
+msgstr "Mailchimp ile oyları potansiyel müşteriye dönüştürün"
+
+#: includes/class-dashboard.php:163
+msgid "Voters vote, then leave?"
+msgstr "Ziyaretçiler oy verip gidiyor mu?"
+
+#: includes/class-dashboard.php:164
+#: build/dashboard.js:12
+msgid "Delete fake votes with the vote log"
+msgstr "Oy kaydıyla sahte oyları silin"
+
+#: includes/class-dashboard.php:164
+msgid "A fake or test vote in your results?"
+msgstr "Sonuçlarınızda sahte veya test oyu mu var?"
+
+#: includes/class-dashboard.php:165
+#: build/dashboard.js:21
+msgid "Schedule polls and get votes by email"
+msgstr "Anketleri zamanlayın ve oyları e-postayla alın"
+
+#: includes/class-dashboard.php:165
+msgid "Opening and checking polls by hand?"
+msgstr "Anketleri elle mi açıp kontrol ediyorsunuz?"
+
+#: includes/class-dashboard.php:166
+msgid "SoftIcon Poll in 30 seconds"
+msgstr "30 saniyede SoftIcon Poll"
+
+#: includes/class-dashboard.php:166
+msgid "New to SoftIcon Poll?"
+msgstr "SoftIcon Poll'da yeni misiniz?"
+
+#: includes/class-dashboard.php:167
+msgid "Members-only polls: only logged-in users can vote"
+msgstr "Yalnızca üyelere anketler: yalnızca giriş yapmış kullanıcılar oy verir"
+
+#: includes/class-dashboard.php:167
+msgid "Only your members should vote?"
+msgstr "Yalnızca üyeleriniz mi oy vermeli?"
+
+#: includes/class-dashboard.php:187
+#: includes/class-dashboard.php:199
+msgid "Dashboard"
+msgstr "Başlangıç"
+
+#: includes/class-dashboard.php:201
+#: includes/class-dashboard.php:250
+msgid "Free vs Pro"
+msgstr "Ücretsiz ve Pro karşılaştırması"
+
+#: includes/class-dashboard.php:208
+#: build/dashboard.js:3
+msgid "Video tutorials"
+msgstr "Video eğitimleri"
+
+#: includes/class-dashboard.php:238
+msgid "Welcome"
+msgstr "Hoş geldiniz"
+
+#: includes/class-dashboard.php:249
+#: build/dashboard.js:33
+msgid "Pricing"
+msgstr "Fiyatlandırma"
+
+#: includes/class-dashboard.php:252
+#: build/index.js:7
+msgid "Help"
+msgstr "Yardım"
+
+#: includes/class-dashboard.php:270
+msgid "Manage"
+msgstr "Yönet"
+
+#: includes/class-dashboard.php:272
+msgid "Votes over time, by period"
+msgstr "Zaman içindeki oylar, döneme göre"
+
+#: includes/class-dashboard.php:273
+msgid "Settings"
+msgstr "Ayarlar"
+
+#: includes/class-dashboard.php:273
+msgid "CAPTCHA, email and Mailchimp"
+msgstr "CAPTCHA, e-posta ve Mailchimp"
+
+#: includes/class-dashboard.php:354
+#: includes/class-dashboard.php:448
+#: includes/class-export.php:46
+msgid "(no title)"
+msgstr "(başlık yok)"
+
+#: includes/class-dashboard.php:552
+msgid "SoftIcon Poll Pro"
+msgstr "SoftIcon Poll Pro"
+
+#: includes/class-dashboard.php:556
+msgid "The Poll dashboard needs JavaScript."
+msgstr "Anket panosu JavaScript gerektirir."
+
+#: includes/class-duplicate.php:41
+#: build/dashboard.js:15
+msgid "Duplicate"
+msgstr "Çoğalt"
+
+#: includes/class-duplicate.php:78
+msgid "You cannot duplicate this poll."
+msgstr "Bu anketi çoğaltamazsınız."
+
+#: includes/class-duplicate.php:82
+#: includes/class-rest.php:156
+#: includes/class-vote-log.php:149
+msgid "This poll could not be found."
+msgstr "Bu anket bulunamadı."
+
+#. translators: %s: the name of the poll that was copied
+#: includes/class-duplicate.php:106
+#, php-format
+msgid "%s (copy)"
+msgstr "%s (kopya)"
+
+#: includes/class-export.php:140
+msgid "Sorry, you are not allowed to export polls."
+msgstr "Üzgünüz, anketleri dışa aktarma izniniz yok."
+
+#: includes/class-export.php:155
+msgid "This poll was not found."
+msgstr "Bu anket bulunamadı."
+
+#: includes/class-export.php:193
+#: includes/class-notify.php:81
+#: includes/class-vote-log.php:105
+msgid "(removed answer)"
+msgstr "(kaldırılan cevap)"
+
+#: includes/class-export.php:196
+msgid "Date and time"
+msgstr "Tarih ve saat"
+
+#: includes/class-export.php:196
+#: build/index.js:3
+#: build/index.js:7
+msgid "Answers"
+msgstr "Cevaplar"
+
+#: includes/class-export.php:212
+msgid "Account"
+msgstr "Hesap"
+
+#: includes/class-export.php:242
+#: build/dashboard.js:9
+msgid "Added by hand"
+msgstr "Elle eklendi"
+
+#: includes/class-export.php:291
+#: includes/class-export.php:322
+#: build/dashboard.js:18
+#: build/index.js:13
+msgid "Question"
+msgstr "Soru"
+
+#: includes/class-export.php:292
+#: build/dashboard.js:34
+msgid "Period"
+msgstr "Dönem"
+
+#: includes/class-export.php:294
+#: build/dashboard.js:11
+#: build/dashboard.js:12
+#: build/index.js:7
+msgid "Answer"
+msgstr "Cevap"
+
+#: includes/class-export.php:294
+#: build/dashboard.js:11
+#: build/dashboard.js:15
+#: build/dashboard.js:34
+#: build/index.js:2
+#: build/index.js:8
+msgid "Votes"
+msgstr "Oylar"
+
+#: includes/class-export.php:294
+msgid "Percent of voters"
+msgstr "Oy verenlerin yüzdesi"
+
+#: includes/class-export.php:302
+msgid "(removed answers)"
+msgstr "(kaldırılan cevaplar)"
+
+#: includes/class-export.php:305
+#: includes/class-export.php:322
+#: build/dashboard.js:18
+#: build/dashboard.js:34
+msgid "Voters"
+msgstr "Oy verenler"
+
+#: includes/class-export.php:322
+#: build/dashboard.js:18
+msgid "Where"
+msgstr "Konum"
+
+#: includes/class-export.php:322
+#: build/index.js:4
+msgid "Type"
+msgstr "Tür"
+
+#: includes/class-export.php:322
+#: build/dashboard.js:18
+msgid "Status"
+msgstr "Durum"
+
+#: includes/class-export.php:322
+msgid "First vote"
+msgstr "İlk oy"
+
+#: includes/class-export.php:322
+msgid "Last vote"
+msgstr "Son oy"
+
+#: includes/class-export.php:322
+#: includes/class-shortcode.php:107
+#: includes/class-shortcode.php:112
+#: build/dashboard.js:3
+#: build/dashboard.js:18
+#: build/index.js:8
+msgid "Shortcode"
+msgstr "Kısa kod"
+
+#: includes/class-export.php:322
+msgid "Poll ID"
+msgstr "Anket kimliği"
+
+#: includes/class-export.php:324
+#: build/dashboard.js:15
+msgid "Not found"
+msgstr "Bulunamadı"
+
+#: includes/class-export.php:324
+#: build/dashboard.js:14
+msgid "Open"
+msgstr "Aç"
+
+#: includes/class-export.php:324
+#: build/dashboard.js:14
+msgid "Closed"
+msgstr "Kapalı"
+
+#: includes/class-import.php:118
+msgid "No polls of this plugin were found."
+msgstr "Bu eklentiye ait anket bulunamadı."
+
+#: includes/class-import.php:306
+msgid "Imported poll"
+msgstr "İçe aktarılan anket"
+
+#. translators: %s: the answer's text
+#: includes/class-media.php:131
+#, php-format
+msgid "Play video: %s"
+msgstr "Videoyu oynat: %s"
+
+#. translators: %s: a number of people
+#. translators: %s: number of people who voted
+#: includes/class-notify.php:67
+#: build/index.js:6
+#, php-format,js-format
+msgid "%s person voted."
+msgid_plural "%s people voted."
+msgstr[0] "%s kişi oy verdi."
+msgstr[1] "%s kişi oy verdi."
+
+#. translators: %s: the answers the voter chose
+#: includes/class-notify.php:83
+#, php-format
+msgid "Answer: %s"
+msgstr "Cevap: %s"
+
+#. translators: %s: what the voter wrote in "Other"
+#: includes/class-notify.php:87
+#, php-format
+msgid "Written answer: %s"
+msgstr "Yazılı cevap: %s"
+
+#. translators: %s: the voter's display name
+#: includes/class-notify.php:92
+#, php-format
+msgid "Account: %s"
+msgstr "Hesap: %s"
+
+#. translators: %s: the date and time of the vote
+#: includes/class-notify.php:100
+#, php-format
+msgid "When: %s"
+msgstr "Zaman: %s"
+
+#: includes/class-notify.php:103
+msgid "Results so far:"
+msgstr "Şu ana kadarki sonuçlar:"
+
+#: includes/class-notify.php:106
+msgid "Every vote of this poll:"
+msgstr "Bu anketin tüm oyları:"
+
+#. translators: %s: the title of the page or post with the poll
+#: includes/class-notify.php:109
+#, php-format
+msgid "In: %s"
+msgstr "Konum: %s"
+
+#: includes/class-notify.php:112
+msgid "You get this email because \"Email me each vote\" is on in this poll's settings."
+msgstr "Bu e-postayı, bu anketin ayarlarında \"Her oyu bana e-postayla gönder\" açık olduğu için alıyorsunuz."
+
+#: includes/class-notify.php:114
+msgid "New vote"
+msgstr "Yeni oy"
+
+#. translators: %s: what was typed instead of an email address
+#: includes/class-notify.php:157
+#, php-format
+msgid "\"%s\" is not an email address."
+msgstr "\"%s\" bir e-posta adresi değil."
+
+#: includes/class-other.php:77
+#: vendor/fs-lite/fs-lite.php:527
+#: build/dashboard.js:34
+#: build/index.js:7
+msgid "Other"
+msgstr "Diğer"
+
+#: includes/class-other.php:105
+#: build/view.js:2
+msgid "Please write your answer."
+msgstr "Cevabınızı yazın."
+
+#: includes/class-other.php:245
+msgid "This answer could not be added."
+msgstr "Bu cevap eklenemedi."
+
+#: includes/class-other.php:252
+msgid "The poll was not found in its post."
+msgstr "Anket, yazısında bulunamadı."
+
+#: includes/class-rest.php:239
+msgid "Please vote on the site itself."
+msgstr "Lütfen sitenin kendisinde oy verin."
+
+#: includes/class-rest.php:323
+msgid "Too many votes from your network. Please try again in a minute."
+msgstr "Ağınızdan çok fazla oy geldi. Bir dakika sonra tekrar deneyin."
+
+#: includes/class-rest.php:333
+msgid "Voting has not started yet."
+msgstr "Oylama henüz başlamadı."
+
+#: includes/class-rest.php:339
+#: build/view.js:8
+msgid "Please log in to vote."
+msgstr "Oy vermek için giriş yapın."
+
+#: includes/class-rest.php:341
+msgid "You have already voted."
+msgstr "Zaten oy verdiniz."
+
+#: includes/class-rest.php:346
+msgid "You cannot vote in this poll."
+msgstr "Bu ankette oy veremezsiniz."
+
+#: includes/class-rest.php:352
+#: includes/class-vote-log.php:152
+msgid "Please choose a valid answer."
+msgstr "Geçerli bir cevap seçin."
+
+#: includes/class-rules.php:111
+msgid "Your account cannot vote in this poll."
+msgstr "Hesabınız bu ankette oy veremez."
+
+#: includes/class-rules.php:127
+msgid "You can vote again next hour."
+msgstr "Bir sonraki saat tekrar oy verebilirsiniz."
+
+#: includes/class-rules.php:128
+msgid "You can vote again tomorrow."
+msgstr "Yarın tekrar oy verebilirsiniz."
+
+#: includes/class-rules.php:129
+msgid "You can vote again next week."
+msgstr "Gelecek hafta tekrar oy verebilirsiniz."
+
+#: includes/class-rules.php:130
+msgid "You can vote again next month."
+msgstr "Gelecek ay tekrar oy verebilirsiniz."
+
+#: includes/class-rules.php:132
+#: build/index.js:7
+#: build/view.js:9
+msgid "Thanks for voting!"
+msgstr "Oy verdiğiniz için teşekkürler!"
+
+#: includes/class-shortcode.php:37
+#: includes/class-shortcode.php:38
+#: build/dashboard.js:3
+#: build/dashboard.js:13
+#: build/dashboard.js:18
+msgid "Add a poll"
+msgstr "Anket ekle"
+
+#: includes/class-shortcode.php:39
+msgid "Edit poll"
+msgstr "Anketi düzenle"
+
+#: includes/class-shortcode.php:40
+msgid "All Polls"
+msgstr "Tüm anketler"
+
+#: includes/class-shortcode.php:41
+msgid "No polls yet."
+msgstr "Henüz anket yok."
+
+#: includes/class-shortcode.php:42
+msgid "No polls in the trash."
+msgstr "Çöp kutusunda anket yok."
+
+#: includes/class-shortcode.php:43
+#: build/dashboard.js:18
+msgid "Search polls"
+msgstr "Anketlerde ara"
+
+#: includes/class-shortcode.php:112
+msgid "Click to copy"
+msgstr "Kopyalamak için tıklayın"
+
+#: includes/class-shortcode.php:122
+#: build/dashboard.js:1
+#: build/dashboard.js:19
+#: build/index.js:8
+#: build/view.js:2
+msgid "Copied"
+msgstr "Kopyalandı"
+
+#: includes/class-types.php:57
+#: build/index.js:2
+msgid "Very bad"
+msgstr "Çok kötü"
+
+#: includes/class-types.php:58
+#: build/index.js:2
+#: build/index.js:11
+msgid "Bad"
+msgstr "Kötü"
+
+#: includes/class-types.php:59
+#: build/index.js:2
+#: build/index.js:11
+msgid "Okay"
+msgstr "İdare eder"
+
+#: includes/class-types.php:60
+#: build/index.js:2
+#: build/index.js:11
+msgid "Good"
+msgstr "İyi"
+
+#: includes/class-types.php:61
+#: build/index.js:2
+#: build/index.js:11
+msgid "Excellent"
+msgstr "Mükemmel"
+
+#. translators: 1: a rating, like 4, 2: the highest rating, like 5
+#: includes/class-types.php:68
+#: build/index.js:3
+#, php-format,js-format
+msgid "%1$d star out of %2$d"
+msgid_plural "%1$d stars out of %2$d"
+msgstr[0] "%2$d üzerinden %1$d yıldız"
+msgstr[1] "%2$d üzerinden %1$d yıldız"
+
+#: includes/class-types.php:84
+#: build/index.js:2
+#: build/index.js:11
+msgid "Like"
+msgstr "Beğen"
+
+#: includes/class-types.php:85
+#: build/index.js:2
+#: build/index.js:11
+msgid "Dislike"
+msgstr "Beğenme"
+
+#. translators: %d: the id of a user account that was deleted
+#: includes/class-vote-log.php:89
+#, php-format
+msgid "Deleted user #%d"
+msgstr "Silinmiş kullanıcı #%d"
+
+#: includes/class-vote-log.php:138
+msgid "This vote could not be found."
+msgstr "Bu oy bulunamadı."
+
+#: includes/class-votes.php:33
+msgid "When you vote in a poll on this site, we save which answers you chose. To allow one vote per person, we also save a scrambled code made from your user account if you are logged in, or else from your IP address. Your IP address itself is not saved, and the code cannot be turned back into it."
+msgstr "Bu sitedeki bir ankette oy verdiğinizde hangi cevapları seçtiğinizi kaydederiz. Kişi başına bir oya izin vermek için, giriş yaptıysanız kullanıcı hesabınızdan, yapmadıysanız IP adresinizden oluşturulan karıştırılmış bir kodu da kaydederiz. IP adresinizin kendisi kaydedilmez ve kod tekrar adrese dönüştürülemez."
+
+#: includes/class-votes.php:34
+msgid "If you are not logged in, your browser also gets a cookie named alpl_voted_ followed by the poll's id, for one year, so the site remembers that you voted. The votes stay on this site and are not sent to anyone else."
+msgstr "Giriş yapmadıysanız tarayıcınız, sitenin oy verdiğinizi hatırlaması için bir yıllığına alpl_voted_ ve ardından anket kimliğinden oluşan bir çerez de alır. Oylar bu sitede kalır ve başka kimseye gönderilmez."
+
+#: includes/class-votes.php:35
+msgid "If a poll has an \"Other\" answer and you write your own, the text you write is saved on this site with your vote. If you are logged in, the site also saves which account voted, so its administrators can see it in the list of votes."
+msgstr "Bir ankette \"Diğer\" cevabı varsa ve kendi cevabınızı yazarsanız, yazdığınız metin oyunuzla birlikte bu sitede kaydedilir. Giriş yaptıysanız site, yöneticilerin oy listesinde görebilmesi için hangi hesabın oy verdiğini de kaydeder."
+
+#: includes/class-votes.php:36
+msgid "Some polls ask for your name and email address. What you enter is saved on this site with your vote. If the poll says so, your email address and name are also added to the site's mailing list at Mailchimp, which sends its own emails under its own privacy policy."
+msgstr "Bazı anketler adınızı ve e-posta adresinizi ister. Girdikleriniz oyunuzla birlikte bu sitede kaydedilir. Anket belirtiyorsa e-postanız ve adınız ayrıca sitenin Mailchimp'teki e-posta listesine eklenir; Mailchimp kendi e-postalarını kendi gizlilik politikasına göre gönderir."
+
+#: includes/class-votes.php:39
+msgid "Some polls check that a person is voting with a CAPTCHA service. On those polls your browser loads the service's script, which may set its own cookies, and when you vote, the CAPTCHA answer and your IP address are sent to the service to be checked."
+msgstr "Bazı anketler, oy verenin bir insan olduğunu bir CAPTCHA hizmetiyle kontrol eder. Bu anketlerde tarayıcınız hizmetin betiğini yükler, bu betik kendi çerezlerini ayarlayabilir; oy verdiğinizde CAPTCHA cevabı ve IP adresiniz kontrol için hizmete gönderilir."
+
+#: vendor/fs-lite/fs-lite.php:75
+#: vendor/fs-lite/fs-lite.php:92
+msgid "Opt in"
+msgstr "Katıl"
+
+#: vendor/fs-lite/fs-lite.php:375
+msgid "You are not allowed to do this."
+msgstr "Bunu yapma izniniz yok."
+
+#: vendor/fs-lite/fs-lite.php:391
+msgid "This link has expired. Please opt in again from the Poll dashboard."
+msgstr "Bu bağlantının süresi doldu. Anket panosundan tekrar katılın."
+
+#: vendor/fs-lite/fs-lite.php:495
+#: vendor/fs-lite/fs-lite.php:569
+msgid "Could not reach Freemius. Please try again."
+msgstr "Freemius'a ulaşılamadı. Lütfen tekrar deneyin."
+
+#: vendor/fs-lite/fs-lite.php:507
+msgid "Opt Out"
+msgstr "Ayrıl"
+
+#: vendor/fs-lite/fs-lite.php:509
+msgid "Opt In"
+msgstr "Katıl"
+
+#: vendor/fs-lite/fs-lite.php:518
+msgid "I no longer need the plugin"
+msgstr "Eklentiye artık ihtiyacım yok"
+
+#: vendor/fs-lite/fs-lite.php:519
+msgid "I could not figure out how to set it up"
+msgstr "Nasıl kuracağımı çözemedim"
+
+#: vendor/fs-lite/fs-lite.php:519
+msgid "Where did you get stuck?"
+msgstr "Nerede takıldınız?"
+
+#: vendor/fs-lite/fs-lite.php:520
+msgid "It is not what I was looking for"
+msgstr "Aradığım şey bu değil"
+
+#: vendor/fs-lite/fs-lite.php:520
+msgid "What were you looking for?"
+msgstr "Ne arıyordunuz?"
+
+#: vendor/fs-lite/fs-lite.php:521
+msgid "I found a better plugin"
+msgstr "Daha iyi bir eklenti buldum"
+
+#: vendor/fs-lite/fs-lite.php:521
+msgid "Which plugin?"
+msgstr "Hangi eklenti?"
+
+#: vendor/fs-lite/fs-lite.php:522
+msgid "I only needed it for a short time"
+msgstr "Yalnızca kısa bir süre için gerekliydi"
+
+#: vendor/fs-lite/fs-lite.php:523
+msgid "It is not working"
+msgstr "Çalışmıyor"
+
+#: vendor/fs-lite/fs-lite.php:523
+msgid "What did not work? We would like to fix it."
+msgstr "Ne çalışmadı? Düzeltmek isteriz."
+
+#: vendor/fs-lite/fs-lite.php:524
+msgid "I need a feature it does not have"
+msgstr "Olmayan bir özelliğe ihtiyacım var"
+
+#: vendor/fs-lite/fs-lite.php:524
+msgid "Which feature?"
+msgstr "Hangi özellik?"
+
+#: vendor/fs-lite/fs-lite.php:525
+msgid "It broke my site"
+msgstr "Sitemi bozdu"
+
+#: vendor/fs-lite/fs-lite.php:526
+msgid "It is a temporary deactivation, I am fixing something"
+msgstr "Geçici olarak devre dışı bırakıyorum, bir şeyi düzeltiyorum"
+
+#: vendor/fs-lite/fs-lite.php:527
+msgid "A few words help us improve the plugin"
+msgstr "Birkaç kelime eklentiyi geliştirmemize yardımcı olur"
+
+#: vendor/fs-lite/fs-lite.php:568
+msgid "Stop sending usage data to SoftIcon through Freemius? You can opt in again at any time."
+msgstr "Freemius aracılığıyla SoftIcon'a kullanım verisi gönderilmesi durdurulsun mu? İstediğiniz zaman yeniden katılabilirsiniz."
+
+#: vendor/fs-lite/fs-lite.php:572
+msgid "Quick question before you go"
+msgstr "Gitmeden önce kısa bir soru"
+
+#: vendor/fs-lite/fs-lite.php:573
+msgid "Why are you deactivating SoftIcon Poll? Your answer helps us make it better."
+msgstr "SoftIcon Poll'u neden devre dışı bırakıyorsunuz? Yanıtınız onu daha iyi hâle getirmemize yardımcı olur."
+
+#: vendor/fs-lite/fs-lite.php:575
+msgid "Only your answer and an anonymous site ID are sent, when the plugin is deleted. No name or email unless you opted in before."
+msgstr "Eklenti silindiğinde yalnızca yanıtınız ve anonim bir site kimliği gönderilir. Daha önce katılmadıysanız ad veya e-posta gönderilmez."
+
+#: vendor/fs-lite/fs-lite.php:576
+msgid "Skip & Deactivate"
+msgstr "Atla ve devre dışı bırak"
+
+#: vendor/fs-lite/fs-lite.php:577
+#: build/index.js:6
+msgid "Cancel"
+msgstr "İptal"
+
+#: vendor/fs-lite/fs-lite.php:578
+msgid "Submit & Deactivate"
+msgstr "Gönder ve devre dışı bırak"
+
+#: vendor/fs-lite/fs-lite.php:597
+msgid "Never miss an important update"
+msgstr "Önemli bir güncellemeyi asla kaçırmayın"
+
+#. translators: %s: the admin's first name or user name
+#: vendor/fs-lite/fs-lite.php:599
+#, php-format
+msgid "Hi %s! Opt in to get emails about security fixes and new features, and to share some basic site data with SoftIcon through Freemius. It helps us make SoftIcon Poll better. If you skip, the plugin works just the same."
+msgstr "Merhaba %s! Güvenlik düzeltmeleri ve yeni özellikler hakkında e-posta almak ve bazı temel site verilerini Freemius aracılığıyla SoftIcon ile paylaşmak için katılın. Bu, SoftIcon Poll'u daha iyi hale getirmemize yardımcı olur. Atlarsanız eklenti aynı şekilde çalışır."
+
+#: vendor/fs-lite/fs-lite.php:600
+msgid "What is shared"
+msgstr "Neler paylaşılır"
+
+#: vendor/fs-lite/fs-lite.php:602
+msgid "Your profile"
+msgstr "Profiliniz"
+
+#: vendor/fs-lite/fs-lite.php:602
+msgid "Name and email address"
+msgstr "Ad ve e-posta adresi"
+
+#: vendor/fs-lite/fs-lite.php:603
+msgid "Your site"
+msgstr "Siteniz"
+
+#: vendor/fs-lite/fs-lite.php:603
+msgid "Site address, title and language, WordPress and PHP versions"
+msgstr "Site adresi, başlığı ve dili, WordPress ve PHP sürümleri"
+
+#: vendor/fs-lite/fs-lite.php:604
+msgid "Plugin events"
+msgstr "Eklenti olayları"
+
+#: vendor/fs-lite/fs-lite.php:604
+msgid "SoftIcon Poll version, activation, deactivation and uninstall"
+msgstr "SoftIcon Poll sürümü, etkinleştirme, devre dışı bırakma ve kaldırma"
+
+#: vendor/fs-lite/fs-lite.php:606
+msgid "Nothing about your posts, visitors, other plugins or themes. You can opt out at any time from the Plugins page."
+msgstr "Yazılarınız, ziyaretçileriniz, diğer eklentileriniz veya temalarınız hakkında hiçbir şey paylaşılmaz. Eklentiler sayfasından istediğiniz zaman ayrılabilirsiniz."
+
+#: vendor/fs-lite/fs-lite.php:607
+msgid "Freemius privacy policy"
+msgstr "Freemius gizlilik politikası"
+
+#: vendor/fs-lite/fs-lite.php:611
+msgid "Allow & Continue"
+msgstr "İzin ver ve devam et"
+
+#: vendor/fs-lite/fs-lite.php:611
+msgid "Connecting…"
+msgstr "Bağlanıyor…"
+
+#: vendor/fs-lite/fs-lite.php:611
+#: vendor/fs-lite/fs-lite.php:649
+msgid "Could not reach Freemius right now. Please try again later."
+msgstr "Şu anda Freemius'a ulaşılamıyor. Lütfen daha sonra tekrar deneyin."
+
+#: vendor/fs-lite/fs-lite.php:613
+msgid "Skip"
+msgstr "Atla"
+
+#: vendor/fs-lite/fs-lite.php:617
+msgid "Check your email"
+msgstr "E-postanızı kontrol edin"
+
+#: vendor/fs-lite/fs-lite.php:618
+msgid "We sent a confirmation email to"
+msgstr "Şu adrese bir onay e-postası gönderdik:"
+
+#: vendor/fs-lite/fs-lite.php:620
+msgid "Click the button in that email to finish. Until then, nothing is sent."
+msgstr "Tamamlamak için o e-postadaki düğmeye tıklayın. O zamana kadar hiçbir şey gönderilmez."
+
+#: vendor/fs-lite/fs-lite.php:621
+msgid "Not in your inbox?"
+msgstr "Gelen kutunuzda yok mu?"
+
+#: vendor/fs-lite/fs-lite.php:622
+msgid "Look in your Spam or Junk folder (and Promotions in Gmail). Mark the email as \"Not spam\", then click the button in it."
+msgstr "Spam veya Gereksiz klasörünüze (Gmail'de Promosyonlar'a da) bakın. E-postayı \"Spam değil\" olarak işaretleyin, ardından içindeki düğmeye tıklayın."
+
+#: vendor/fs-lite/fs-lite.php:623
+msgid "Go to the Poll dashboard"
+msgstr "Anket panosuna git"
+
+#: vendor/fs-lite/fs-lite.php:624
+msgid "Send the email again"
+msgstr "E-postayı tekrar gönder"
+
+#: vendor/fs-lite/fs-lite.php:627
+msgid "Powered by Freemius"
+msgstr "Freemius tarafından desteklenmektedir"
+
+#: vendor/fs-lite/fs-lite.php:628
+msgid "Privacy Policy"
+msgstr "Gizlilik politikası"
+
+#: vendor/fs-lite/fs-lite.php:629
+msgid "Terms of Service"
+msgstr "Hizmet şartları"
+
+#: vendor/fs-lite/fs-lite.php:642
+msgid "Thank you! You will now hear about important SoftIcon Poll updates."
+msgstr "Teşekkürler! Artık önemli SoftIcon Poll güncellemelerinden haberdar olacaksınız."
+
+#. translators: %s: email address
+#: vendor/fs-lite/fs-lite.php:646
+#, php-format
+msgid "Almost done: open the email we sent to %s and click the button in it. Not in your inbox? Look in your Spam or Junk folder and mark it as \"Not spam\"."
+msgstr "Neredeyse bitti: %s adresine gönderdiğimiz e-postayı açın ve içindeki düğmeye tıklayın. Gelen kutunuzda yok mu? Spam veya Gereksiz klasörünüze bakın ve \"Spam değil\" olarak işaretleyin."
+
+#: build/dashboard.js:1
+msgid "Locked"
+msgstr "Kilitli"
+
+#: build/dashboard.js:1
+msgid "Poll Pro"
+msgstr "Poll Pro"
+
+#: build/dashboard.js:1
+msgid "Poll dashboard"
+msgstr "Anket panosu"
+
+#: build/dashboard.js:1
+msgid "Our plugins"
+msgstr "Eklentilerimiz"
+
+#: build/dashboard.js:1
+msgid "Pro active"
+msgstr "Pro etkin"
+
+#: build/dashboard.js:1
+msgid "Upgrade to Pro"
+msgstr "Pro'ya yükselt"
+
+#: build/dashboard.js:1
+#: build/dashboard.js:18
+msgid "Video"
+msgstr "Video"
+
+#: build/dashboard.js:1
+msgid "Close"
+msgstr "Kapat"
+
+#: build/dashboard.js:1
+#: build/dashboard.js:19
+msgid "Enjoying SoftIcon Poll?"
+msgstr "SoftIcon Poll'u beğendiniz mi?"
+
+#: build/dashboard.js:1
+msgid "A quick review on WordPress.org helps other people find it, and it means a lot to our small team."
+msgstr "WordPress.org'da kısa bir değerlendirme, diğer insanların onu bulmasına yardımcı olur ve küçük ekibimiz için çok şey ifade eder."
+
+#: build/dashboard.js:1
+#: build/dashboard.js:19
+msgid "Leave a review"
+msgstr "Değerlendirme yaz"
+
+#: build/dashboard.js:1
+msgid "Maybe later"
+msgstr "Belki daha sonra"
+
+#: build/dashboard.js:1
+msgid "I already did"
+msgstr "Zaten yaptım"
+
+#: build/dashboard.js:1
+#: build/dashboard.js:22
+#: build/dashboard.js:24
+#: build/dashboard.js:34
+#: build/dashboard.js:35
+#: build/index.js:8
+msgid "Pro"
+msgstr "Pro"
+
+#: build/dashboard.js:1
+msgid "This is a Pro feature."
+msgstr "Bu bir Pro özelliğidir."
+
+#: build/dashboard.js:1
+#: build/dashboard.js:19
+#: build/index.js:8
+msgid "Copy"
+msgstr "Kopyala"
+
+#: build/dashboard.js:1
+#: build/dashboard.js:16
+msgid "Your polls"
+msgstr "Anketleriniz"
+
+#. translators: %s: poll title
+#. translators: %s: the poll's question
+#: build/dashboard.js:2
+#: build/dashboard.js:16
+#, js-format
+msgid "Copy the shortcode of %s"
+msgstr "%s kısa kodunu kopyala"
+
+#. translators: %d: number of polls
+#: build/dashboard.js:3
+#, js-format
+msgid "See all %d poll"
+msgid_plural "See all %d polls"
+msgstr[0] "%d anketi gör"
+msgstr[1] "%d anketin tümünü gör"
+
+#: build/dashboard.js:3
+msgid "No polls yet. Make one and its shortcode shows up here, ready to copy."
+msgstr "Henüz anket yok. Bir tane oluşturun, kısa kodu kopyalanmaya hazır şekilde burada görünür."
+
+#: build/dashboard.js:3
+msgid "Make the poll"
+msgstr "Anketi oluşturun"
+
+#: build/dashboard.js:3
+msgid "Go to Poll → All Polls → Add a poll. It opens with the Poll block: write the question and the answers, then publish."
+msgstr "Anket → Tüm anketler → Anket ekle'ye gidin. Anket bloğuyla açılır: soruyu ve cevapları yazın, sonra yayımlayın."
+
+#: build/dashboard.js:3
+msgid "Copy its shortcode"
+msgstr "Kısa kodunu kopyalayın"
+
+#: build/dashboard.js:3
+msgid "Every poll has a shortcode in the All Polls list and in the block's Shortcode panel. Your polls are listed here too."
+msgstr "Her anketin, Tüm anketler listesinde ve bloğun Kısa kod panelinde bir kısa kodu vardır. Anketleriniz burada da listelenir."
+
+#: build/dashboard.js:3
+msgid "Block editor"
+msgstr "Blok düzenleyici"
+
+#: build/dashboard.js:3
+msgid "Add the Poll block"
+msgstr "Anket bloğunu ekleyin"
+
+#: build/dashboard.js:3
+#: build/dashboard.js:13
+msgid "Create a page"
+msgstr "Sayfa oluştur"
+
+#: build/dashboard.js:3
+msgid "In any page or post, click <b>+</b> and search for <b>Poll</b>, or type <code>/poll</code> in an empty line."
+msgstr "Herhangi bir sayfa veya yazıda <b>+</b> simgesine tıklayıp <b>Poll</b> arayın ya da boş bir satıra <code>/poll</code> yazın."
+
+#: build/dashboard.js:3
+msgid "Write the question and the answers"
+msgstr "Soruyu ve cevapları yazın"
+
+#: build/dashboard.js:3
+msgid "Type them right in the block, with an image for any answer. The inserter also has ready-made polls: Yes / No, Rating, Reactions and Multiple choice."
+msgstr "Doğrudan bloğa yazın, istediğiniz cevaba bir görsel ekleyin. Ekleyicide hazır anketler de var: Evet / Hayır, Puanlama, Tepkiler ve Çoktan seçmeli."
+
+#: build/dashboard.js:3
+msgid "Choose when the results show, and publish"
+msgstr "Sonuçların ne zaman görüneceğini seçin ve yayımlayın"
+
+#: build/dashboard.js:3
+msgid "The results, an end date, the design and the colors are in the block's sidebar. Visitors vote as soon as the page is published."
+msgstr "Sonuçlar, bitiş tarihi, tasarım ve renkler bloğun kenar çubuğundadır. Ziyaretçiler sayfa yayımlanır yayımlanmaz oy verebilir."
+
+#: build/dashboard.js:3
+msgid "Classic editor"
+msgstr "Klasik düzenleyici"
+
+#: build/dashboard.js:3
+msgid "Paste it in the Classic Editor"
+msgstr "Klasik düzenleyiciye yapıştırın"
+
+#: build/dashboard.js:3
+msgid "Paste the shortcode where the poll goes, in the Visual or the Text tab, then update the page. It works in text and Shortcode widgets too."
+msgstr "Kısa kodu, anketin olacağı yere Görsel veya Metin sekmesinde yapıştırın, ardından sayfayı güncelleyin. Metin ve Kısa kod bileşenlerinde de çalışır."
+
+#: build/dashboard.js:3
+msgid "Copy the shortcode"
+msgstr "Kısa kodu kopyala"
+
+#: build/dashboard.js:3
+msgid "Elementor & builders"
+msgstr "Elementor ve oluşturucular"
+
+#: build/dashboard.js:3
+msgid "Add a Shortcode widget"
+msgstr "Bir Kısa kod bileşeni ekleyin"
+
+#: build/dashboard.js:3
+msgid "In <b>Elementor</b>, drag the <b>Shortcode</b> widget onto the page and paste the shortcode; the poll shows in Elementor's preview too. Other builders work the same way:"
+msgstr "<b>Elementor</b>'da <b>Shortcode</b> bileşenini sayfaya sürükleyip kısa kodu yapıştırın; anket Elementor önizlemesinde de görünür. Diğer oluşturucular da aynı şekilde çalışır:"
+
+#: build/dashboard.js:3
+msgid "Code module"
+msgstr "Kod modülü"
+
+#: build/dashboard.js:3
+msgid "HTML module"
+msgstr "HTML modülü"
+
+#: build/dashboard.js:3
+msgid "Text Block"
+msgstr "Metin bloğu"
+
+#: build/dashboard.js:3
+msgid "Shortcode element"
+msgstr "Kısa kod öğesi"
+
+#: build/dashboard.js:3
+msgid "Theme / PHP"
+msgstr "Tema / PHP"
+
+#: build/dashboard.js:3
+msgid "Block theme: add the block to a template"
+msgstr "Blok teması: bloğu bir şablona ekleyin"
+
+#: build/dashboard.js:3
+msgid "Open the Site Editor"
+msgstr "Site düzenleyiciyi aç"
+
+#: build/dashboard.js:3
+msgid "Your theme is a block theme. In Appearance → Editor, open a template or a template part, such as the footer, and add the Poll block like on any page."
+msgstr "Temanız bir blok tema. Görünüm → Düzenleyici'de bir şablonu veya alt bilgi gibi bir şablon parçasını açın ve Anket bloğunu her sayfada olduğu gibi ekleyin."
+
+#: build/dashboard.js:3
+msgid "Any theme: print the shortcode"
+msgstr "Herhangi bir tema: kısa kodu yazdırın"
+
+#: build/dashboard.js:3
+msgid "Make the poll under Poll → All Polls, then show it from a template file, such as <code>single.php</code>, with:"
+msgstr "Anketi Anket → Tüm anketler altında oluşturun, ardından <code>single.php</code> gibi bir şablon dosyasından şununla gösterin:"
+
+#: build/dashboard.js:3
+msgid "Copy the PHP code"
+msgstr "PHP kodunu kopyala"
+
+#: build/dashboard.js:3
+msgid "Getting started"
+msgstr "Başlarken"
+
+#: build/dashboard.js:3
+msgid "Pick where you build your pages; the steps follow."
+msgstr "Sayfalarınızı nerede oluşturduğunuzu seçin; adımlar ardından gelir."
+
+#: build/dashboard.js:3
+msgid "Where you build your pages"
+msgstr "Sayfalarınızı nerede oluşturuyorsunuz"
+
+#: build/dashboard.js:3
+msgid "On this site"
+msgstr "Bu sitede"
+
+#: build/dashboard.js:3
+msgid "Fastest start"
+msgstr "En hızlı başlangıç"
+
+#: build/dashboard.js:3
+msgid "Open a new page, type <code>/poll</code> and press Enter: the block is ready for your question."
+msgstr "Yeni bir sayfa açın, <code>/poll</code> yazın ve Enter'a basın: blok sorunuza hazır."
+
+#: build/dashboard.js:3
+msgid "Block"
+msgstr "Blok"
+
+#: build/dashboard.js:3
+msgid "Add the poll right inside a page or post, in the block editor."
+msgstr "Anketi blok düzenleyicide doğrudan bir sayfaya veya yazıya ekleyin."
+
+#: build/dashboard.js:3
+msgid "Open a new page"
+msgstr "Yeni bir sayfa aç"
+
+#: build/dashboard.js:3
+msgid "Make the poll once, then paste its shortcode in the Classic Editor, Elementor or any page builder."
+msgstr "Anketi bir kez oluşturun, sonra kısa kodunu Klasik Düzenleyici'ye, Elementor'a veya herhangi bir sayfa oluşturucuya yapıştırın."
+
+#: build/dashboard.js:3
+msgid "Make a poll"
+msgstr "Anket oluştur"
+
+#: build/dashboard.js:3
+msgid "How do you want to add your poll?"
+msgstr "Anketinizi nasıl eklemek istiyorsunuz?"
+
+#: build/dashboard.js:3
+msgid "Fits this site"
+msgstr "Bu siteye uygun"
+
+#: build/dashboard.js:3
+msgid "See your polls"
+msgstr "Anketlerinizi görün"
+
+#: build/dashboard.js:3
+msgid "Ask your visitors, right on your own site"
+msgstr "Ziyaretçilerinize doğrudan kendi sitenizde sorun"
+
+#: build/dashboard.js:3
+msgid "Polls and quick surveys made in the block editor. The votes stay in your own database, work on cached pages and need no account."
+msgstr "Blok düzenleyicide yapılan anketler ve hızlı oylamalar. Oylar kendi veritabanınızda kalır, önbelleğe alınmış sayfalarda çalışır ve hesap gerektirmez."
+
+#: build/dashboard.js:3
+msgid "Something went wrong. Please try again."
+msgstr "Bir şeyler ters gitti. Lütfen tekrar deneyin."
+
+#: build/dashboard.js:3
+#: build/dashboard.js:12
+#: build/index.js:6
+msgid "Loading…"
+msgstr "Yükleniyor…"
+
+#. translators: %s: what a visitor wrote
+#: build/dashboard.js:4
+#, js-format
+msgid "Add \"%s\" as an answer of the poll? It shows on the page for everyone, and the votes of people who wrote it move there. If the post is open in the editor, reload it after this."
+msgstr "\"%s\" anketin bir cevabı olarak eklensin mi? Sayfada herkese görünür ve onu yazanların oyları oraya taşınır. Yazı düzenleyicide açıksa, ardından yeniden yükleyin."
+
+#. translators: 1: the new answer, 2: a number of votes
+#: build/dashboard.js:5
+#, js-format
+msgid "\"%1$s\" is now an answer, with %2$s vote."
+msgid_plural "\"%1$s\" is now an answer, with %2$s votes."
+msgstr[0] "\"%1$s\" artık %2$s oyla bir cevap."
+msgstr[1] "\"%1$s\" artık %2$s oyla bir cevap."
+
+#: build/dashboard.js:5
+#: build/dashboard.js:15
+#: build/dashboard.js:34
+msgid "Written answers"
+msgstr "Yazılı cevaplar"
+
+#. translators: %s: a number of answers
+#: build/dashboard.js:6
+#, js-format
+msgid "%s answer in \"Other\""
+msgid_plural "%s answers in \"Other\""
+msgstr[0] "\"Diğer\"de %s cevap"
+msgstr[1] "\"Diğer\"de %s cevap"
+
+#: build/dashboard.js:6
+msgid "Written most often"
+msgstr "En sık yazılanlar"
+
+#. translators: %s: a number of people
+#: build/dashboard.js:7
+#, js-format
+msgid "%s person"
+msgid_plural "%s people"
+msgstr[0] "%s kişi"
+msgstr[1] "%s kişi"
+
+#: build/dashboard.js:7
+msgid "Add as answer"
+msgstr "Cevap olarak ekle"
+
+#: build/dashboard.js:7
+msgid "Nobody has written an answer yet."
+msgstr "Henüz kimse cevap yazmadı."
+
+#: build/dashboard.js:7
+msgid "Delete this answer? The vote stays counted."
+msgstr "Bu cevap silinsin mi? Oy sayılmaya devam eder."
+
+#: build/dashboard.js:7
+#: build/dashboard.js:12
+msgid "Delete"
+msgstr "Sil"
+
+#: build/dashboard.js:7
+msgid "Pages of written answers"
+msgstr "Yazılı cevap sayfaları"
+
+#: build/dashboard.js:7
+#: build/dashboard.js:12
+msgid "Newer"
+msgstr "Daha yeni"
+
+#. translators: 1: the page shown, 2: the number of pages
+#: build/dashboard.js:8
+#: build/dashboard.js:13
+#, js-format
+msgid "Page %1$d of %2$d"
+msgstr "Sayfa %1$d / %2$d"
+
+#: build/dashboard.js:8
+#: build/dashboard.js:13
+msgid "Older"
+msgstr "Daha eski"
+
+#: build/dashboard.js:8
+#: build/index.js:4
+#, js-format
+msgid "Watch how it works (%s)"
+msgstr "Nasıl çalıştığını izleyin (%s)"
+
+#. translators: %s: the name of the admin who added the vote
+#: build/dashboard.js:9
+#, js-format
+msgid "Added by %s"
+msgstr "%s tarafından eklendi"
+
+#: build/dashboard.js:9
+msgid "A visitor who was not logged in. The IP address is never saved; the same code means the same visitor."
+msgstr "Giriş yapmamış bir ziyaretçi. IP adresi asla kaydedilmez; aynı kod aynı ziyaretçi anlamına gelir."
+
+#. translators: %s: a short code for a visitor
+#: build/dashboard.js:10
+#, js-format
+msgid "Visitor %s"
+msgstr "Ziyaretçi %s"
+
+#. translators: %s: a number of votes
+#: build/dashboard.js:11
+#, js-format
+msgid "%s vote added."
+msgid_plural "%s votes added."
+msgstr[0] "%s oy eklendi."
+msgstr[1] "%s oy eklendi."
+
+#: build/dashboard.js:11
+msgid "Add votes by hand"
+msgstr "Elle oy ekle"
+
+#: build/dashboard.js:11
+msgid "Votes counted somewhere else, such as on paper or by a show of hands."
+msgstr "Kâğıt üzerinde veya el kaldırarak gibi başka yerde sayılan oylar."
+
+#: build/dashboard.js:11
+msgid "Number of votes"
+msgstr "Oy sayısı"
+
+#: build/dashboard.js:11
+msgid "Adding…"
+msgstr "Ekleniyor…"
+
+#: build/dashboard.js:11
+msgid "Add"
+msgstr "Ekle"
+
+#. translators: %s: a number of people
+#: build/dashboard.js:12
+#, js-format
+msgid "%s person voted"
+msgid_plural "%s people voted"
+msgstr[0] "%s kişi oy verdi"
+msgstr[1] "%s kişi oy verdi"
+
+#: build/dashboard.js:12
+msgid "A fake or test vote? Delete just that one. Votes counted on paper? Add them below."
+msgstr "Sahte veya test oyu mu? Yalnızca onu silin. Kâğıtta sayılan oylar mı? Aşağıya ekleyin."
+
+#: build/dashboard.js:12
+msgid "Nobody has voted yet."
+msgstr "Henüz kimse oy vermedi."
+
+#: build/dashboard.js:12
+msgid "When"
+msgstr "Ne zaman"
+
+#: build/dashboard.js:12
+msgid "Voter"
+msgstr "Oy veren"
+
+#: build/dashboard.js:12
+msgid "Actions"
+msgstr "İşlemler"
+
+#: build/dashboard.js:12
+msgid "Delete this vote? It is taken out of the results, with its written answer and details. This cannot be undone."
+msgstr "Bu oy silinsin mi? Yazılı cevabı ve ayrıntılarıyla birlikte sonuçlardan çıkarılır. Bu işlem geri alınamaz."
+
+#: build/dashboard.js:12
+msgid "Pages of votes"
+msgstr "Oy sayfaları"
+
+#: build/dashboard.js:13
+msgid "No polls yet"
+msgstr "Henüz anket yok"
+
+#: build/dashboard.js:13
+msgid "Add the Poll block to any page or post, or make a poll under Poll → All Polls and use its shortcode. Every poll shows up here once it is saved."
+msgstr "Anket bloğunu herhangi bir sayfaya veya yazıya ekleyin ya da Anket → Tüm anketler altında bir anket oluşturup kısa kodunu kullanın. Her anket kaydedildiğinde burada görünür."
+
+#: build/dashboard.js:13
+msgid "Scheduled"
+msgstr "Zamanlandı"
+
+#. translators: %s: the date and time the poll opens
+#: build/dashboard.js:14
+#, js-format
+msgid "Opens %s"
+msgstr "%s açılır"
+
+#. translators: %s: the date and time the poll closes
+#: build/dashboard.js:15
+#, js-format
+msgid "Ends %s"
+msgstr "%s biter"
+
+#: build/dashboard.js:15
+msgid "(no question)"
+msgstr "(soru yok)"
+
+#: build/dashboard.js:15
+msgid "Hide votes"
+msgstr "Oyları gizle"
+
+#: build/dashboard.js:15
+msgid "Every vote, one row per voter, as a CSV file for Excel, Numbers or Google Sheets"
+msgstr "Excel, Numbers veya Google Sheets için her oy veren bir satır olacak şekilde tüm oylar, CSV dosyası olarak"
+
+#: build/dashboard.js:15
+msgid "Votes CSV"
+msgstr "Oy CSV'si"
+
+#: build/dashboard.js:15
+msgid "The votes and percent of each answer, as a CSV file"
+msgstr "Her cevabın oyları ve yüzdesi, CSV dosyası olarak"
+
+#: build/dashboard.js:15
+msgid "Summary CSV"
+msgstr "Özet CSV'si"
+
+#: build/dashboard.js:15
+msgid "Hide written answers"
+msgstr "Yazılı cevapları gizle"
+
+#: build/dashboard.js:15
+msgid "A new poll under All Polls with the same question, answers and settings, without the votes"
+msgstr "Tüm anketler altında aynı soru, cevaplar ve ayarlarla, oylar olmadan yeni bir anket"
+
+#: build/dashboard.js:15
+msgid "View"
+msgstr "Görüntüle"
+
+#: build/dashboard.js:16
+msgid "Only polls made under Poll → All Polls have a shortcode."
+msgstr "Yalnızca Anket → Tüm anketler altında oluşturulan anketlerin kısa kodu vardır."
+
+#. translators: %d: the number of polls shown
+#: build/dashboard.js:17
+#, js-format
+msgid "The newest %d polls on this site."
+msgstr "Bu sitedeki en yeni %d anket."
+
+#. translators: %d: the number of polls
+#: build/dashboard.js:18
+#, js-format
+msgid "%d poll on this site, in pages, posts, patterns, templates and under All Polls."
+msgid_plural "%d polls on this site, in pages, posts, patterns, templates and under All Polls."
+msgstr[0] "Bu sitede sayfalarda, yazılarda, desenlerde, şablonlarda ve Tüm anketler altında %d anket."
+msgstr[1] "Bu sitede sayfalarda, yazılarda, desenlerde, şablonlarda ve Tüm anketler altında %d anket."
+
+#: build/dashboard.js:18
+msgid "Export all (CSV)"
+msgstr "Tümünü dışa aktar (CSV)"
+
+#: build/dashboard.js:18
+msgid "No poll matches your search."
+msgstr "Aramanızla eşleşen anket yok."
+
+#: build/dashboard.js:18
+msgid "Plugin"
+msgstr "Eklenti"
+
+#: build/dashboard.js:18
+msgid "Theme"
+msgstr "Tema"
+
+#: build/dashboard.js:18
+msgid "Browser"
+msgstr "Tarayıcı"
+
+#: build/dashboard.js:18
+msgid "Do I need an account or an outside service?"
+msgstr "Bir hesaba veya dış hizmete ihtiyacım var mı?"
+
+#: build/dashboard.js:18
+msgid "No. Everything runs on your own site, and the votes are saved in your own database, in a table named wp_alpl_votes (with your table prefix). The only outside service is an optional opt-in for you, the site admin."
+msgstr "Hayır. Her şey kendi sitenizde çalışır ve oylar kendi veritabanınızda, wp_alpl_votes adlı bir tabloda (tablo önekinizle) kaydedilir. Tek dış hizmet, site yöneticisi olarak sizin için isteğe bağlı bir katılımdır."
+
+#: build/dashboard.js:18
+msgid "How does \"one vote per person\" work?"
+msgstr "\"Kişi başına bir oy\" nasıl çalışır?"
+
+#: build/dashboard.js:18
+msgid "A logged-in visitor votes once per account. Other visitors are recognised by a browser cookie and by a scrambled code made from the IP address, so clearing cookies does not allow a second vote. People who share one connection, like a family or an office, share one IP address: turn on \"Only logged-in users\" in the Voting panel if every account should vote once."
+msgstr "Giriş yapmış bir ziyaretçi hesap başına bir kez oy verir. Diğer ziyaretçiler bir tarayıcı çerezi ve IP adresinden oluşturulan karıştırılmış bir kodla tanınır, bu yüzden çerezleri temizlemek ikinci oya izin vermez. Bir aile veya ofis gibi tek bağlantıyı paylaşan kişiler tek IP adresini paylaşır: her hesap bir kez oy vermeliyse Oylama panelinde \"Yalnızca giriş yapmış kullanıcılar\"ı açın."
+
+#: build/dashboard.js:18
+msgid "Does it work with the Classic Editor or page builders?"
+msgstr "Klasik Düzenleyici veya sayfa oluşturucularla çalışır mı?"
+
+#: build/dashboard.js:18
+msgid "Yes. Go to Poll → All Polls, click Add a poll, write the question and the answers and publish. The list shows its shortcode, such as [softicon_poll id=\"123\"]; paste it in the Classic Editor, a widget, Elementor's Shortcode widget, a Code module in Divi, an HTML module in Beaver Builder, a Text Block in WPBakery or the Shortcode element in Bricks and Oxygen."
+msgstr "Evet. Anket → Tüm anketler'e gidin, Anket ekle'ye tıklayın, soruyu ve cevapları yazıp yayımlayın. Liste, [softicon_poll id=\"123\"] gibi kısa kodunu gösterir; bunu Klasik Düzenleyici'ye, bir bileşene, Elementor'un Shortcode bileşenine, Divi'de bir Code modülüne, Beaver Builder'da bir HTML modülüne, WPBakery'de bir Text Block'a veya Bricks ve Oxygen'de Shortcode öğesine yapıştırın."
+
+#: build/dashboard.js:18
+msgid "Does it work with caching plugins?"
+msgstr "Önbellek eklentileriyle çalışır mı?"
+
+#: build/dashboard.js:18
+msgid "Yes. The page holds only the question and the answers. Whether the visitor has voted, and the results, are loaded from your site when the poll comes into view, so a cached page still shows the current results and a poll you have closed."
+msgstr "Evet. Sayfa yalnızca soruyu ve cevapları içerir. Ziyaretçinin oy verip vermediği ve sonuçlar, anket görünür olduğunda sitenizden yüklenir; bu yüzden önbelleğe alınmış bir sayfa da güncel sonuçları ve kapattığınız anketi gösterir."
+
+#: build/dashboard.js:18
+msgid "My site is behind Cloudflare or another proxy. Does that matter?"
+msgstr "Sitem Cloudflare veya başka bir proxy arkasında. Bu önemli mi?"
+
+#: build/dashboard.js:18
+msgid "Behind Cloudflare the plugin reads the visitor's real address from Cloudflare's header, but only when the request really comes from Cloudflare. Behind another proxy every visitor may seem to have the same address; return the real one with the alpl_voter_ip filter."
+msgstr "Cloudflare arkasında eklenti, ziyaretçinin gerçek adresini Cloudflare başlığından okur, ancak yalnızca istek gerçekten Cloudflare'den geliyorsa. Başka bir proxy arkasında tüm ziyaretçiler aynı adrese sahip görünebilir; gerçek adresi alpl_voter_ip filtresiyle döndürün."
+
+#: build/dashboard.js:18
+msgid "Why do the percentages add up to more than 100%?"
+msgstr "Yüzdeler toplamı neden %100'ü aşıyor?"
+
+#: build/dashboard.js:18
+msgid "Only in polls that allow several answers. The percent is the share of people who voted that picked that answer, so if every voter picks two answers the shares add up to 200%."
+msgstr "Yalnızca birden fazla cevaba izin veren anketlerde. Yüzde, o cevabı seçen oy verenlerin payıdır; her oy veren iki cevap seçerse paylar toplamı %200 olur."
+
+#: build/dashboard.js:18
+msgid "Can I put a poll in the sidebar or footer?"
+msgstr "Bir anketi kenar çubuğuna veya alt bilgiye koyabilir miyim?"
+
+#: build/dashboard.js:18
+msgid "Yes. With a block theme, add it to a template or template part, such as the footer, in the Site Editor. With a classic theme, put the poll's shortcode in a Shortcode or Text widget, or put the poll in a synced pattern and add that pattern to the widget area."
+msgstr "Evet. Blok temada, Site Düzenleyici'de alt bilgi gibi bir şablona veya şablon parçasına ekleyin. Klasik temada anketin kısa kodunu bir Kısa kod veya Metin bileşenine koyun ya da anketi senkronize bir desene koyup o deseni bileşen alanına ekleyin."
+
+#: build/dashboard.js:18
+msgid "What happens if I copy a poll to another post?"
+msgstr "Bir anketi başka bir yazıya kopyalarsam ne olur?"
+
+#: build/dashboard.js:18
+msgid "The copy gets its own new id when you open it in the editor, so the two polls keep separate votes. A poll inside a synced pattern keeps one set of votes wherever the pattern is used."
+msgstr "Kopya, düzenleyicide açtığınızda kendi yeni kimliğini alır, böylece iki anketin oyları ayrı kalır. Senkronize bir desen içindeki anket, desen nerede kullanılırsa kullanılsın tek bir oy kümesini korur."
+
+#: build/dashboard.js:18
+msgid "How do I reset the votes?"
+msgstr "Oyları nasıl sıfırlarım?"
+
+#: build/dashboard.js:18
+msgid "Select the poll, open the Votes panel in the block settings and click \"Reset votes\". You are asked to confirm first."
+msgstr "Anketi seçin, blok ayarlarında Oylar panelini açın ve \"Oyları sıfırla\"ya tıklayın. Önce onaylamanız istenir."
+
+#: build/dashboard.js:18
+msgid "Is it GDPR friendly?"
+msgstr "KVKK/GDPR ile uyumlu mu?"
+
+#: build/dashboard.js:18
+msgid "The plugin saves the chosen answers and a scrambled code made from the user account or the IP address, which can't be turned back into the address. Visitors who are not logged in get a cookie for one year. Suggested text for your privacy policy is under Settings → Privacy → Policy Guide."
+msgstr "Eklenti seçilen cevapları ve kullanıcı hesabından veya IP adresinden oluşturulan, adrese geri dönüştürülemeyen karıştırılmış bir kodu kaydeder. Giriş yapmamış ziyaretçiler bir yıllık çerez alır. Gizlilik politikanız için önerilen metin Ayarlar → Gizlilik → Politika Rehberi altındadır."
+
+#: build/dashboard.js:18
+msgid "Does the plugin collect any data?"
+msgstr "Eklenti veri topluyor mu?"
+
+#: build/dashboard.js:18
+msgid "Nothing from your visitors. From you, only if you click \"Allow & Continue\" on the opt-in: your name and email, your site address, title and language, and the WordPress, PHP and plugin versions, through Freemius. You can opt out from the Plugins page at any time."
+msgstr "Ziyaretçilerinizden hiçbir şey. Sizden yalnızca katılımda \"İzin ver ve devam et\"e tıklarsanız: adınız ve e-postanız, site adresiniz, başlığınız ve diliniz, WordPress, PHP ve eklenti sürümleri, Freemius aracılığıyla. Eklentiler sayfasından istediğiniz zaman ayrılabilirsiniz."
+
+#: build/dashboard.js:18
+msgid "What is removed when I delete the plugin?"
+msgstr "Eklentiyi sildiğimde ne kaldırılır?"
+
+#: build/dashboard.js:18
+msgid "The votes table, its settings, the opt-in choice and the note of which post each poll belongs to. The polls in your posts stay as blocks. Deleting a post for good also deletes the votes of the polls made in it."
+msgstr "Oy tablosu, ayarları, katılım tercihi ve her anketin hangi yazıya ait olduğu notu. Yazılarınızdaki anketler blok olarak kalır. Bir yazıyı kalıcı olarak silmek, içinde oluşturulan anketlerin oylarını da siler."
+
+#: build/dashboard.js:18
+msgid "Support forum"
+msgstr "Destek forumu"
+
+#: build/dashboard.js:18
+msgid "Ask on WordPress.org; the people who build the plugin answer, and you can search past answers."
+msgstr "WordPress.org'da sorun; eklentiyi geliştirenler cevaplar ve eski cevaplarda arama yapabilirsiniz."
+
+#: build/dashboard.js:18
+msgid "Visit the forum"
+msgstr "Foruma git"
+
+#: build/dashboard.js:18
+msgid "Questions and answers"
+msgstr "Sorular ve cevaplar"
+
+#: build/dashboard.js:18
+msgid "Every question from the plugin page, in one list."
+msgstr "Eklenti sayfasındaki tüm sorular tek listede."
+
+#: build/dashboard.js:18
+msgid "Read the FAQ"
+msgstr "SSS'yi okuyun"
+
+#: build/dashboard.js:18
+msgid "The whole plugin in half a minute."
+msgstr "Tüm eklenti yarım dakikada."
+
+#: build/dashboard.js:18
+msgid "Watch here"
+msgstr "Burada izleyin"
+
+#: build/dashboard.js:18
+msgid "Write to us"
+msgstr "Bize yazın"
+
+#: build/dashboard.js:18
+msgid "Support"
+msgstr "Destek"
+
+#: build/dashboard.js:18
+msgid "How can we help?"
+msgstr "Size nasıl yardımcı olabiliriz?"
+
+#: build/dashboard.js:18
+msgid "A real person reads every message: the developers who build SoftIcon Poll."
+msgstr "Her mesajı gerçek bir kişi okur: SoftIcon Poll'u geliştiren geliştiriciler."
+
+#: build/dashboard.js:18
+msgid "Search the answers"
+msgstr "Yanıtlarda ara"
+
+#: build/dashboard.js:18
+msgid "Quick answers"
+msgstr "Hızlı yanıtlar"
+
+#. translators: %d: the number of answers that match the search
+#: build/dashboard.js:19
+#, js-format
+msgid "%d found"
+msgstr "%d bulundu"
+
+#: build/dashboard.js:19
+msgid "The questions people ask most"
+msgstr "En çok sorulan sorular"
+
+#: build/dashboard.js:19
+msgid "No quick answer for that."
+msgstr "Bunun için hızlı bir yanıt yok."
+
+#: build/dashboard.js:19
+msgid "Ask in the forum"
+msgstr "Forumda sorun"
+
+#: build/dashboard.js:19
+msgid "All questions and answers"
+msgstr "Tüm sorular ve yanıtlar"
+
+#: build/dashboard.js:19
+msgid "Your site details"
+msgstr "Site bilgileriniz"
+
+#: build/dashboard.js:19
+msgid "Paste these into your forum topic or email, with the address of the page and what you see. They are only copied, never sent."
+msgstr "Bunları, sayfanın adresi ve gördüklerinizle birlikte forum konunuza veya e-postanıza yapıştırın. Yalnızca kopyalanır, asla gönderilmez."
+
+#: build/dashboard.js:19
+msgid "A review helps other people find it and keeps it free."
+msgstr "Bir değerlendirme, diğer insanların onu bulmasına yardımcı olur ve onu ücretsiz tutar."
+
+#: build/dashboard.js:19
+#: build/index.js:2
+msgid "More plugins"
+msgstr "Diğer eklentiler"
+
+#: build/dashboard.js:19
+msgid "Source on GitHub"
+msgstr "GitHub'daki kaynak kodu"
+
+#: build/dashboard.js:19
+msgid "Import polls"
+msgstr "Anketleri içe aktar"
+
+#: build/dashboard.js:19
+msgid "Moving from another poll plugin? Its polls become polls under Poll → All Polls, with their answers, multiple choice, closed state, end date and vote counts. Its tables are only read, nothing there changes."
+msgstr "Başka bir anket eklentisinden mi geçiyorsunuz? Anketleri, cevapları, çoktan seçme, kapalı durumu, bitiş tarihi ve oy sayılarıyla Anket → Tüm anketler altında anket olur. Tabloları yalnızca okunur, orada hiçbir şey değişmez."
+
+#: build/dashboard.js:19
+msgid "Then turn the old plugin off: its shortcodes in your posts, such as [poll id=\"3\"], show the new polls by themselves."
+msgstr "Sonra eski eklentiyi kapatın: yazılarınızdaki [poll id=\"3\"] gibi kısa kodları yeni anketleri kendiliğinden gösterir."
+
+#. translators: 1: a number of polls, 2: how many of them are imported
+#: build/dashboard.js:20
+#, js-format
+msgid "%1$s poll, %2$s imported"
+msgid_plural "%1$s polls, %2$s imported"
+msgstr[0] "%1$s anket, %2$s içe aktarıldı"
+msgstr[1] "%1$s anket, %2$s içe aktarıldı"
+
+#. translators: 1: a number of polls, 2: a number of votes, 3: the other plugin's name
+#: build/dashboard.js:21
+#, js-format
+msgid "%1$s poll with %2$s votes imported from %3$s."
+msgid_plural "%1$s polls with %2$s votes imported from %3$s."
+msgstr[0] "%3$s kaynağından %2$s oylu %1$s anket içe aktarıldı."
+msgstr[1] "%3$s kaynağından %2$s oylu %1$s anket içe aktarıldı."
+
+#: build/dashboard.js:21
+msgid "Importing…"
+msgstr "İçe aktarılıyor…"
+
+#: build/dashboard.js:21
+msgid "Import"
+msgstr "İçe aktar"
+
+#: build/dashboard.js:21
+msgid "Bring the vote counts too. They show as votes added by hand, dated the day the poll was made; people who voted before can vote again, because the old plugin keeps IP addresses and this one never does."
+msgstr "Oy sayılarını da getirin. Anketin oluşturulduğu gün tarihli, elle eklenmiş oylar olarak görünürler; daha önce oy verenler tekrar oy verebilir, çünkü eski eklenti IP adreslerini saklar, bu eklenti asla saklamaz."
+
+#: build/dashboard.js:21
+msgid "None"
+msgstr "Yok"
+
+#: build/dashboard.js:21
+msgid "Free, and usually no puzzle for visitors."
+msgstr "Ücretsiz ve genellikle ziyaretçiler için bulmaca yok."
+
+#: build/dashboard.js:21
+msgid "Free plan; visitors may get a picture puzzle."
+msgstr "Ücretsiz plan; ziyaretçiler resimli bir bulmaca görebilir."
+
+#: build/dashboard.js:21
+msgid "No box to tick; Google scores each vote. Choose \"Score based (v3)\" when you make the keys."
+msgstr "İşaretlenecek kutu yok; Google her oyu puanlar. Anahtarları oluştururken \"Score based (v3)\"ü seçin."
+
+#: build/dashboard.js:21
+msgid "Settings saved."
+msgstr "Ayarlar kaydedildi."
+
+#: build/dashboard.js:21
+#: build/index.js:8
+msgid "CAPTCHA"
+msgstr "CAPTCHA"
+
+#: build/dashboard.js:21
+msgid "Stops robots from voting. Pick a service and paste its two keys here once; then turn on CAPTCHA in a poll's Voting panel. Its script loads only on pages with such a poll."
+msgstr "Robotların oy vermesini engeller. Bir hizmet seçin ve iki anahtarını buraya bir kez yapıştırın; ardından bir anketin Oylama panelinde CAPTCHA'yı açın. Betiği yalnızca böyle bir anket olan sayfalarda yüklenir."
+
+#: build/dashboard.js:21
+msgid "Service"
+msgstr "Hizmet"
+
+#: build/dashboard.js:21
+msgid "Get the keys"
+msgstr "Anahtarları alın"
+
+#: build/dashboard.js:21
+msgid "Site key"
+msgstr "Site anahtarı"
+
+#: build/dashboard.js:21
+msgid "Secret key"
+msgstr "Gizli anahtar"
+
+#: build/dashboard.js:21
+#: build/dashboard.js:22
+msgid "Saved. Type a new one to change it."
+msgstr "Kaydedildi. Değiştirmek için yenisini yazın."
+
+#: build/dashboard.js:21
+#: build/dashboard.js:22
+msgid "Saving…"
+msgstr "Kaydediliyor…"
+
+#: build/dashboard.js:21
+#: build/dashboard.js:22
+msgid "Save settings"
+msgstr "Ayarları kaydet"
+
+#: build/dashboard.js:21
+msgid "CAPTCHA ready"
+msgstr "CAPTCHA hazır"
+
+#: build/dashboard.js:21
+msgid "CAPTCHA off"
+msgstr "CAPTCHA kapalı"
+
+#: build/dashboard.js:21
+msgid "Where poll emails go, such as \"Email me each vote\" (turn it on in a poll's After voting settings). Your site sends them with WordPress; if they don't arrive, an SMTP plugin helps."
+msgstr "\"Her oyu bana e-postayla gönder\" gibi anket e-postalarının gideceği yer (bir anketin Oylamadan sonra ayarlarında açın). Siteniz bunları WordPress ile gönderir; ulaşmazlarsa bir SMTP eklentisi yardımcı olur."
+
+#: build/dashboard.js:21
+msgid "Send to"
+msgstr "Alıcı"
+
+#. translators: %s: the site's admin email address
+#: build/dashboard.js:22
+#, js-format
+msgid "One or more addresses, separated by commas. Empty: %s, the site's admin email."
+msgstr "Virgülle ayrılmış bir veya daha fazla adres. Boş: %s, sitenin yönetici e-postası."
+
+#: build/dashboard.js:22
+msgid "An email at 10, 100 or 1,000 votes, a weekly summary of every poll and the final results when a poll closes."
+msgstr "10, 100 veya 1.000 oyda bir e-posta, her anketin haftalık özeti ve bir anket kapandığında nihai sonuçlar."
+
+#: build/dashboard.js:22
+#: build/dashboard.js:24
+msgid "See Pro"
+msgstr "Pro'yu görün"
+
+#: build/dashboard.js:22
+msgid "Mailchimp"
+msgstr "Mailchimp"
+
+#: build/dashboard.js:22
+msgid "Polls that ask for the voter's email can add it to a Mailchimp audience (turn on \"Add to Mailchimp\" in a poll's Voter details). The email and name are sent to Mailchimp only for those polls."
+msgstr "Oy verenin e-postasını isteyen anketler, onu bir Mailchimp hedef kitlesine ekleyebilir (bir anketin Oy veren bilgileri bölümünde \"Mailchimp'e ekle\"yi açın). E-posta ve ad yalnızca bu anketlerde Mailchimp'e gönderilir."
+
+#: build/dashboard.js:22
+msgid "Get an API key"
+msgstr "API anahtarı alın"
+
+#: build/dashboard.js:22
+msgid "API key"
+msgstr "API anahtarı"
+
+#: build/dashboard.js:22
+msgid "Audience ID"
+msgstr "Hedef kitle kimliği"
+
+#: build/dashboard.js:22
+msgid "In Mailchimp: Audience → All contacts → Settings → Audience name and defaults. Leave empty and save to turn Mailchimp off."
+msgstr "Mailchimp'te: Audience → All contacts → Settings → Audience name and defaults. Mailchimp'i kapatmak için boş bırakıp kaydedin."
+
+#: build/dashboard.js:22
+msgid "Double opt-in: Mailchimp asks new people to confirm first (recommended)"
+msgstr "Çift onay: Mailchimp yeni kişilerden önce onay ister (önerilir)"
+
+#: build/dashboard.js:22
+msgid "Checking…"
+msgstr "Kontrol ediliyor…"
+
+#. translators: %s: the name of a Mailchimp audience
+#: build/dashboard.js:23
+#, js-format
+msgid "Connected: %s"
+msgstr "Bağlandı: %s"
+
+#: build/dashboard.js:23
+msgid "Mailchimp off"
+msgstr "Mailchimp kapalı"
+
+#. translators: %s: an error message from Mailchimp
+#: build/dashboard.js:24
+#, js-format
+msgid "The last contact could not be added: %s"
+msgstr "Son kişi eklenemedi: %s"
+
+#: build/dashboard.js:24
+msgid "More apps"
+msgstr "Daha fazla uygulama"
+
+#: build/dashboard.js:24
+msgid "Send each vote, with the voter's name and email, to Zapier, Make, Slack, Google Sheets or any app with a webhook, and add voters to FluentCRM or MailPoet."
+msgstr "Her oyu, oy verenin adı ve e-postasıyla Zapier, Make, Slack, Google Sheets veya webhook'lu herhangi bir uygulamaya gönderin ve oy verenleri FluentCRM ya da MailPoet'e ekleyin."
+
+#: build/dashboard.js:24
+msgid "Try Pro without risk"
+msgstr "Pro'yu risksiz deneyin"
+
+#. translators: %d: number of days
+#: build/dashboard.js:25
+#, js-format
+msgid "If Pro is not right for you, tell us within %d days and you get all your money back, no questions asked."
+msgstr "Pro size uygun değilse %d gün içinde bize bildirin, hiçbir soru sorulmadan paranızın tamamını geri alın."
+
+#: build/dashboard.js:25
+msgid "If Pro is not right for you, tell us and we will make it right."
+msgstr "Pro size uygun değilse bize bildirin, sorunu çözelim."
+
+#. translators: %s: email address
+#: build/dashboard.js:26
+#, js-format
+msgid "Any problem or question? Email us at %s, a real person from our team will help you."
+msgstr "Bir sorun veya sorunuz mu var? Bize %s adresinden e-posta gönderin, ekibimizden gerçek bir kişi size yardımcı olacaktır."
+
+#: build/dashboard.js:26
+msgid "We build SoftIcon Poll for the people who use it, and your satisfaction comes first."
+msgstr "SoftIcon Poll'u onu kullanan insanlar için geliştiriyoruz ve memnuniyetiniz önceliğimizdir."
+
+#. translators: %d: number of days
+#: build/dashboard.js:27
+#, js-format
+msgid "%d-day money-back guarantee"
+msgstr "%d gün para iade garantisi"
+
+#. translators: %s: email address
+#: build/dashboard.js:28
+#, js-format
+msgid "Questions? %s"
+msgstr "Sorularınız mı var? %s"
+
+#. translators: %d: percent off, e.g. 40
+#: build/dashboard.js:29
+#, js-format
+msgid "Black Friday: %d%% off"
+msgstr "Black Friday: %%%d indirim"
+
+#: build/dashboard.js:29
+msgid "one-time"
+msgstr "tek seferlik"
+
+#: build/dashboard.js:29
+msgid "per year"
+msgstr "yıllık"
+
+#: build/dashboard.js:29
+msgid "per month"
+msgstr "aylık"
+
+#. translators: %s: coupon code
+#: build/dashboard.js:30
+#, js-format
+msgid "Code %s is applied at checkout. The sale ends on 5 December."
+msgstr "%s kodu ödemede uygulanır. İndirim 5 Aralık'ta biter."
+
+#: build/dashboard.js:30
+msgid "Unlimited websites"
+msgstr "Sınırsız web sitesi"
+
+#. translators: %d: number of websites
+#: build/dashboard.js:31
+#, js-format
+msgid "%d website"
+msgid_plural "%d websites"
+msgstr[0] "%d web sitesi"
+msgstr[1] "%d web sitesi"
+
+#: build/dashboard.js:31
+msgid "Get Pro"
+msgstr "Pro'yu edinin"
+
+#. translators: %d: number of days
+#: build/dashboard.js:32
+#, js-format
+msgid "Start %d-day free trial"
+msgid_plural "Start %d-day free trial"
+msgstr[0] "%d günlük ücretsiz denemeyi başlat"
+msgstr[1] "%d günlük ücretsiz denemeyi başlat"
+
+#. translators: %d: number of days
+#: build/dashboard.js:33
+#, js-format
+msgid "Try Pro free for %d day"
+msgid_plural "Try Pro free for %d days"
+msgstr[0] "Pro'yu %d gün ücretsiz deneyin"
+msgstr[1] "Pro'yu %d gün ücretsiz deneyin"
+
+#: build/dashboard.js:33
+msgid "Every Pro feature on one website. Cancel before the trial ends and you pay nothing."
+msgstr "Tek bir web sitesinde tüm Pro özellikleri. Deneme süresi bitmeden iptal ederseniz hiçbir şey ödemezsiniz."
+
+#: build/dashboard.js:33
+msgid "Every Pro feature on one website, no card needed. When the trial ends, pick a plan or keep using the free plugin."
+msgstr "Tek bir web sitesinde tüm Pro özellikleri, kart gerekmez. Deneme süresi bittiğinde bir plan seçin veya ücretsiz eklentiyi kullanmaya devam edin."
+
+#: build/dashboard.js:33
+msgid "The Pro plans could not be loaded right now. Please try again later."
+msgstr "Pro planları şu anda yüklenemedi. Lütfen daha sonra tekrar deneyin."
+
+#: build/dashboard.js:33
+msgid "SoftIcon Poll Pro is coming soon."
+msgstr "SoftIcon Poll Pro yakında geliyor."
+
+#: build/dashboard.js:33
+msgid "Pay once, use it for life"
+msgstr "Bir kez ödeyin, ömür boyu kullanın"
+
+#: build/dashboard.js:33
+msgid "Pick your plan"
+msgstr "Planınızı seçin"
+
+#: build/dashboard.js:33
+msgid "Every plan has all Pro features; pick how many websites you need."
+msgstr "Her planda tüm Pro özellikleri vardır; kaç web sitesine ihtiyacınız olduğunu seçin."
+
+#: build/dashboard.js:33
+msgid "Every free feature"
+msgstr "Tüm ücretsiz özellikler"
+
+#: build/dashboard.js:33
+msgid "Secure checkout by Freemius. Pro replaces the free plugin and keeps every poll and vote."
+msgstr "Freemius ile güvenli ödeme. Pro, ücretsiz eklentinin yerini alır ve her anketi ve oyu korur."
+
+#: build/dashboard.js:33
+#: build/dashboard.js:35
+msgid "Compare Free and Pro"
+msgstr "Ücretsiz ve Pro'yu karşılaştırın"
+
+#: build/dashboard.js:33
+msgid "Included"
+msgstr "Dahil"
+
+#: build/dashboard.js:33
+msgid "Not included"
+msgstr "Dahil değil"
+
+#: build/dashboard.js:33
+msgid "In Free and Pro"
+msgstr "Ücretsiz ve Pro'da"
+
+#: build/dashboard.js:33
+msgid "Only in Pro"
+msgstr "Yalnızca Pro'da"
+
+#: build/dashboard.js:33
+msgid "Compare"
+msgstr "Karşılaştır"
+
+#: build/dashboard.js:33
+msgid "Free vs Pro at a glance"
+msgstr "Bir bakışta Ücretsiz ve Pro"
+
+#. translators: %s: number of features
+#: build/dashboard.js:34
+#, js-format
+msgid "See what you get when you upgrade. %s features are only in Pro."
+msgstr "Yükselttiğinizde neler elde edeceğinizi görün. %s özellik yalnızca Pro'da."
+
+#: build/dashboard.js:34
+msgid "Free"
+msgstr "Ücretsiz"
+
+#: build/dashboard.js:34
+msgid "Free forever, everything you need to run polls on your site."
+msgstr "Sonsuza dek ücretsiz, sitenizde anket yapmak için ihtiyacınız olan her şey."
+
+#: build/dashboard.js:34
+msgid "forever"
+msgstr "sonsuza kadar"
+
+#: build/dashboard.js:34
+msgid "You already have it"
+msgstr "Zaten sizde"
+
+#: build/dashboard.js:34
+msgid "Plans for more websites"
+msgstr "Daha fazla web sitesi için planlar"
+
+#: build/dashboard.js:34
+msgid "Feature breakdown"
+msgstr "Özellik dökümü"
+
+#: build/dashboard.js:34
+msgid "Filter features"
+msgstr "Özellikleri filtrele"
+
+#: build/dashboard.js:34
+msgid "Filter features…"
+msgstr "Özellikleri filtrele…"
+
+#: build/dashboard.js:34
+msgid "Feature"
+msgstr "Özellik"
+
+#: build/dashboard.js:34
+msgid "No features match."
+msgstr "Eşleşen özellik yok."
+
+#: build/dashboard.js:34
+msgid "Saturday morning"
+msgstr "Cumartesi sabahı"
+
+#: build/dashboard.js:34
+msgid "Friday evening"
+msgstr "Cuma akşamı"
+
+#: build/dashboard.js:34
+msgid "Sunday afternoon"
+msgstr "Pazar öğleden sonra"
+
+#: build/dashboard.js:34
+msgid "7 days"
+msgstr "7 gün"
+
+#: build/dashboard.js:34
+msgid "30 days"
+msgstr "30 gün"
+
+#: build/dashboard.js:34
+msgid "90 days"
+msgstr "90 gün"
+
+#: build/dashboard.js:34
+msgid "Download CSV"
+msgstr "CSV indir"
+
+#: build/dashboard.js:34
+msgid "Votes per day"
+msgstr "Günlük oylar"
+
+#: build/dashboard.js:34
+msgid "Which day suits the workshop?"
+msgstr "Atölye için hangi gün uygun?"
+
+#: build/dashboard.js:34
+msgid "Share"
+msgstr "Paylaş"
+
+#: build/dashboard.js:34
+msgid "Try it"
+msgstr "Deneyin"
+
+#. translators: %s: the Pro feature, such as Poll analytics
+#: build/dashboard.js:35
+#, js-format
+msgid "A working demo of %s with sample data. Click around; nothing is saved."
+msgstr "Örnek verilerle çalışan bir %s demosu. Dilediğiniz yere tıklayın; hiçbir şey kaydedilmez."
+
+#: build/dashboard.js:35
+msgid "Insights"
+msgstr "İçgörüler"
+
+#: build/dashboard.js:35
+msgid "Poll analytics"
+msgstr "Anket analizleri"
+
+#: build/dashboard.js:35
+msgid "See when people vote, how each answer does, and share a poll with a QR code."
+msgstr "İnsanların ne zaman oy verdiğini, her cevabın nasıl gittiğini görün ve bir anketi QR koduyla paylaşın."
+
+#: build/dashboard.js:35
+msgid "Votes over time, by hour, day or month"
+msgstr "Saate, güne veya aya göre zaman içindeki oylar"
+
+#: build/dashboard.js:35
+msgid "Today, 7, 30 or 90 days, all time, or your own dates"
+msgstr "Bugün, 7, 30 veya 90 gün, tüm zamanlar ya da kendi tarihleriniz"
+
+#: build/dashboard.js:35
+msgid "Every vote or a summary of any period as a CSV file"
+msgstr "Her oy veya herhangi bir dönemin özeti, CSV dosyası olarak"
+
+#: build/dashboard.js:35
+msgid "A QR code, a vote page and a full-screen presentation for each poll"
+msgstr "Her anket için bir QR kodu, bir oylama sayfası ve tam ekran sunum"
+
+#: build/dashboard.js:35
+msgid "See Pro plans"
+msgstr "Pro planlarını görün"
+
+#: build/dashboard.js:35
+msgid "Watch it in action"
+msgstr "Uygulamada izleyin"
+
+#: build/index.js:2
+#, js-format
+msgid "%s color"
+msgstr "%s rengi"
+
+#: build/index.js:2
+msgid "(opens in a new tab)"
+msgstr "(yeni sekmede açılır)"
+
+#: build/index.js:2
+msgid "General"
+msgstr "Genel"
+
+#: build/index.js:2
+msgid "Style"
+msgstr "Stil"
+
+#: build/index.js:2
+#: build/index.js:7
+msgid "After voting"
+msgstr "Oylamadan sonra"
+
+#: build/index.js:2
+msgid "Always"
+msgstr "Her zaman"
+
+#: build/index.js:2
+msgid "When closed"
+msgstr "Kapandığında"
+
+#: build/index.js:2
+msgid "Never"
+msgstr "Asla"
+
+#: build/index.js:2
+msgid "On a date"
+msgstr "Bir tarihte"
+
+#: build/index.js:2
+msgid "Both"
+msgstr "İkisi de"
+
+#: build/index.js:2
+msgid "Percent"
+msgstr "Yüzde"
+
+#: build/index.js:2
+#: build/poll-list/index.js:1
+msgid "List"
+msgstr "Liste"
+
+#: build/index.js:2
+msgid "2 cols"
+msgstr "2 sütun"
+
+#: build/index.js:2
+msgid "3 cols"
+msgstr "3 sütun"
+
+#: build/index.js:2
+msgid "4 cols"
+msgstr "4 sütun"
+
+#: build/index.js:2
+msgid "Once"
+msgstr "Bir kez"
+
+#: build/index.js:2
+msgid "Hourly"
+msgstr "Saatlik"
+
+#: build/index.js:2
+msgid "Daily"
+msgstr "Günlük"
+
+#: build/index.js:2
+msgid "Weekly"
+msgstr "Haftalık"
+
+#: build/index.js:2
+msgid "Monthly"
+msgstr "Aylık"
+
+#: build/index.js:2
+msgid "Get support"
+msgstr "Destek alın"
+
+#: build/index.js:2
+msgid "Rate Poll"
+msgstr "Poll'u değerlendirin"
+
+#: build/index.js:3
+msgid "Rating"
+msgstr "Puanlama"
+
+#: build/index.js:3
+msgid "Like / Dislike"
+msgstr "Beğen / Beğenme"
+
+#: build/index.js:3
+msgid "Stars"
+msgstr "Yıldızlar"
+
+#: build/index.js:3
+msgid "Faces"
+msgstr "Yüzler"
+
+#: build/index.js:3
+msgid "Pro feature"
+msgstr "Pro özelliği"
+
+#: build/index.js:3
+msgid "Unlock with Pro"
+msgstr "Pro ile kilidi açın"
+
+#: build/index.js:3
+msgid "Short text"
+msgstr "Kısa metin"
+
+#: build/index.js:3
+msgid "Long text"
+msgstr "Uzun metin"
+
+#: build/index.js:3
+msgid "Number"
+msgstr "Sayı"
+
+#: build/index.js:3
+msgid "Phone"
+msgstr "Telefon"
+
+#: build/index.js:3
+msgid "Choice list"
+msgstr "Seçim listesi"
+
+#: build/index.js:3
+msgid "Checkbox"
+msgstr "Onay kutusu"
+
+#: build/index.js:3
+msgid "More fields"
+msgstr "Daha fazla alan"
+
+#: build/index.js:3
+msgid "Ask for more, such as the city, a phone number, a choice from a list or a checkbox. They are saved with the vote and shown in the vote log and the votes CSV."
+msgstr "Şehir, telefon numarası, listeden bir seçim veya onay kutusu gibi daha fazlasını isteyin. Oyla birlikte kaydedilir ve oy kaydında ve oy CSV'sinde gösterilir."
+
+#. translators: %d: the field's position, like 1
+#: build/index.js:4
+#, js-format
+msgid "Field %d"
+msgstr "Alan %d"
+
+#: build/index.js:4
+msgid "City"
+msgstr "Şehir"
+
+#: build/index.js:4
+msgid "Choices, one per line"
+msgstr "Seçenekler, her satıra bir tane"
+
+#: build/index.js:4
+msgid "Required"
+msgstr "Zorunlu"
+
+#: build/index.js:4
+#: build/index.js:11
+msgid "Remove"
+msgstr "Kaldır"
+
+#: build/index.js:4
+msgid "A field without a label is not shown."
+msgstr "Etiketi olmayan alan gösterilmez."
+
+#: build/index.js:4
+msgid "Add a field"
+msgstr "Alan ekle"
+
+#: build/index.js:6
+msgid "Refresh"
+msgstr "Yenile"
+
+#: build/index.js:6
+msgid "Reset votes"
+msgstr "Oyları sıfırla"
+
+#: build/index.js:6
+msgid "Reset votes?"
+msgstr "Oylar sıfırlansın mı?"
+
+#: build/index.js:6
+msgid "Every vote of this poll is deleted and everyone can vote again. This cannot be undone."
+msgstr "Bu anketin tüm oyları silinir ve herkes tekrar oy verebilir. Bu işlem geri alınamaz."
+
+#: build/index.js:6
+msgid "The votes show here once the post is saved."
+msgstr "Yazı kaydedildiğinde oylar burada görünür."
+
+#: build/index.js:6
+msgid "A message for each answer"
+msgstr "Her cevap için bir mesaj"
+
+#: build/index.js:6
+msgid "Voters see the message of the answer they picked instead of the thank-you message, such as a tip, a fact or a next step. Leave one empty for the thank-you message."
+msgstr "Oy verenler teşekkür mesajı yerine seçtikleri cevabın mesajını görür; bir ipucu, bir bilgi veya bir sonraki adım gibi. Teşekkür mesajı için birini boş bırakın."
+
+#: build/index.js:7
+msgid "Link after voting"
+msgstr "Oylamadan sonra bağlantı"
+
+#: build/index.js:7
+msgid "A button under the poll for people who voted, such as your newsletter, a product or the full report. Leave empty for none."
+msgstr "Oy verenler için anketin altında bir düğme; bülteniniz, bir ürün veya raporun tamamı gibi. Düğme istemiyorsanız boş bırakın."
+
+#: build/index.js:7
+msgid "Start the link with https:// or with / for a page of this site."
+msgstr "Bağlantıyı https:// ile veya bu sitenin bir sayfası için / ile başlatın."
+
+#: build/index.js:7
+#: build/index.js:8
+msgid "Button text"
+msgstr "Düğme metni"
+
+#: build/index.js:7
+msgid "Leave empty for \"Continue\" in the visitor's language."
+msgstr "Ziyaretçinin dilinde \"Devam et\" için boş bırakın."
+
+#: build/index.js:7
+#: build/view.js:6
+msgid "Continue"
+msgstr "Devam et"
+
+#: build/index.js:7
+msgid "Go there right after voting"
+msgstr "Oylamadan hemen sonra oraya git"
+
+#: build/index.js:7
+msgid "Voters are taken to the link a moment after the thank-you, instead of clicking the button. Only for pages of this site; a link to another site stays a button. People who come back still see the button."
+msgstr "Oy verenler düğmeye tıklamak yerine teşekkürden kısa süre sonra bağlantıya götürülür. Yalnızca bu sitenin sayfaları için; başka bir siteye bağlantı düğme olarak kalır. Geri gelenler düğmeyi görmeye devam eder."
+
+#: build/index.js:7
+msgid "Email:"
+msgstr "E-posta:"
+
+#: build/index.js:7
+msgid "This poll was set up with SoftIcon Poll Pro (a password or written answers), so it stays closed on the page while Pro is not active."
+msgstr "Bu anket SoftIcon Poll Pro ile kuruldu (parola veya yazılı cevaplar), bu yüzden Pro etkin olmadığı sürece sayfada kapalı kalır."
+
+#: build/index.js:7
+msgid "Poll type"
+msgstr "Anket türü"
+
+#: build/index.js:7
+msgid "Answers: you write them. Rating: stars or faces, with the average in the results. Like / Dislike: two thumbs. A rating and Like / Dislike vote with one click. Your written answers are kept if you switch back."
+msgstr "Cevaplar: siz yazarsınız. Puanlama: yıldızlar veya yüzler, sonuçlarda ortalamayla. Beğen / Beğenme: iki başparmak. Puanlama ve Beğen / Beğenme tek tıkla oylanır. Geri dönerseniz yazdığınız cevaplar korunur."
+
+#: build/index.js:7
+msgid "Rate with"
+msgstr "Puanlama biçimi"
+
+#: build/index.js:7
+msgid "Number of stars"
+msgstr "Yıldız sayısı"
+
+#: build/index.js:7
+msgid "From 3 to 10."
+msgstr "3 ile 10 arası."
+
+#: build/index.js:7
+msgid "Allow more than one answer"
+msgstr "Birden fazla cevaba izin ver"
+
+#: build/index.js:7
+msgid "Visitors tick boxes instead of picking one answer."
+msgstr "Ziyaretçiler tek cevap seçmek yerine kutuları işaretler."
+
+#: build/index.js:7
+msgid "Most answers per visitor"
+msgstr "Ziyaretçi başına en fazla cevap"
+
+#: build/index.js:7
+msgid "0 means any number of answers."
+msgstr "0, istenen sayıda cevap demektir."
+
+#: build/index.js:7
+msgid "Shuffle the answers"
+msgstr "Cevapları karıştır"
+
+#: build/index.js:7
+msgid "Each visitor sees the answers in a new order, so the first one gets no extra votes. The editor and the results keep your order."
+msgstr "Her ziyaretçi cevapları yeni bir sırayla görür, böylece ilk cevap fazladan oy almaz. Düzenleyici ve sonuçlar sizin sıranızı korur."
+
+#: build/index.js:7
+msgid "\"Other\" with a text box"
+msgstr "Metin kutulu \"Diğer\""
+
+#: build/index.js:7
+msgid "A last answer where visitors write their own. It is counted like the others; what they write is listed under Poll → Dashboard → Polls and in the votes CSV."
+msgstr "Ziyaretçilerin kendi cevabını yazdığı son bir cevap. Diğerleri gibi sayılır; yazdıkları Anket → Başlangıç → Anketler altında ve oy CSV'sinde listelenir."
+
+#: build/index.js:7
+msgid "Answer text"
+msgstr "Cevap metni"
+
+#: build/index.js:7
+msgid "Leave empty for \"Other\" in the visitor's language."
+msgstr "Ziyaretçinin dilinde \"Diğer\" için boş bırakın."
+
+#: build/index.js:7
+msgid "It shows on the page as the last answer, after the ones you wrote."
+msgstr "Sayfada, yazdığınız cevaplardan sonra son cevap olarak görünür."
+
+#: build/index.js:7
+msgid "Layout"
+msgstr "Yerleşim"
+
+#: build/index.js:7
+msgid "Columns show the answers as cards, best with an image on each answer. Phones show two columns at most."
+msgstr "Sütunlar cevapları kartlar halinde gösterir, en iyisi her cevapta bir görselle. Telefonlar en fazla iki sütun gösterir."
+
+#: build/index.js:7
+msgid "Write the answers in the block. Press Enter for the next one."
+msgstr "Cevapları bloğa yazın. Bir sonraki için Enter'a basın."
+
+#: build/index.js:7
+msgid "Results"
+msgstr "Sonuçlar"
+
+#: build/index.js:7
+msgid "Show results"
+msgstr "Sonuçları göster"
+
+#: build/index.js:7
+msgid "When visitors see the votes. Always adds a \"View results\" link before voting. With Never, visitors never see them; people who can edit this post see them here and on the page. On a date keeps them hidden until the day you announce them."
+msgstr "Ziyaretçilerin oyları ne zaman göreceği. Her zaman, oylamadan önce bir \"Sonuçları gör\" bağlantısı ekler. Asla seçeneğinde ziyaretçiler hiç görmez; bu yazıyı düzenleyebilenler burada ve sayfada görür. Bir tarihte, onları duyuracağınız güne kadar gizli tutar."
+
+#: build/index.js:7
+msgid "Results date"
+msgstr "Sonuç tarihi"
+
+#: build/index.js:7
+msgid "From this time on, everyone sees the results, in your site's time zone. If the poll closes first, they show then."
+msgstr "Bu andan itibaren herkes sonuçları sitenizin saat diliminde görür. Anket daha önce kapanırsa o zaman gösterilir."
+
+#: build/index.js:7
+msgid "Pick a date"
+msgstr "Bir tarih seçin"
+
+#: build/index.js:7
+msgid "Pick a date, or the results show only when the poll closes."
+msgstr "Bir tarih seçin, yoksa sonuçlar yalnızca anket kapandığında gösterilir."
+
+#: build/index.js:7
+msgid "Show as"
+msgstr "Gösterim"
+
+#: build/index.js:7
+msgid "Total votes"
+msgstr "Toplam oy"
+
+#: build/index.js:7
+msgid "The number of people who voted, under the results."
+msgstr "Sonuçların altında, oy veren kişi sayısı."
+
+#: build/index.js:7
+msgid "Most votes first"
+msgstr "En çok oy alan önce"
+
+#: build/index.js:7
+msgid "The results are sorted by votes. Answers with the same number keep their order."
+msgstr "Sonuçlar oylara göre sıralanır. Aynı sayıdaki cevaplar sıralarını korur."
+
+#: build/index.js:7
+msgid "Results that update by themselves while people watch, pie, donut and column charts, and results shown only after enough votes or to some roles are available in Pro."
+msgstr "İnsanlar izlerken kendiliğinden güncellenen sonuçlar, pasta, halka ve sütun grafikleri ve yalnızca yeterli oydan sonra veya bazı rollere gösterilen sonuçlar Pro'da mevcuttur."
+
+#: build/index.js:7
+msgid "Texts"
+msgstr "Metinler"
+
+#: build/index.js:7
+msgid "Vote button"
+msgstr "Oy düğmesi"
+
+#: build/index.js:7
+msgid "Leave empty for \"Vote\" in the visitor's language."
+msgstr "Ziyaretçinin dilinde \"Oy ver\" için boş bırakın."
+
+#: build/index.js:7
+msgid "Thank-you message"
+msgstr "Teşekkür mesajı"
+
+#: build/index.js:7
+msgid "Shown after voting. Leave empty for \"Thanks for voting!\" in the visitor's language."
+msgstr "Oylamadan sonra gösterilir. Ziyaretçinin dilinde \"Oy verdiğiniz için teşekkürler!\" için boş bırakın."
+
+#: build/index.js:7
+msgid "Voters often vote and leave. Show each answer its own message, and send them on to your next page."
+msgstr "Oy verenler çoğu zaman oy verip gider. Her cevaba kendi mesajını gösterin ve onları bir sonraki sayfanıza yönlendirin."
+
+#: build/index.js:7
+msgid "Share buttons"
+msgstr "Paylaşım düğmeleri"
+
+#: build/index.js:7
+msgid "After voting, people see buttons to share the poll on Facebook, X, LinkedIn, WhatsApp and by email, and to copy its link. More visitors, more votes."
+msgstr "Oylamadan sonra insanlar anketi Facebook, X, LinkedIn, WhatsApp ve e-postayla paylaşmak ve bağlantısını kopyalamak için düğmeler görür. Daha çok ziyaretçi, daha çok oy."
+
+#: build/index.js:7
+msgid "Email me each vote"
+msgstr "Her oyu bana e-postayla gönder"
+
+#. translators: %s: email addresses
+#: build/index.js:8
+#, js-format
+msgid "A short email with the answer and the results so far, to %s. Change the address under Poll → Dashboard → Manage → Settings."
+msgstr "Cevabı ve şu ana kadarki sonuçları içeren kısa bir e-posta, %s adresine. Adresi Anket → Başlangıç → Yönet → Ayarlar altında değiştirin."
+
+#: build/index.js:8
+msgid "the site's admin email"
+msgstr "sitenin yönetici e-postası"
+
+#: build/index.js:8
+msgid "An email at 10, 100 or 1,000 votes, a weekly summary and the final results when the poll closes are available in Pro."
+msgstr "10, 100 veya 1.000 oyda bir e-posta, haftalık özet ve anket kapandığında nihai sonuçlar Pro'da mevcuttur."
+
+#: build/index.js:8
+msgid "Voter details"
+msgstr "Oy veren bilgileri"
+
+#: build/index.js:8
+msgid "Turn votes into leads: ask for the name and email, and add voters to Mailchimp."
+msgstr "Oyları potansiyel müşteriye dönüştürün: adı ve e-postayı isteyin, oy verenleri Mailchimp'e ekleyin."
+
+#: build/index.js:8
+msgid "Ask for the name"
+msgstr "Adı iste"
+
+#: build/index.js:8
+msgid "A Name field above the Vote button."
+msgstr "Oy ver düğmesinin üstünde bir Ad alanı."
+
+#: build/index.js:8
+msgid "Ask for the email"
+msgstr "E-postayı iste"
+
+#: build/index.js:8
+msgid "An Email field above the Vote button. Good for giveaways, follow-ups and growing your list."
+msgstr "Oy ver düğmesinin üstünde bir E-posta alanı. Çekilişler, takip ve listenizi büyütmek için iyi."
+
+#: build/index.js:8
+msgid "Name and email required"
+msgstr "Ad ve e-posta zorunlu"
+
+#: build/index.js:8
+msgid "Off: visitors may leave the name and email empty and still vote. Your own fields have their own Required box."
+msgstr "Kapalı: ziyaretçiler adı ve e-postayı boş bırakıp yine de oy verebilir. Kendi alanlarınızın kendi Zorunlu kutusu vardır."
+
+#: build/index.js:8
+msgid "Consent checkbox"
+msgstr "Onay kutusu (izin)"
+
+#: build/index.js:8
+msgid "A box visitors tick to agree, such as to get your newsletter. Leave empty for none. With a box, the details are kept only when it is ticked."
+msgstr "Ziyaretçilerin kabul etmek için işaretlediği bir kutu, örneğin bülteninizi almak için. Kutu istemiyorsanız boş bırakın. Kutu varsa bilgiler yalnızca işaretlendiğinde saklanır."
+
+#: build/index.js:8
+msgid "I agree to get emails from this site."
+msgstr "Bu siteden e-posta almayı kabul ediyorum."
+
+#: build/index.js:8
+msgid "Add to Mailchimp"
+msgstr "Mailchimp'e ekle"
+
+#: build/index.js:8
+msgid "The email (and name) goes to your Mailchimp audience a moment after the vote. Set the API key and audience once under Poll → Dashboard → Manage → Settings."
+msgstr "E-posta (ve ad) oydan kısa süre sonra Mailchimp hedef kitlenize gider. API anahtarını ve hedef kitleyi Anket → Başlangıç → Yönet → Ayarlar altında bir kez ayarlayın."
+
+#: build/index.js:8
+msgid "No Mailchimp audience is set up yet."
+msgstr "Henüz bir Mailchimp hedef kitlesi ayarlanmadı."
+
+#: build/index.js:8
+msgid "Set it up"
+msgstr "Ayarla"
+
+#: build/index.js:8
+msgid "The details are listed with each vote under Poll → Dashboard → Polls → Votes, and in the votes CSV. Mention them in your privacy policy."
+msgstr "Bilgiler her oyla birlikte Anket → Başlangıç → Anketler → Oylar altında ve oy CSV'sinde listelenir. Gizlilik politikanızda bunlardan bahsedin."
+
+#: build/index.js:8
+msgid "Sending the details to FluentCRM, Zapier or any app with a webhook is available in Pro."
+msgstr "Bilgileri FluentCRM, Zapier veya webhook'lu herhangi bir uygulamaya göndermek Pro'da mevcuttur."
+
+#: build/index.js:8
+msgid "Voting"
+msgstr "Oylama"
+
+#: build/index.js:8
+msgid "Only logged-in users"
+msgstr "Yalnızca giriş yapmış kullanıcılar"
+
+#: build/index.js:8
+msgid "Visitors who are not logged in see a link to log in. Each account votes once."
+msgstr "Giriş yapmamış ziyaretçiler giriş yapmak için bir bağlantı görür. Her hesap bir kez oy verir."
+
+#: build/index.js:8
+msgid "Each visitor votes once, checked by browser and by a scrambled form of the IP address. The address itself is never saved."
+msgstr "Her ziyaretçi bir kez oy verir; tarayıcı ve IP adresinin karıştırılmış bir biçimiyle kontrol edilir. Adresin kendisi asla kaydedilmez."
+
+#: build/index.js:8
+msgid "Each visitor votes"
+msgstr "Her ziyaretçi oy verir"
+
+#: build/index.js:8
+msgid "Daily lets the same person vote again every day, as in a contest. The day, hour and week follow the site's time zone."
+msgstr "Günlük, aynı kişinin bir yarışmadaki gibi her gün tekrar oy vermesine izin verir. Gün, saat ve hafta sitenin saat dilimine göredir."
+
+#: build/index.js:8
+msgid "Start over"
+msgstr "Baştan başla"
+
+#: build/index.js:8
+msgid "A fresh poll every day, week (from Monday) or month, such as \"Question of the week\": the results count from the start of the period and everyone votes again. Earlier votes are kept in the vote log and the votes CSV."
+msgstr "\"Haftanın sorusu\" gibi her gün, hafta (pazartesiden itibaren) veya ay yeni bir anket: sonuçlar dönemin başından sayılır ve herkes tekrar oy verir. Önceki oylar oy kaydında ve oy CSV'sinde kalır."
+
+#: build/index.js:8
+msgid "Allow changing the vote"
+msgstr "Oy değiştirmeye izin ver"
+
+#: build/index.js:8
+msgid "Voters see a \"Change your vote\" link under the results while the poll is open. Only when the vote is surely theirs: by account, or by the same browser."
+msgstr "Anket açıkken oy verenler sonuçların altında \"Oyunuzu değiştirin\" bağlantısını görür. Yalnızca oyun kesinlikle onlara ait olduğu durumlarda: hesapla veya aynı tarayıcıyla."
+
+#: build/index.js:8
+msgid "Only these roles vote"
+msgstr "Yalnızca bu roller oy verir"
+
+#: build/index.js:8
+msgid "None ticked: everyone can vote. Ticked: visitors log in, and only accounts with one of these roles vote."
+msgstr "Hiçbiri işaretli değil: herkes oy verebilir. İşaretli: ziyaretçiler giriş yapar ve yalnızca bu rollerden birine sahip hesaplar oy verir."
+
+#: build/index.js:8
+msgid "With roles ticked, visitors must log in to vote."
+msgstr "Roller işaretliyken ziyaretçilerin oy vermek için giriş yapması gerekir."
+
+#: build/index.js:8
+msgid "Visitors prove they are not a robot before the vote counts. Set the service and its keys once under Poll → Dashboard → Manage → Settings."
+msgstr "Ziyaretçiler, oy sayılmadan önce robot olmadıklarını kanıtlar. Hizmeti ve anahtarlarını Anket → Başlangıç → Yönet → Ayarlar altında bir kez ayarlayın."
+
+#: build/index.js:8
+msgid "No CAPTCHA service is set up yet, so votes are not checked."
+msgstr "Henüz bir CAPTCHA hizmeti ayarlanmadı, bu yüzden oylar kontrol edilmiyor."
+
+#: build/index.js:8
+msgid "Poll closed"
+msgstr "Anket kapalı"
+
+#: build/index.js:8
+msgid "No more votes. Visitors see the results unless they are set to Never."
+msgstr "Artık oy yok. Ziyaretçiler, Asla olarak ayarlanmadıkça sonuçları görür."
+
+#: build/index.js:8
+msgid "Start date"
+msgstr "Başlangıç tarihi"
+
+#: build/index.js:8
+msgid "The poll opens by itself at this time, in your site's time zone. Until then visitors see the question and when voting opens."
+msgstr "Anket bu saatte sitenizin saat diliminde kendiliğinden açılır. O zamana kadar ziyaretçiler soruyu ve oylamanın ne zaman açılacağını görür."
+
+#: build/index.js:8
+msgid "Open now"
+msgstr "Şimdi aç"
+
+#: build/index.js:8
+msgid "End date"
+msgstr "Bitiş tarihi"
+
+#: build/index.js:8
+msgid "The poll closes by itself at this time, in your site's time zone."
+msgstr "Anket bu saatte sitenizin saat diliminde kendiliğinden kapanır."
+
+#: build/index.js:8
+msgid "Set an end date"
+msgstr "Bitiş tarihi belirle"
+
+#: build/index.js:8
+msgid "The start date is after the end date, so the poll never opens."
+msgstr "Başlangıç tarihi bitiş tarihinden sonra, bu yüzden anket hiç açılmaz."
+
+#: build/index.js:8
+msgid "Countdown"
+msgstr "Geri sayım"
+
+#: build/index.js:8
+msgid "Shows the time left, like \"Voting opens in 2 days\" or \"Voting ends in 3 hours\", instead of the date."
+msgstr "Tarih yerine \"Oylama 2 gün içinde açılıyor\" veya \"Oylama 3 saat içinde bitiyor\" gibi kalan süreyi gösterir."
+
+#: build/index.js:8
+msgid "The end date has passed, the poll is closed."
+msgstr "Bitiş tarihi geçti, anket kapandı."
+
+#: build/index.js:8
+msgid "A vote limit that closes the poll by itself after a number of votes is available in Pro."
+msgstr "Belirli sayıda oydan sonra anketi kendiliğinden kapatan oy sınırı Pro'da mevcuttur."
+
+#: build/index.js:8
+msgid "Every single vote, to delete a fake one or add votes counted on paper, is under Poll → Dashboard → Polls → Votes."
+msgstr "Sahte bir oyu silmek veya kâğıtta sayılan oyları eklemek için her bir oy Anket → Başlangıç → Anketler → Oylar altındadır."
+
+#: build/index.js:8
+msgid "Live results & sharing"
+msgstr "Canlı sonuçlar ve paylaşım"
+
+#: build/index.js:8
+msgid "Results that update by themselves, a share link, a QR code and a full-screen presentation for events and classes are available in Pro."
+msgstr "Kendiliğinden güncellenen sonuçlar, paylaşım bağlantısı, QR kodu ve etkinlikler ve dersler için tam ekran sunum Pro'da mevcuttur."
+
+#: build/index.js:8
+msgid "Who sees the results"
+msgstr "Sonuçları kimler görür"
+
+#: build/index.js:8
+msgid "Showing the results only after a number of votes, or only to the user roles you choose, is available in Pro."
+msgstr "Sonuçları yalnızca belirli sayıda oydan sonra veya yalnızca seçtiğiniz kullanıcı rollerine göstermek Pro'da mevcuttur."
+
+#: build/index.js:8
+msgid "Colors"
+msgstr "Renkler"
+
+#: build/index.js:8
+msgid "Background"
+msgstr "Arka plan"
+
+#: build/index.js:8
+msgid "Text"
+msgstr "Metin"
+
+#: build/index.js:8
+msgid "Accent"
+msgstr "Vurgu"
+
+#: build/index.js:8
+msgid "Bar background"
+msgstr "Çubuk arka planı"
+
+#: build/index.js:8
+msgid "Border"
+msgstr "Kenarlık"
+
+#: build/index.js:8
+msgid "Button"
+msgstr "Düğme"
+
+#: build/index.js:8
+msgid "Accent colors the bars, the chosen answer and the Vote button. Button colors win over the accent. Without either the button follows your theme. Font size and corner radius are in the Typography and Border panels. The toolbar's chart button previews the results."
+msgstr "Vurgu rengi çubukları, seçilen cevabı ve Oy ver düğmesini renklendirir. Düğme renkleri vurgunun önüne geçer. İkisi de yoksa düğme temanızı izler. Yazı boyutu ve köşe yarıçapı Tipografi ve Kenarlık panellerindedir. Araç çubuğundaki grafik düğmesi sonuçların önizlemesini gösterir."
+
+#: build/index.js:8
+msgid "Result bars"
+msgstr "Sonuç çubukları"
+
+#: build/index.js:8
+msgid "Animate the bars"
+msgstr "Çubukları canlandır"
+
+#: build/index.js:8
+msgid "The bars grow when the results appear. Visitors who prefer less motion see them without it."
+msgstr "Sonuçlar göründüğünde çubuklar büyür. Daha az hareket tercih eden ziyaretçiler onları animasyonsuz görür."
+
+#: build/index.js:8
+msgid "Results chart"
+msgstr "Sonuç grafiği"
+
+#: build/index.js:8
+msgid "Showing the results as columns, a pie or a donut, each answer in its own color, is available in Pro."
+msgstr "Sonuçları her cevap kendi renginde olacak şekilde sütun, pasta veya halka olarak göstermek Pro'da mevcuttur."
+
+#: build/index.js:8
+msgid "Publish the poll first, the shortcode shows only published polls."
+msgstr "Önce anketi yayımlayın, kısa kod yalnızca yayımlanmış anketleri gösterir."
+
+#: build/index.js:8
+msgid "Paste it in the Classic Editor, a widget, or a page builder: the Shortcode widget in Elementor, a Code module in Divi, an HTML module in Beaver Builder, a Text Block in WPBakery, or the Shortcode element in Bricks and Oxygen."
+msgstr "Klasik Düzenleyici'ye, bir bileşene veya bir sayfa oluşturucuya yapıştırın: Elementor'da Shortcode bileşeni, Divi'de bir Code modülü, Beaver Builder'da bir HTML modülü, WPBakery'de bir Text Block veya Bricks ve Oxygen'de Shortcode öğesi."
+
+#: build/index.js:8
+#: build/view.js:1
+#, js-format
+msgid "%1$d%%"
+msgstr "%%%1$d"
+
+#: build/index.js:8
+#: build/index.js:10
+#: build/view.js:1
+#: build/view.js:9
+#, js-format
+msgid "%s vote"
+msgid_plural "%s votes"
+msgstr[0] "%s oy"
+msgstr[1] "%s oy"
+
+#. translators: %1$d: a share of the votes, like 40
+#: build/index.js:9
+msgid "Sample results, this poll has no votes yet."
+msgstr "Örnek sonuçlar, bu anketin henüz oyu yok."
+
+#. translators: 1: the average rating, like 4.2, 2: the highest rating, like 5
+#: build/index.js:10
+#: build/view.js:3
+#, js-format
+msgid "%1$s out of %2$s"
+msgstr "%2$s üzerinden %1$s"
+
+#: build/index.js:10
+#: build/view.js:9
+#, js-format
+msgid "%s voter"
+msgid_plural "%s voters"
+msgstr[0] "%s oy veren"
+msgstr[1] "%s oy veren"
+
+#: build/index.js:11
+msgid "This link cannot be used here."
+msgstr "Bu bağlantı burada kullanılamaz."
+
+#: build/index.js:11
+msgid "Apply"
+msgstr "Uygula"
+
+#: build/index.js:11
+msgid "Change video or sound"
+msgstr "Videoyu veya sesi değiştir"
+
+#: build/index.js:11
+msgid "Add video or sound"
+msgstr "Video veya ses ekle"
+
+#: build/index.js:11
+msgid "Video or sound"
+msgstr "Video veya ses"
+
+#: build/index.js:11
+msgid "Media Library"
+msgstr "Ortam kütüphanesi"
+
+#: build/index.js:11
+msgid "Or paste a link"
+msgstr "Ya da bir bağlantı yapıştırın"
+
+#: build/index.js:11
+msgid "YouTube, Vimeo, or an MP4 or MP3 file. YouTube and Vimeo load only when the visitor clicks play."
+msgstr "YouTube, Vimeo ya da bir MP4 veya MP3 dosyası. YouTube ve Vimeo yalnızca ziyaretçi oynat'a tıkladığında yüklenir."
+
+#: build/index.js:11
+msgid "Change link"
+msgstr "Bağlantıyı değiştir"
+
+#: build/index.js:11
+msgid "Add link"
+msgstr "Bağlantı ekle"
+
+#: build/index.js:11
+msgid "Link"
+msgstr "Bağlantı"
+
+#: build/index.js:11
+msgid "A page about this answer"
+msgstr "Bu cevapla ilgili bir sayfa"
+
+#: build/index.js:11
+msgid "A small link icon beside the answer opens it in a new tab, such as the product or the person."
+msgstr "Cevabın yanındaki küçük bir bağlantı simgesi onu yeni sekmede açar; ürün veya kişi gibi."
+
+#: build/index.js:11
+msgid "Bar color"
+msgstr "Çubuk rengi"
+
+#: build/index.js:11
+msgid "The color of this answer in the results, such as a team or brand color. Empty: the accent color."
+msgstr "Bu cevabın sonuçlardaki rengi; bir takım veya marka rengi gibi. Boş: vurgu rengi."
+
+#: build/index.js:11
+msgid "Write your question and at least two answers, right here in the block."
+msgstr "Sorunuzu ve en az iki cevabı doğrudan burada, blokta yazın."
+
+#: build/index.js:11
+msgid "Give the poll a title, then click Publish."
+msgstr "Ankete bir başlık verin, sonra Yayımla'ya tıklayın."
+
+#: build/index.js:11
+msgid "Copy its shortcode from the Shortcode panel in the sidebar and paste it in your page: the Classic Editor, an Elementor Shortcode widget or any page builder."
+msgstr "Kısa kodunu kenar çubuğundaki Kısa kod panelinden kopyalayıp sayfanıza yapıştırın: Klasik Düzenleyici, Elementor Shortcode bileşeni veya herhangi bir sayfa oluşturucu."
+
+#: build/index.js:11
+msgid "Choose when the results show, and the colors, in the sidebar on the right."
+msgstr "Sonuçların ne zaman görüneceğini ve renkleri sağdaki kenar çubuğundan seçin."
+
+#: build/index.js:11
+msgid "Click Publish: the poll shows on the page."
+msgstr "Yayımla'ya tıklayın: anket sayfada görünür."
+
+#: build/index.js:11
+msgid "Yes / No poll"
+msgstr "Evet / Hayır anketi"
+
+#: build/index.js:11
+msgid "A quick question with a Yes and a No."
+msgstr "Bir Evet ve bir Hayır ile hızlı bir soru."
+
+#: build/index.js:11
+msgid "yes"
+msgstr "evet"
+
+#: build/index.js:11
+msgid "no"
+msgstr "hayır"
+
+#: build/index.js:11
+msgid "feedback"
+msgstr "geri bildirim"
+
+#: build/index.js:11
+msgid "helpful"
+msgstr "faydalı"
+
+#: build/index.js:11
+msgid "Was this article helpful?"
+msgstr "Bu yazı faydalı oldu mu?"
+
+#: build/index.js:11
+msgid "No"
+msgstr "Hayır"
+
+#: build/index.js:11
+msgid "Rating poll"
+msgstr "Puanlama anketi"
+
+#: build/index.js:11
+msgid "Visitors rate from 1 to 5 stars."
+msgstr "Ziyaretçiler 1'den 5'e kadar yıldız verir."
+
+#: build/index.js:11
+msgid "rating"
+msgstr "puanlama"
+
+#: build/index.js:11
+msgid "stars"
+msgstr "yıldızlar"
+
+#: build/index.js:11
+msgid "score"
+msgstr "puan"
+
+#: build/index.js:11
+msgid "review"
+msgstr "inceleme"
+
+#: build/index.js:11
+msgid "How would you rate this?"
+msgstr "Bunu nasıl değerlendirirsiniz?"
+
+#: build/index.js:11
+msgid "Poor"
+msgstr "Zayıf"
+
+#: build/index.js:11
+msgid "Reactions poll"
+msgstr "Tepki anketi"
+
+#: build/index.js:11
+msgid "Visitors react with an emoji."
+msgstr "Ziyaretçiler bir emojiyle tepki verir."
+
+#: build/index.js:11
+msgid "reaction"
+msgstr "tepki"
+
+#: build/index.js:11
+msgid "emoji"
+msgstr "emoji"
+
+#: build/index.js:11
+msgid "like"
+msgstr "beğeni"
+
+#: build/index.js:11
+msgid "mood"
+msgstr "ruh hali"
+
+#: build/index.js:11
+msgid "What do you think?"
+msgstr "Ne düşünüyorsunuz?"
+
+#: build/index.js:11
+msgid "Love"
+msgstr "Bayıldım"
+
+#: build/index.js:11
+msgid "Funny"
+msgstr "Komik"
+
+#: build/index.js:11
+msgid "Surprised"
+msgstr "Şaşırdım"
+
+#: build/index.js:11
+msgid "Multiple choice poll"
+msgstr "Çoktan seçmeli anket"
+
+#: build/index.js:11
+msgid "Visitors tick every answer that fits."
+msgstr "Ziyaretçiler uyan her cevabı işaretler."
+
+#: build/index.js:11
+msgid "checkbox"
+msgstr "onay kutusu"
+
+#: build/index.js:11
+msgid "multiple"
+msgstr "çoklu"
+
+#: build/index.js:11
+msgid "survey"
+msgstr "anket"
+
+#: build/index.js:11
+msgid "Which of these do you use?"
+msgstr "Bunlardan hangilerini kullanıyorsunuz?"
+
+#: build/index.js:11
+msgid "Your poll is ready. Give it a title and click Publish, then copy its shortcode from the Shortcode panel in the sidebar."
+msgstr "Anketiniz hazır. Bir başlık verip Yayımla'ya tıklayın, ardından kısa kodunu kenar çubuğundaki Kısa kod panelinden kopyalayın."
+
+#: build/index.js:11
+msgid "Your poll is ready. Choose when the results show in the sidebar, then click Publish."
+msgstr "Anketiniz hazır. Sonuçların ne zaman görüneceğini kenar çubuğundan seçin, sonra Yayımla'ya tıklayın."
+
+#: build/index.js:13
+msgid "Add answer"
+msgstr "Cevap ekle"
+
+#: build/index.js:13
+msgid "Preview results"
+msgstr "Sonuçları önizle"
+
+#: build/index.js:13
+msgid "Ask a question…"
+msgstr "Bir soru sorun…"
+
+#: build/index.js:13
+#: build/view.js:2
+msgid "Write your answer"
+msgstr "Cevabınızı yazın"
+
+#: build/index.js:13
+msgid "Visitors vote with one click. Change the type under Answers in the sidebar."
+msgstr "Ziyaretçiler tek tıkla oy verir. Türü kenar çubuğundaki Cevaplar altında değiştirin."
+
+#: build/index.js:13
+msgid "YouTube video"
+msgstr "YouTube videosu"
+
+#: build/index.js:13
+msgid "Vimeo video"
+msgstr "Vimeo videosu"
+
+#: build/index.js:13
+msgid "Replace image"
+msgstr "Görseli değiştir"
+
+#: build/index.js:13
+msgid "Add image"
+msgstr "Görsel ekle"
+
+#: build/index.js:13
+msgid "Remove image"
+msgstr "Görseli kaldır"
+
+#: build/index.js:13
+msgid "Move up"
+msgstr "Yukarı taşı"
+
+#: build/index.js:13
+msgid "Move down"
+msgstr "Aşağı taşı"
+
+#: build/index.js:13
+msgid "Remove answer"
+msgstr "Cevabı kaldır"
+
+#: build/index.js:13
+msgid "Write at least two answers, the poll shows on the page only then."
+msgstr "En az iki cevap yazın, anket ancak o zaman sayfada görünür."
+
+#: build/poll-list/index.js:1
+msgid "Newest"
+msgstr "En yeni"
+
+#: build/poll-list/index.js:1
+msgid "Random"
+msgstr "Rastgele"
+
+#: build/poll-list/index.js:1
+msgid "The newest polls, one under the other."
+msgstr "En yeni anketler, alt alta."
+
+#: build/poll-list/index.js:1
+msgid "Only the newest poll. Publish a new one and it takes its place."
+msgstr "Yalnızca en yeni anket. Yenisini yayımlayın, yerini o alır."
+
+#: build/poll-list/index.js:1
+msgid "Each visitor gets one of the newest polls at random, also on a cached page."
+msgstr "Her ziyaretçi, önbelleğe alınmış bir sayfada da en yeni anketlerden birini rastgele alır."
+
+#: build/poll-list/index.js:1
+msgid "Poll List"
+msgstr "Anket listesi"
+
+#: build/poll-list/index.js:1
+msgid "No published polls yet. Make one under Poll → All Polls; this block shows them here."
+msgstr "Henüz yayımlanmış anket yok. Anket → Tüm anketler altında bir tane oluşturun; bu blok onları burada gösterir."
+
+#: build/poll-list/index.js:1
+msgid "Show"
+msgstr "Göster"
+
+#: build/poll-list/index.js:1
+msgid "Pick from the newest"
+msgstr "En yenilerden seç"
+
+#: build/poll-list/index.js:1
+msgid "Number of polls"
+msgstr "Anket sayısı"
+
+#: build/poll-list/index.js:1
+msgid "Hide closed polls"
+msgstr "Kapalı anketleri gizle"
+
+#: build/poll-list/index.js:1
+msgid "Show poll titles"
+msgstr "Anket başlıklarını göster"
+
+#: build/poll-list/index.js:1
+msgid "The title each poll has under All Polls, above it."
+msgstr "Her anketin Tüm anketler altındaki başlığı, anketin üstünde."
+
+#: build/poll-list/index.js:1
+msgid "Only polls made under Poll → All Polls show here, not polls inside pages and posts."
+msgstr "Burada yalnızca Anket → Tüm anketler altında oluşturulan anketler görünür, sayfa ve yazıların içindeki anketler görünmez."
+
+#. translators: %1$d: a share of the votes, like 40
+#: build/view.js:2
+msgid "Protected by reCAPTCHA."
+msgstr "reCAPTCHA ile korunuyor."
+
+#: build/view.js:2
+msgid "The anti-robot check could not be loaded. Please reload the page."
+msgstr "Robot karşıtı kontrol yüklenemedi. Sayfayı yeniden yükleyin."
+
+#: build/view.js:2
+msgid "Your answer"
+msgstr "Cevabınız"
+
+#: build/view.js:2
+msgid "Change your vote"
+msgstr "Oyunuzu değiştirin"
+
+#: build/view.js:2
+msgid "Please fill in the fields above the button."
+msgstr "Düğmenin üstündeki alanları doldurun."
+
+#: build/view.js:2
+msgid "Share this poll:"
+msgstr "Bu anketi paylaşın:"
+
+#: build/view.js:2
+msgid "Copy link"
+msgstr "Bağlantıyı kopyala"
+
+#: build/view.js:3
+msgid "No ratings yet."
+msgstr "Henüz puan yok."
+
+#. translators: %s: how long until the poll opens, like "in 3 hours"
+#: build/view.js:4
+#, js-format
+msgid "Voting opens %s."
+msgstr "Oylama %s açılıyor."
+
+#. translators: %s: how long until the poll closes, like "in 3 hours"
+#: build/view.js:5
+#, js-format
+msgid "Voting ends %s."
+msgstr "Oylama %s bitiyor."
+
+#: build/view.js:6
+msgid "The poll could not be loaded. Please reload the page."
+msgstr "Anket yüklenemedi. Sayfayı yeniden yükleyin."
+
+#: build/view.js:8
+msgid "Your vote"
+msgstr "Oyunuz"
+
+#. translators: %s: the date and time the results are shown
+#: build/view.js:9
+#, js-format
+msgid "The results will be shown on %s."
+msgstr "Sonuçlar %s tarihinde gösterilecek."
+
+#: build/view.js:9
+msgid "The results will be shown when the poll closes."
+msgstr "Sonuçlar anket kapandığında gösterilecek."
+
+#: build/view.js:10
+msgid "Your vote could not be saved. Please try again."
+msgstr "Oyunuz kaydedilemedi. Tekrar deneyin."
+
+#: build/block.json
+msgctxt "block title"
+msgid "Poll"
+msgstr "Anket"
+
+#: build/block.json
+msgctxt "block description"
+msgid "Ask a question and let visitors vote. Votes are saved on your own site."
+msgstr "Bir soru sorun ve ziyaretçilerin oy vermesine izin verin. Oylar kendi sitenizde kaydedilir."
+
+#: build/block.json
+#: build/poll-list/block.json
+msgctxt "block keyword"
+msgid "poll"
+msgstr "anket"
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "vote"
+msgstr "oy"
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "voting"
+msgstr "oylama"
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "survey"
+msgstr "sormaca"
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "question"
+msgstr "soru"
+
+#: build/block.json
+msgctxt "block style label"
+msgid "Default"
+msgstr "Varsayılan"
+
+#: build/block.json
+msgctxt "block style label"
+msgid "Card"
+msgstr "Kart"
+
+#: build/block.json
+msgctxt "block style label"
+msgid "Minimal"
+msgstr "Minimal"
+
+#: build/block.json
+msgctxt "block style label"
+msgid "Pill"
+msgstr "Hap"
+
+#: build/poll-list/block.json
+msgctxt "block title"
+msgid "Poll List"
+msgstr "Anket listesi"
+
+#: build/poll-list/block.json
+msgctxt "block description"
+msgid "Show the polls made under Poll → All Polls: a list of them, the newest one, or a random one."
+msgstr "Anket → Tüm anketler altında oluşturulan anketleri gösterin: bir liste, en yenisi veya rastgele biri."
+
+#: build/poll-list/block.json
+msgctxt "block keyword"
+msgid "polls"
+msgstr "anketler"
+
+#: build/poll-list/block.json
+msgctxt "block keyword"
+msgid "archive"
+msgstr "arşiv"
+
+#: build/poll-list/block.json
+msgctxt "block keyword"
+msgid "random poll"
+msgstr "rastgele anket"
+
+#: build/poll-list/block.json
+msgctxt "block keyword"
+msgid "latest poll"
+msgstr "son anket"

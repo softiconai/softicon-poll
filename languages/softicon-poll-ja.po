@@ -1,0 +1,3472 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: SoftIcon Poll\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: SoftIcon\n"
+"Language-Team: SoftIcon\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-11T13:41:56+00:00\n"
+"PO-Revision-Date: 2026-12-11 12:00+0000\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Domain: softicon-poll\n"
+
+#. Plugin Name of the plugin
+#: softicon-poll.php
+msgid "SoftIcon Poll – Poll & Survey Block"
+msgstr "SoftIcon Poll – 投票・アンケートブロック"
+
+#. Description of the plugin
+#: softicon-poll.php
+msgid "A poll block for the block editor. Votes are saved on your own site, no account or outside service needed."
+msgstr "ブロックエディター用の投票ブロック。票は自分のサイトに保存され、アカウントや外部サービスは不要です。"
+
+#. Author of the plugin
+#: softicon-poll.php
+msgid "softiconai"
+msgstr "softiconai"
+
+#. Author URI of the plugin
+#: softicon-poll.php
+msgid "https://profiles.wordpress.org/softiconai/"
+msgstr "https://profiles.wordpress.org/softiconai/"
+
+#. translators: %d: how many answers a visitor may pick
+#: build/render.php:106
+#: build/index.js:12
+#, php-format,js-format
+msgid "Choose up to %d answer."
+msgid_plural "Choose up to %d answers."
+msgstr[0] "最大 %d 個の回答を選んでください。"
+
+#: build/render.php:107
+#: build/index.js:12
+msgid "Choose one or more answers."
+msgstr "1つ以上の回答を選んでください。"
+
+#. translators: %s: the date and time the poll opens
+#: build/render.php:113
+#: build/view.js:8
+#, php-format,js-format
+msgid "Voting opens on %s."
+msgstr "投票は %s に始まります。"
+
+#: build/render.php:115
+#: includes/class-rest.php:336
+#: build/view.js:8
+msgid "This poll is closed."
+msgstr "この投票は終了しました。"
+
+#. translators: %s: the date and time the poll closes
+#: build/render.php:118
+#: build/view.js:5
+#, php-format,js-format
+msgid "Voting ends on %s."
+msgstr "投票は %s に終了します。"
+
+#. translators: %d: the answer's position, like 1
+#. translators: %d: the answer's number in the poll
+#: build/render.php:148
+#: includes/class-export.php:180
+#: build/index.js:5
+#: build/index.js:7
+#: build/index.js:13
+#, php-format,js-format
+msgid "Answer %d"
+msgstr "回答 %d"
+
+#. translators: %s: the answer's text
+#: build/render.php:167
+#, php-format
+msgid "More about %s (opens in a new tab)"
+msgstr "%s の詳細（新しいタブで開きます）"
+
+#: build/render.php:186
+#: includes/class-contacts.php:480
+#: includes/class-dashboard.php:179
+#: includes/class-duplicate.php:91
+#: includes/class-shortcode.php:35
+#: build/dashboard.js:1
+msgid "Poll"
+msgstr "投票"
+
+#: build/render.php:203
+#: includes/class-contacts.php:484
+#: includes/class-export.php:205
+msgid "Name"
+msgstr "名前"
+
+#: build/render.php:206
+#: includes/class-contacts.php:488
+#: includes/class-export.php:206
+#: build/dashboard.js:18
+#: build/dashboard.js:21
+#: build/view.js:2
+msgid "Email"
+msgstr "メール"
+
+#: build/render.php:219
+msgid "Choose…"
+msgstr "選択…"
+
+#: build/render.php:238
+#: build/index.js:7
+#: build/index.js:13
+msgid "Vote"
+msgstr "投票する"
+
+#: build/render.php:240
+msgid "View results"
+msgstr "結果を見る"
+
+#: build/render.php:259
+msgid "Back to vote"
+msgstr "投票に戻る"
+
+#: build/render.php:267
+msgid "Please turn on JavaScript to vote."
+msgstr "投票するには JavaScript を有効にしてください。"
+
+#: includes/class-black-friday.php:36
+#: includes/class-contacts.php:446
+#: includes/class-contacts.php:454
+#: includes/class-dashboard.php:178
+#: includes/class-dashboard.php:187
+#: includes/class-dashboard.php:552
+msgid "SoftIcon Poll"
+msgstr "SoftIcon Poll"
+
+#: includes/class-black-friday.php:40
+#: includes/class-dashboard.php:272
+msgid "Analytics"
+msgstr "アナリティクス"
+
+#: includes/class-black-friday.php:40
+msgid "Live results"
+msgstr "ライブ結果"
+
+#: includes/class-black-friday.php:40
+msgid "QR code voting"
+msgstr "QR コードで投票"
+
+#: includes/class-black-friday.php:40
+msgid "Presentation mode"
+msgstr "プレゼンテーションモード"
+
+#. translators: %s: the discount, e.g. 40%
+#: includes/class-black-friday.php:52
+#, php-format
+msgid "Black Friday: Save %s!"
+msgstr "ブラックフライデー: %s お得！"
+
+#. translators: 1: plugin name, 2: the discount, e.g. 40%
+#: includes/class-black-friday.php:92
+#, php-format
+msgid "%1$s's Biggest Black Friday Sale is Live – %2$s OFF!"
+msgstr "%1$s 史上最大のブラックフライデーセール開催中 – %2$s OFF！"
+
+#. translators: 1: plugin name, 2: the discount, 3: the coupon code
+#: includes/class-black-friday.php:96
+#, php-format
+msgid "The biggest deal of the year: get %1$s Pro at %2$s off until 5 December with code %3$s, and unlock every Pro feature at the lowest price of the year."
+msgstr "今年いちばんのお得なチャンス: 12月5日までコード %3$s で %1$s Pro が %2$s オフ。今年最安値ですべての Pro 機能を利用できます。"
+
+#: includes/class-black-friday.php:98
+msgid "Unlock PRO Features →"
+msgstr "PRO 機能を利用する →"
+
+#: includes/class-black-friday.php:101
+msgid "Pro features"
+msgstr "Pro 機能"
+
+#: includes/class-black-friday.php:103
+msgid "And much more →"
+msgstr "ほかにも多数 →"
+
+#: includes/class-black-friday.php:105
+msgid "Dismiss"
+msgstr "閉じる"
+
+#: includes/class-block.php:238
+#: includes/class-export.php:198
+#: build/index.js:2
+msgid "Written answer"
+msgstr "記述回答"
+
+#: includes/class-captcha.php:74
+#: build/view.js:2
+msgid "Please confirm that you are not a robot, then vote again."
+msgstr "ロボットではないことを確認してから、もう一度投票してください。"
+
+#: includes/class-contacts.php:137
+msgid "Please enter a valid email address."
+msgstr "有効なメールアドレスを入力してください。"
+
+#: includes/class-contacts.php:145
+msgid "Please enter your name and email to vote."
+msgstr "投票するには名前とメールアドレスを入力してください。"
+
+#: includes/class-contacts.php:145
+msgid "Please enter your email to vote."
+msgstr "投票するにはメールアドレスを入力してください。"
+
+#: includes/class-contacts.php:145
+msgid "Please enter your name to vote."
+msgstr "投票するには名前を入力してください。"
+
+#: includes/class-contacts.php:150
+msgid "Please tick the box to agree before you vote."
+msgstr "投票する前に、同意のチェックボックスにチェックを入れてください。"
+
+#: includes/class-contacts.php:173
+#: build/index.js:11
+msgid "Yes"
+msgstr "はい"
+
+#. translators: %s: the field's label, like City
+#: includes/class-contacts.php:176
+#, php-format
+msgid "Please check the field \"%s\"."
+msgstr "「%s」の欄を確認してください。"
+
+#. translators: %s: the field's label, like City
+#: includes/class-contacts.php:184
+#, php-format
+msgid "Please fill in \"%s\" to vote."
+msgstr "投票するには「%s」を入力してください。"
+
+#: includes/class-contacts.php:314
+msgid "This does not look like a Mailchimp API key. It ends with the data center, such as -us21."
+msgstr "Mailchimp の API キーではないようです。API キーは -us21 のようなデータセンターで終わります。"
+
+#. translators: %s: Mailchimp's own error message
+#: includes/class-contacts.php:336
+#, php-format
+msgid "Mailchimp said: %s"
+msgstr "Mailchimp からの応答: %s"
+
+#: includes/class-contacts.php:422
+msgid "Please enter your Mailchimp API key."
+msgstr "Mailchimp の API キーを入力してください。"
+
+#: includes/class-contacts.php:475
+#: includes/class-dashboard.php:239
+#: includes/class-shortcode.php:34
+#: includes/class-shortcode.php:36
+#: build/poll-list/index.js:1
+msgid "Polls"
+msgstr "投票一覧"
+
+#: includes/class-contacts.php:492
+#: build/index.js:3
+msgid "Date"
+msgstr "日付"
+
+#: includes/class-dashboard.php:158
+msgid "What's new in SoftIcon Poll 1.4"
+msgstr "SoftIcon Poll 1.4 の新機能"
+
+#: includes/class-dashboard.php:158
+msgid "Need more than a list of answers?"
+msgstr "回答の一覧だけでは物足りませんか？"
+
+#: includes/class-dashboard.php:159
+#: build/dashboard.js:19
+msgid "Move from WP-Polls, YOP Poll or Democracy Poll"
+msgstr "WP-Polls、YOP Poll、Democracy Poll からの移行"
+
+#: includes/class-dashboard.php:159
+msgid "Years of votes in an old poll plugin?"
+msgstr "古い投票プラグインに何年分もの票がありますか？"
+
+#: includes/class-dashboard.php:160
+msgid "A question of the week, on autopilot"
+msgstr "今週の質問を自動で"
+
+#: includes/class-dashboard.php:160
+msgid "A new poll by hand every week?"
+msgstr "毎週、手作業で新しい投票を作っていますか？"
+
+#: includes/class-dashboard.php:161
+msgid "Find out why people voted (Pro)"
+msgstr "投票の理由を知る（Pro）"
+
+#: includes/class-dashboard.php:161
+msgid "Votes, but no idea why?"
+msgstr "票はあるのに理由がわからない？"
+
+#: includes/class-dashboard.php:162
+msgid "Leads, a vote log and scheduled polls"
+msgstr "リード獲得、投票ログ、予約投票"
+
+#: includes/class-dashboard.php:162
+msgid "Getting votes, but nothing more?"
+msgstr "票は集まるのに、それだけですか？"
+
+#: includes/class-dashboard.php:163
+#: build/dashboard.js:22
+msgid "Turn votes into leads with Mailchimp"
+msgstr "Mailchimp で票をリードに変える"
+
+#: includes/class-dashboard.php:163
+msgid "Voters vote, then leave?"
+msgstr "投票してすぐ帰ってしまう？"
+
+#: includes/class-dashboard.php:164
+#: build/dashboard.js:12
+msgid "Delete fake votes with the vote log"
+msgstr "投票ログで不正な票を削除"
+
+#: includes/class-dashboard.php:164
+msgid "A fake or test vote in your results?"
+msgstr "結果に不正票やテスト票が入っていませんか？"
+
+#: includes/class-dashboard.php:165
+#: build/dashboard.js:21
+msgid "Schedule polls and get votes by email"
+msgstr "投票を予約して、票をメールで受け取る"
+
+#: includes/class-dashboard.php:165
+msgid "Opening and checking polls by hand?"
+msgstr "投票を手作業で開いて確認していますか？"
+
+#: includes/class-dashboard.php:166
+msgid "SoftIcon Poll in 30 seconds"
+msgstr "30秒でわかる SoftIcon Poll"
+
+#: includes/class-dashboard.php:166
+msgid "New to SoftIcon Poll?"
+msgstr "SoftIcon Poll は初めてですか？"
+
+#: includes/class-dashboard.php:167
+msgid "Members-only polls: only logged-in users can vote"
+msgstr "メンバー限定の投票: ログインしたユーザーだけが投票"
+
+#: includes/class-dashboard.php:167
+msgid "Only your members should vote?"
+msgstr "メンバーだけに投票してほしいですか？"
+
+#: includes/class-dashboard.php:187
+#: includes/class-dashboard.php:199
+msgid "Dashboard"
+msgstr "ダッシュボード"
+
+#: includes/class-dashboard.php:201
+#: includes/class-dashboard.php:250
+msgid "Free vs Pro"
+msgstr "無料版と Pro 版の比較"
+
+#: includes/class-dashboard.php:208
+#: build/dashboard.js:3
+msgid "Video tutorials"
+msgstr "動画チュートリアル"
+
+#: includes/class-dashboard.php:238
+msgid "Welcome"
+msgstr "ようこそ"
+
+#: includes/class-dashboard.php:249
+#: build/dashboard.js:33
+msgid "Pricing"
+msgstr "料金"
+
+#: includes/class-dashboard.php:252
+#: build/index.js:7
+msgid "Help"
+msgstr "ヘルプ"
+
+#: includes/class-dashboard.php:270
+msgid "Manage"
+msgstr "管理"
+
+#: includes/class-dashboard.php:272
+msgid "Votes over time, by period"
+msgstr "期間ごとの票の推移"
+
+#: includes/class-dashboard.php:273
+msgid "Settings"
+msgstr "設定"
+
+#: includes/class-dashboard.php:273
+msgid "CAPTCHA, email and Mailchimp"
+msgstr "CAPTCHA、メール、Mailchimp"
+
+#: includes/class-dashboard.php:354
+#: includes/class-dashboard.php:448
+#: includes/class-export.php:46
+msgid "(no title)"
+msgstr "(タイトルなし)"
+
+#: includes/class-dashboard.php:552
+msgid "SoftIcon Poll Pro"
+msgstr "SoftIcon Poll Pro"
+
+#: includes/class-dashboard.php:556
+msgid "The Poll dashboard needs JavaScript."
+msgstr "投票ダッシュボードには JavaScript が必要です。"
+
+#: includes/class-duplicate.php:41
+#: build/dashboard.js:15
+msgid "Duplicate"
+msgstr "複製"
+
+#: includes/class-duplicate.php:78
+msgid "You cannot duplicate this poll."
+msgstr "この投票は複製できません。"
+
+#: includes/class-duplicate.php:82
+#: includes/class-rest.php:156
+#: includes/class-vote-log.php:149
+msgid "This poll could not be found."
+msgstr "この投票が見つかりません。"
+
+#. translators: %s: the name of the poll that was copied
+#: includes/class-duplicate.php:106
+#, php-format
+msgid "%s (copy)"
+msgstr "%s（コピー）"
+
+#: includes/class-export.php:140
+msgid "Sorry, you are not allowed to export polls."
+msgstr "投票をエクスポートする権限がありません。"
+
+#: includes/class-export.php:155
+msgid "This poll was not found."
+msgstr "この投票が見つかりませんでした。"
+
+#: includes/class-export.php:193
+#: includes/class-notify.php:81
+#: includes/class-vote-log.php:105
+msgid "(removed answer)"
+msgstr "（削除された回答）"
+
+#: includes/class-export.php:196
+msgid "Date and time"
+msgstr "日時"
+
+#: includes/class-export.php:196
+#: build/index.js:3
+#: build/index.js:7
+msgid "Answers"
+msgstr "回答"
+
+#: includes/class-export.php:212
+msgid "Account"
+msgstr "アカウント"
+
+#: includes/class-export.php:242
+#: build/dashboard.js:9
+msgid "Added by hand"
+msgstr "手動で追加"
+
+#: includes/class-export.php:291
+#: includes/class-export.php:322
+#: build/dashboard.js:18
+#: build/index.js:13
+msgid "Question"
+msgstr "質問"
+
+#: includes/class-export.php:292
+#: build/dashboard.js:34
+msgid "Period"
+msgstr "期間"
+
+#: includes/class-export.php:294
+#: build/dashboard.js:11
+#: build/dashboard.js:12
+#: build/index.js:7
+msgid "Answer"
+msgstr "回答"
+
+#: includes/class-export.php:294
+#: build/dashboard.js:11
+#: build/dashboard.js:15
+#: build/dashboard.js:34
+#: build/index.js:2
+#: build/index.js:8
+msgid "Votes"
+msgstr "票数"
+
+#: includes/class-export.php:294
+msgid "Percent of voters"
+msgstr "投票者の割合"
+
+#: includes/class-export.php:302
+msgid "(removed answers)"
+msgstr "（削除された回答）"
+
+#: includes/class-export.php:305
+#: includes/class-export.php:322
+#: build/dashboard.js:18
+#: build/dashboard.js:34
+msgid "Voters"
+msgstr "投票者"
+
+#: includes/class-export.php:322
+#: build/dashboard.js:18
+msgid "Where"
+msgstr "場所"
+
+#: includes/class-export.php:322
+#: build/index.js:4
+msgid "Type"
+msgstr "種類"
+
+#: includes/class-export.php:322
+#: build/dashboard.js:18
+msgid "Status"
+msgstr "状態"
+
+#: includes/class-export.php:322
+msgid "First vote"
+msgstr "最初の票"
+
+#: includes/class-export.php:322
+msgid "Last vote"
+msgstr "最後の票"
+
+#: includes/class-export.php:322
+#: includes/class-shortcode.php:107
+#: includes/class-shortcode.php:112
+#: build/dashboard.js:3
+#: build/dashboard.js:18
+#: build/index.js:8
+msgid "Shortcode"
+msgstr "ショートコード"
+
+#: includes/class-export.php:322
+msgid "Poll ID"
+msgstr "投票 ID"
+
+#: includes/class-export.php:324
+#: build/dashboard.js:15
+msgid "Not found"
+msgstr "見つかりません"
+
+#: includes/class-export.php:324
+#: build/dashboard.js:14
+msgid "Open"
+msgstr "開く"
+
+#: includes/class-export.php:324
+#: build/dashboard.js:14
+msgid "Closed"
+msgstr "終了"
+
+#: includes/class-import.php:118
+msgid "No polls of this plugin were found."
+msgstr "このプラグインの投票は見つかりませんでした。"
+
+#: includes/class-import.php:306
+msgid "Imported poll"
+msgstr "インポートした投票"
+
+#. translators: %s: the answer's text
+#: includes/class-media.php:131
+#, php-format
+msgid "Play video: %s"
+msgstr "動画を再生: %s"
+
+#. translators: %s: a number of people
+#. translators: %s: number of people who voted
+#: includes/class-notify.php:67
+#: build/index.js:6
+#, php-format,js-format
+msgid "%s person voted."
+msgid_plural "%s people voted."
+msgstr[0] "%s 人が投票しました。"
+
+#. translators: %s: the answers the voter chose
+#: includes/class-notify.php:83
+#, php-format
+msgid "Answer: %s"
+msgstr "回答: %s"
+
+#. translators: %s: what the voter wrote in "Other"
+#: includes/class-notify.php:87
+#, php-format
+msgid "Written answer: %s"
+msgstr "記述回答: %s"
+
+#. translators: %s: the voter's display name
+#: includes/class-notify.php:92
+#, php-format
+msgid "Account: %s"
+msgstr "アカウント: %s"
+
+#. translators: %s: the date and time of the vote
+#: includes/class-notify.php:100
+#, php-format
+msgid "When: %s"
+msgstr "日時: %s"
+
+#: includes/class-notify.php:103
+msgid "Results so far:"
+msgstr "現在の結果:"
+
+#: includes/class-notify.php:106
+msgid "Every vote of this poll:"
+msgstr "この投票のすべての票:"
+
+#. translators: %s: the title of the page or post with the poll
+#: includes/class-notify.php:109
+#, php-format
+msgid "In: %s"
+msgstr "掲載先: %s"
+
+#: includes/class-notify.php:112
+msgid "You get this email because \"Email me each vote\" is on in this poll's settings."
+msgstr "この投票の設定で「票ごとにメールで通知」がオンになっているため、このメールが届いています。"
+
+#: includes/class-notify.php:114
+msgid "New vote"
+msgstr "新しい票"
+
+#. translators: %s: what was typed instead of an email address
+#: includes/class-notify.php:157
+#, php-format
+msgid "\"%s\" is not an email address."
+msgstr "「%s」はメールアドレスではありません。"
+
+#: includes/class-other.php:77
+#: vendor/fs-lite/fs-lite.php:527
+#: build/dashboard.js:34
+#: build/index.js:7
+msgid "Other"
+msgstr "その他"
+
+#: includes/class-other.php:105
+#: build/view.js:2
+msgid "Please write your answer."
+msgstr "回答を書いてください。"
+
+#: includes/class-other.php:245
+msgid "This answer could not be added."
+msgstr "この回答を追加できませんでした。"
+
+#: includes/class-other.php:252
+msgid "The poll was not found in its post."
+msgstr "投稿内に投票が見つかりませんでした。"
+
+#: includes/class-rest.php:239
+msgid "Please vote on the site itself."
+msgstr "サイト上で直接投票してください。"
+
+#: includes/class-rest.php:323
+msgid "Too many votes from your network. Please try again in a minute."
+msgstr "お使いのネットワークからの票が多すぎます。1分後にもう一度お試しください。"
+
+#: includes/class-rest.php:333
+msgid "Voting has not started yet."
+msgstr "投票はまだ始まっていません。"
+
+#: includes/class-rest.php:339
+#: build/view.js:8
+msgid "Please log in to vote."
+msgstr "投票するにはログインしてください。"
+
+#: includes/class-rest.php:341
+msgid "You have already voted."
+msgstr "すでに投票済みです。"
+
+#: includes/class-rest.php:346
+msgid "You cannot vote in this poll."
+msgstr "この投票には投票できません。"
+
+#: includes/class-rest.php:352
+#: includes/class-vote-log.php:152
+msgid "Please choose a valid answer."
+msgstr "有効な回答を選んでください。"
+
+#: includes/class-rules.php:111
+msgid "Your account cannot vote in this poll."
+msgstr "あなたのアカウントはこの投票に投票できません。"
+
+#: includes/class-rules.php:127
+msgid "You can vote again next hour."
+msgstr "次の1時間になるとまた投票できます。"
+
+#: includes/class-rules.php:128
+msgid "You can vote again tomorrow."
+msgstr "明日また投票できます。"
+
+#: includes/class-rules.php:129
+msgid "You can vote again next week."
+msgstr "来週また投票できます。"
+
+#: includes/class-rules.php:130
+msgid "You can vote again next month."
+msgstr "来月また投票できます。"
+
+#: includes/class-rules.php:132
+#: build/index.js:7
+#: build/view.js:9
+msgid "Thanks for voting!"
+msgstr "投票ありがとうございました！"
+
+#: includes/class-shortcode.php:37
+#: includes/class-shortcode.php:38
+#: build/dashboard.js:3
+#: build/dashboard.js:13
+#: build/dashboard.js:18
+msgid "Add a poll"
+msgstr "投票を追加"
+
+#: includes/class-shortcode.php:39
+msgid "Edit poll"
+msgstr "投票を編集"
+
+#: includes/class-shortcode.php:40
+msgid "All Polls"
+msgstr "すべての投票"
+
+#: includes/class-shortcode.php:41
+msgid "No polls yet."
+msgstr "投票はまだありません。"
+
+#: includes/class-shortcode.php:42
+msgid "No polls in the trash."
+msgstr "ゴミ箱に投票はありません。"
+
+#: includes/class-shortcode.php:43
+#: build/dashboard.js:18
+msgid "Search polls"
+msgstr "投票を検索"
+
+#: includes/class-shortcode.php:112
+msgid "Click to copy"
+msgstr "クリックしてコピー"
+
+#: includes/class-shortcode.php:122
+#: build/dashboard.js:1
+#: build/dashboard.js:19
+#: build/index.js:8
+#: build/view.js:2
+msgid "Copied"
+msgstr "コピーしました"
+
+#: includes/class-types.php:57
+#: build/index.js:2
+msgid "Very bad"
+msgstr "とても悪い"
+
+#: includes/class-types.php:58
+#: build/index.js:2
+#: build/index.js:11
+msgid "Bad"
+msgstr "悪い"
+
+#: includes/class-types.php:59
+#: build/index.js:2
+#: build/index.js:11
+msgid "Okay"
+msgstr "普通"
+
+#: includes/class-types.php:60
+#: build/index.js:2
+#: build/index.js:11
+msgid "Good"
+msgstr "良い"
+
+#: includes/class-types.php:61
+#: build/index.js:2
+#: build/index.js:11
+msgid "Excellent"
+msgstr "とても良い"
+
+#. translators: 1: a rating, like 4, 2: the highest rating, like 5
+#: includes/class-types.php:68
+#: build/index.js:3
+#, php-format,js-format
+msgid "%1$d star out of %2$d"
+msgid_plural "%1$d stars out of %2$d"
+msgstr[0] "%2$d 点中 %1$d 点"
+
+#: includes/class-types.php:84
+#: build/index.js:2
+#: build/index.js:11
+msgid "Like"
+msgstr "いいね"
+
+#: includes/class-types.php:85
+#: build/index.js:2
+#: build/index.js:11
+msgid "Dislike"
+msgstr "よくないね"
+
+#. translators: %d: the id of a user account that was deleted
+#: includes/class-vote-log.php:89
+#, php-format
+msgid "Deleted user #%d"
+msgstr "削除されたユーザー #%d"
+
+#: includes/class-vote-log.php:138
+msgid "This vote could not be found."
+msgstr "この票が見つかりません。"
+
+#: includes/class-votes.php:33
+msgid "When you vote in a poll on this site, we save which answers you chose. To allow one vote per person, we also save a scrambled code made from your user account if you are logged in, or else from your IP address. Your IP address itself is not saved, and the code cannot be turned back into it."
+msgstr "このサイトの投票に参加すると、選んだ回答が保存されます。1人1票にするため、ログインしている場合はユーザーアカウントから、そうでない場合は IP アドレスから作った暗号化コードも保存します。IP アドレス自体は保存されず、コードから元に戻すこともできません。"
+
+#: includes/class-votes.php:34
+msgid "If you are not logged in, your browser also gets a cookie named alpl_voted_ followed by the poll's id, for one year, so the site remembers that you voted. The votes stay on this site and are not sent to anyone else."
+msgstr "ログインしていない場合、サイトが投票済みであることを覚えておけるよう、ブラウザーに alpl_voted_ に投票 ID を付けた名前の Cookie が1年間保存されます。票はこのサイトにとどまり、他の誰にも送られません。"
+
+#: includes/class-votes.php:35
+msgid "If a poll has an \"Other\" answer and you write your own, the text you write is saved on this site with your vote. If you are logged in, the site also saves which account voted, so its administrators can see it in the list of votes."
+msgstr "投票に「その他」の回答があり、自分で回答を書いた場合、その内容は票とともにこのサイトに保存されます。ログインしている場合は、管理者が票の一覧で確認できるよう、どのアカウントが投票したかも保存されます。"
+
+#: includes/class-votes.php:36
+msgid "Some polls ask for your name and email address. What you enter is saved on this site with your vote. If the poll says so, your email address and name are also added to the site's mailing list at Mailchimp, which sends its own emails under its own privacy policy."
+msgstr "一部の投票では名前とメールアドレスを尋ねます。入力した内容は票とともにこのサイトに保存されます。投票にその旨の記載がある場合、メールアドレスと名前は Mailchimp にあるサイトのメーリングリストにも追加され、Mailchimp は独自のプライバシーポリシーに基づいてメールを送ります。"
+
+#: includes/class-votes.php:39
+msgid "Some polls check that a person is voting with a CAPTCHA service. On those polls your browser loads the service's script, which may set its own cookies, and when you vote, the CAPTCHA answer and your IP address are sent to the service to be checked."
+msgstr "一部の投票では、CAPTCHA サービスで人間が投票しているかを確認します。その投票ではブラウザーがサービスのスクリプトを読み込み、独自の Cookie が設定されることがあります。投票時には CAPTCHA の回答と IP アドレスが確認のためサービスに送られます。"
+
+#: vendor/fs-lite/fs-lite.php:75
+#: vendor/fs-lite/fs-lite.php:92
+msgid "Opt in"
+msgstr "オプトイン"
+
+#: vendor/fs-lite/fs-lite.php:375
+msgid "You are not allowed to do this."
+msgstr "この操作を行う権限がありません。"
+
+#: vendor/fs-lite/fs-lite.php:391
+msgid "This link has expired. Please opt in again from the Poll dashboard."
+msgstr "このリンクは期限切れです。投票ダッシュボードからもう一度オプトインしてください。"
+
+#: vendor/fs-lite/fs-lite.php:495
+#: vendor/fs-lite/fs-lite.php:569
+msgid "Could not reach Freemius. Please try again."
+msgstr "Freemius に接続できませんでした。もう一度お試しください。"
+
+#: vendor/fs-lite/fs-lite.php:507
+msgid "Opt Out"
+msgstr "オプトアウト"
+
+#: vendor/fs-lite/fs-lite.php:509
+msgid "Opt In"
+msgstr "オプトイン"
+
+#: vendor/fs-lite/fs-lite.php:518
+msgid "I no longer need the plugin"
+msgstr "プラグインが不要になった"
+
+#: vendor/fs-lite/fs-lite.php:519
+msgid "I could not figure out how to set it up"
+msgstr "設定方法がわからなかった"
+
+#: vendor/fs-lite/fs-lite.php:519
+msgid "Where did you get stuck?"
+msgstr "どこでつまずきましたか ?"
+
+#: vendor/fs-lite/fs-lite.php:520
+msgid "It is not what I was looking for"
+msgstr "探していたものではなかった"
+
+#: vendor/fs-lite/fs-lite.php:520
+msgid "What were you looking for?"
+msgstr "何をお探しでしたか ?"
+
+#: vendor/fs-lite/fs-lite.php:521
+msgid "I found a better plugin"
+msgstr "より良いプラグインを見つけた"
+
+#: vendor/fs-lite/fs-lite.php:521
+msgid "Which plugin?"
+msgstr "どのプラグインですか ?"
+
+#: vendor/fs-lite/fs-lite.php:522
+msgid "I only needed it for a short time"
+msgstr "短期間だけ必要だった"
+
+#: vendor/fs-lite/fs-lite.php:523
+msgid "It is not working"
+msgstr "動作しない"
+
+#: vendor/fs-lite/fs-lite.php:523
+msgid "What did not work? We would like to fix it."
+msgstr "何が動作しませんでしたか ? 修正したいと考えています。"
+
+#: vendor/fs-lite/fs-lite.php:524
+msgid "I need a feature it does not have"
+msgstr "必要な機能がない"
+
+#: vendor/fs-lite/fs-lite.php:524
+msgid "Which feature?"
+msgstr "どの機能ですか ?"
+
+#: vendor/fs-lite/fs-lite.php:525
+msgid "It broke my site"
+msgstr "サイトが壊れた"
+
+#: vendor/fs-lite/fs-lite.php:526
+msgid "It is a temporary deactivation, I am fixing something"
+msgstr "一時的な無効化です。問題を修正中です"
+
+#: vendor/fs-lite/fs-lite.php:527
+msgid "A few words help us improve the plugin"
+msgstr "ひと言いただけるとプラグインの改善に役立ちます"
+
+#: vendor/fs-lite/fs-lite.php:568
+msgid "Stop sending usage data to SoftIcon through Freemius? You can opt in again at any time."
+msgstr "Freemius 経由で SoftIcon への使用状況データの送信を停止しますか ? いつでも再びオプトインできます。"
+
+#: vendor/fs-lite/fs-lite.php:572
+msgid "Quick question before you go"
+msgstr "その前にひとつ質問です"
+
+#: vendor/fs-lite/fs-lite.php:573
+msgid "Why are you deactivating SoftIcon Poll? Your answer helps us make it better."
+msgstr "SoftIcon Poll を無効化する理由を教えてください。いただいた回答は改善に役立てます。"
+
+#: vendor/fs-lite/fs-lite.php:575
+msgid "Only your answer and an anonymous site ID are sent, when the plugin is deleted. No name or email unless you opted in before."
+msgstr "送信されるのは回答と匿名のサイト ID のみで、プラグインの削除時に送信されます。以前にオプトインしていない限り、名前やメールアドレスは送信されません。"
+
+#: vendor/fs-lite/fs-lite.php:576
+msgid "Skip & Deactivate"
+msgstr "スキップして無効化"
+
+#: vendor/fs-lite/fs-lite.php:577
+#: build/index.js:6
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: vendor/fs-lite/fs-lite.php:578
+msgid "Submit & Deactivate"
+msgstr "送信して無効化"
+
+#: vendor/fs-lite/fs-lite.php:597
+msgid "Never miss an important update"
+msgstr "重要な更新を見逃さないために"
+
+#. translators: %s: the admin's first name or user name
+#: vendor/fs-lite/fs-lite.php:599
+#, php-format
+msgid "Hi %s! Opt in to get emails about security fixes and new features, and to share some basic site data with SoftIcon through Freemius. It helps us make SoftIcon Poll better. If you skip, the plugin works just the same."
+msgstr "%s さん、こんにちは！オプトインすると、セキュリティ修正や新機能についてのメールを受け取り、基本的なサイトデータを Freemius 経由で SoftIcon と共有できます。SoftIcon Poll の改善に役立ちます。スキップしても、プラグインはそのまま動作します。"
+
+#: vendor/fs-lite/fs-lite.php:600
+msgid "What is shared"
+msgstr "共有される情報"
+
+#: vendor/fs-lite/fs-lite.php:602
+msgid "Your profile"
+msgstr "あなたのプロフィール"
+
+#: vendor/fs-lite/fs-lite.php:602
+msgid "Name and email address"
+msgstr "名前とメールアドレス"
+
+#: vendor/fs-lite/fs-lite.php:603
+msgid "Your site"
+msgstr "あなたのサイト"
+
+#: vendor/fs-lite/fs-lite.php:603
+msgid "Site address, title and language, WordPress and PHP versions"
+msgstr "サイトのアドレス、タイトル、言語、WordPress と PHP のバージョン"
+
+#: vendor/fs-lite/fs-lite.php:604
+msgid "Plugin events"
+msgstr "プラグインのイベント"
+
+#: vendor/fs-lite/fs-lite.php:604
+msgid "SoftIcon Poll version, activation, deactivation and uninstall"
+msgstr "SoftIcon Poll のバージョン、有効化、無効化、アンインストール"
+
+#: vendor/fs-lite/fs-lite.php:606
+msgid "Nothing about your posts, visitors, other plugins or themes. You can opt out at any time from the Plugins page."
+msgstr "投稿、訪問者、他のプラグインやテーマに関する情報は一切含まれません。プラグインページからいつでもオプトアウトできます。"
+
+#: vendor/fs-lite/fs-lite.php:607
+msgid "Freemius privacy policy"
+msgstr "Freemius プライバシーポリシー"
+
+#: vendor/fs-lite/fs-lite.php:611
+msgid "Allow & Continue"
+msgstr "許可して続行"
+
+#: vendor/fs-lite/fs-lite.php:611
+msgid "Connecting…"
+msgstr "接続中…"
+
+#: vendor/fs-lite/fs-lite.php:611
+#: vendor/fs-lite/fs-lite.php:649
+msgid "Could not reach Freemius right now. Please try again later."
+msgstr "現在 Freemius に接続できません。しばらくしてからもう一度お試しください。"
+
+#: vendor/fs-lite/fs-lite.php:613
+msgid "Skip"
+msgstr "スキップ"
+
+#: vendor/fs-lite/fs-lite.php:617
+msgid "Check your email"
+msgstr "メールを確認してください"
+
+#: vendor/fs-lite/fs-lite.php:618
+msgid "We sent a confirmation email to"
+msgstr "確認メールの送信先:"
+
+#: vendor/fs-lite/fs-lite.php:620
+msgid "Click the button in that email to finish. Until then, nothing is sent."
+msgstr "メール内のボタンをクリックして完了してください。それまでは何も送信されません。"
+
+#: vendor/fs-lite/fs-lite.php:621
+msgid "Not in your inbox?"
+msgstr "受信トレイに見つかりませんか ?"
+
+#: vendor/fs-lite/fs-lite.php:622
+msgid "Look in your Spam or Junk folder (and Promotions in Gmail). Mark the email as \"Not spam\", then click the button in it."
+msgstr "迷惑メールフォルダー (Gmail の場合はプロモーションも) を確認してください。そのメールを「迷惑メールではない」に設定してから、メール内のボタンをクリックしてください。"
+
+#: vendor/fs-lite/fs-lite.php:623
+msgid "Go to the Poll dashboard"
+msgstr "投票ダッシュボードへ"
+
+#: vendor/fs-lite/fs-lite.php:624
+msgid "Send the email again"
+msgstr "メールを再送信"
+
+#: vendor/fs-lite/fs-lite.php:627
+msgid "Powered by Freemius"
+msgstr "Powered by Freemius"
+
+#: vendor/fs-lite/fs-lite.php:628
+msgid "Privacy Policy"
+msgstr "プライバシーポリシー"
+
+#: vendor/fs-lite/fs-lite.php:629
+msgid "Terms of Service"
+msgstr "利用規約"
+
+#: vendor/fs-lite/fs-lite.php:642
+msgid "Thank you! You will now hear about important SoftIcon Poll updates."
+msgstr "ありがとうございます！今後、SoftIcon Poll の重要なアップデートをお知らせします。"
+
+#. translators: %s: email address
+#: vendor/fs-lite/fs-lite.php:646
+#, php-format
+msgid "Almost done: open the email we sent to %s and click the button in it. Not in your inbox? Look in your Spam or Junk folder and mark it as \"Not spam\"."
+msgstr "あと少しです: %s に送信したメールを開き、メール内のボタンをクリックしてください。受信トレイに見つからない場合は、迷惑メールフォルダーを確認し、「迷惑メールではない」に設定してください。"
+
+#: build/dashboard.js:1
+msgid "Locked"
+msgstr "ロック中"
+
+#: build/dashboard.js:1
+msgid "Poll Pro"
+msgstr "Poll Pro"
+
+#: build/dashboard.js:1
+msgid "Poll dashboard"
+msgstr "投票ダッシュボード"
+
+#: build/dashboard.js:1
+msgid "Our plugins"
+msgstr "私たちのプラグイン"
+
+#: build/dashboard.js:1
+msgid "Pro active"
+msgstr "Pro 有効"
+
+#: build/dashboard.js:1
+msgid "Upgrade to Pro"
+msgstr "Pro にアップグレード"
+
+#: build/dashboard.js:1
+#: build/dashboard.js:18
+msgid "Video"
+msgstr "動画"
+
+#: build/dashboard.js:1
+msgid "Close"
+msgstr "閉じる"
+
+#: build/dashboard.js:1
+#: build/dashboard.js:19
+msgid "Enjoying SoftIcon Poll?"
+msgstr "SoftIcon Poll を気に入っていただけましたか ?"
+
+#: build/dashboard.js:1
+msgid "A quick review on WordPress.org helps other people find it, and it means a lot to our small team."
+msgstr "WordPress.org でレビューをいただけると、他の人がこのプラグインを見つけやすくなり、私たち小さなチームにとって大きな励みになります。"
+
+#: build/dashboard.js:1
+#: build/dashboard.js:19
+msgid "Leave a review"
+msgstr "レビューを書く"
+
+#: build/dashboard.js:1
+msgid "Maybe later"
+msgstr "あとで"
+
+#: build/dashboard.js:1
+msgid "I already did"
+msgstr "すでにレビューしました"
+
+#: build/dashboard.js:1
+#: build/dashboard.js:22
+#: build/dashboard.js:24
+#: build/dashboard.js:34
+#: build/dashboard.js:35
+#: build/index.js:8
+msgid "Pro"
+msgstr "Pro"
+
+#: build/dashboard.js:1
+msgid "This is a Pro feature."
+msgstr "これは Pro 機能です。"
+
+#: build/dashboard.js:1
+#: build/dashboard.js:19
+#: build/index.js:8
+msgid "Copy"
+msgstr "コピー"
+
+#: build/dashboard.js:1
+#: build/dashboard.js:16
+msgid "Your polls"
+msgstr "あなたの投票"
+
+#. translators: %s: poll title
+#. translators: %s: the poll's question
+#: build/dashboard.js:2
+#: build/dashboard.js:16
+#, js-format
+msgid "Copy the shortcode of %s"
+msgstr "%s のショートコードをコピー"
+
+#. translators: %d: number of polls
+#: build/dashboard.js:3
+#, js-format
+msgid "See all %d poll"
+msgid_plural "See all %d polls"
+msgstr[0] "%d 件の投票をすべて見る"
+
+#: build/dashboard.js:3
+msgid "No polls yet. Make one and its shortcode shows up here, ready to copy."
+msgstr "投票はまだありません。作成すると、ショートコードがここに表示され、すぐにコピーできます。"
+
+#: build/dashboard.js:3
+msgid "Make the poll"
+msgstr "投票を作る"
+
+#: build/dashboard.js:3
+msgid "Go to Poll → All Polls → Add a poll. It opens with the Poll block: write the question and the answers, then publish."
+msgstr "投票 → すべての投票 → 投票を追加 に進みます。投票ブロックが開くので、質問と回答を書いて公開します。"
+
+#: build/dashboard.js:3
+msgid "Copy its shortcode"
+msgstr "ショートコードをコピー"
+
+#: build/dashboard.js:3
+msgid "Every poll has a shortcode in the All Polls list and in the block's Shortcode panel. Your polls are listed here too."
+msgstr "各投票には、「すべての投票」一覧とブロックの「ショートコード」パネルにショートコードがあります。あなたの投票はここにも表示されます。"
+
+#: build/dashboard.js:3
+msgid "Block editor"
+msgstr "ブロックエディター"
+
+#: build/dashboard.js:3
+msgid "Add the Poll block"
+msgstr "投票ブロックを追加"
+
+#: build/dashboard.js:3
+#: build/dashboard.js:13
+msgid "Create a page"
+msgstr "ページを作成"
+
+#: build/dashboard.js:3
+msgid "In any page or post, click <b>+</b> and search for <b>Poll</b>, or type <code>/poll</code> in an empty line."
+msgstr "任意のページや投稿で <b>+</b> をクリックして <b>Poll</b> を検索するか、空の行に <code>/poll</code> と入力します。"
+
+#: build/dashboard.js:3
+msgid "Write the question and the answers"
+msgstr "質問と回答を書く"
+
+#: build/dashboard.js:3
+msgid "Type them right in the block, with an image for any answer. The inserter also has ready-made polls: Yes / No, Rating, Reactions and Multiple choice."
+msgstr "ブロックに直接入力し、どの回答にも画像を付けられます。インサーターには「はい / いいえ」「評価」「リアクション」「複数選択」の既製の投票もあります。"
+
+#: build/dashboard.js:3
+msgid "Choose when the results show, and publish"
+msgstr "結果を表示するタイミングを選んで公開"
+
+#: build/dashboard.js:3
+msgid "The results, an end date, the design and the colors are in the block's sidebar. Visitors vote as soon as the page is published."
+msgstr "結果、終了日、デザイン、色はブロックのサイドバーにあります。ページを公開するとすぐに投票できます。"
+
+#: build/dashboard.js:3
+msgid "Classic editor"
+msgstr "クラシックエディター"
+
+#: build/dashboard.js:3
+msgid "Paste it in the Classic Editor"
+msgstr "クラシックエディターに貼り付け"
+
+#: build/dashboard.js:3
+msgid "Paste the shortcode where the poll goes, in the Visual or the Text tab, then update the page. It works in text and Shortcode widgets too."
+msgstr "投票を置きたい場所に、ビジュアルまたはテキストタブでショートコードを貼り付け、ページを更新します。テキストやショートコードのウィジェットでも使えます。"
+
+#: build/dashboard.js:3
+msgid "Copy the shortcode"
+msgstr "ショートコードをコピー"
+
+#: build/dashboard.js:3
+msgid "Elementor & builders"
+msgstr "Elementor とページビルダー"
+
+#: build/dashboard.js:3
+msgid "Add a Shortcode widget"
+msgstr "ショートコードウィジェットを追加"
+
+#: build/dashboard.js:3
+msgid "In <b>Elementor</b>, drag the <b>Shortcode</b> widget onto the page and paste the shortcode; the poll shows in Elementor's preview too. Other builders work the same way:"
+msgstr "<b>Elementor</b> では <b>Shortcode</b> ウィジェットをページにドラッグし、ショートコードを貼り付けます。投票は Elementor のプレビューにも表示されます。他のビルダーも同じ方法です:"
+
+#: build/dashboard.js:3
+msgid "Code module"
+msgstr "コードモジュール"
+
+#: build/dashboard.js:3
+msgid "HTML module"
+msgstr "HTML モジュール"
+
+#: build/dashboard.js:3
+msgid "Text Block"
+msgstr "テキストブロック"
+
+#: build/dashboard.js:3
+msgid "Shortcode element"
+msgstr "ショートコード要素"
+
+#: build/dashboard.js:3
+msgid "Theme / PHP"
+msgstr "テーマ / PHP"
+
+#: build/dashboard.js:3
+msgid "Block theme: add the block to a template"
+msgstr "ブロックテーマ: テンプレートにブロックを追加"
+
+#: build/dashboard.js:3
+msgid "Open the Site Editor"
+msgstr "サイトエディターを開く"
+
+#: build/dashboard.js:3
+msgid "Your theme is a block theme. In Appearance → Editor, open a template or a template part, such as the footer, and add the Poll block like on any page."
+msgstr "お使いのテーマはブロックテーマです。外観 → エディターでテンプレートやフッターなどのテンプレートパーツを開き、通常のページと同じように投票ブロックを追加します。"
+
+#: build/dashboard.js:3
+msgid "Any theme: print the shortcode"
+msgstr "どのテーマでも: ショートコードを出力"
+
+#: build/dashboard.js:3
+msgid "Make the poll under Poll → All Polls, then show it from a template file, such as <code>single.php</code>, with:"
+msgstr "投票 → すべての投票 で投票を作成し、<code>single.php</code> などのテンプレートファイルから次のコードで表示します:"
+
+#: build/dashboard.js:3
+msgid "Copy the PHP code"
+msgstr "PHP コードをコピー"
+
+#: build/dashboard.js:3
+msgid "Getting started"
+msgstr "はじめに"
+
+#: build/dashboard.js:3
+msgid "Pick where you build your pages; the steps follow."
+msgstr "ページを作成する場所を選ぶと、手順が表示されます。"
+
+#: build/dashboard.js:3
+msgid "Where you build your pages"
+msgstr "ページを作成する場所"
+
+#: build/dashboard.js:3
+msgid "On this site"
+msgstr "このサイトでは"
+
+#: build/dashboard.js:3
+msgid "Fastest start"
+msgstr "最速スタート"
+
+#: build/dashboard.js:3
+msgid "Open a new page, type <code>/poll</code> and press Enter: the block is ready for your question."
+msgstr "新しいページを開き、<code>/poll</code> と入力して Enter を押すと、質問を書けるブロックが用意されます。"
+
+#: build/dashboard.js:3
+msgid "Block"
+msgstr "ブロック"
+
+#: build/dashboard.js:3
+msgid "Add the poll right inside a page or post, in the block editor."
+msgstr "ブロックエディターで、ページや投稿に直接投票を追加します。"
+
+#: build/dashboard.js:3
+msgid "Open a new page"
+msgstr "新しいページを開く"
+
+#: build/dashboard.js:3
+msgid "Make the poll once, then paste its shortcode in the Classic Editor, Elementor or any page builder."
+msgstr "投票を一度作り、そのショートコードをクラシックエディター、Elementor、または任意のページビルダーに貼り付けます。"
+
+#: build/dashboard.js:3
+msgid "Make a poll"
+msgstr "投票を作成"
+
+#: build/dashboard.js:3
+msgid "How do you want to add your poll?"
+msgstr "投票をどの方法で追加しますか？"
+
+#: build/dashboard.js:3
+msgid "Fits this site"
+msgstr "このサイトに最適"
+
+#: build/dashboard.js:3
+msgid "See your polls"
+msgstr "投票を見る"
+
+#: build/dashboard.js:3
+msgid "Ask your visitors, right on your own site"
+msgstr "訪問者に、あなたのサイト上で直接質問しましょう"
+
+#: build/dashboard.js:3
+msgid "Polls and quick surveys made in the block editor. The votes stay in your own database, work on cached pages and need no account."
+msgstr "ブロックエディターで作る投票と簡単なアンケート。票は自分のデータベースに保存され、キャッシュされたページでも動作し、アカウントは不要です。"
+
+#: build/dashboard.js:3
+msgid "Something went wrong. Please try again."
+msgstr "問題が発生しました。もう一度お試しください。"
+
+#: build/dashboard.js:3
+#: build/dashboard.js:12
+#: build/index.js:6
+msgid "Loading…"
+msgstr "読み込み中…"
+
+#. translators: %s: what a visitor wrote
+#: build/dashboard.js:4
+#, js-format
+msgid "Add \"%s\" as an answer of the poll? It shows on the page for everyone, and the votes of people who wrote it move there. If the post is open in the editor, reload it after this."
+msgstr "「%s」を投票の回答として追加しますか？全員のページに表示され、それを書いた人の票はそこへ移ります。投稿をエディターで開いている場合は、その後で再読み込みしてください。"
+
+#. translators: 1: the new answer, 2: a number of votes
+#: build/dashboard.js:5
+#, js-format
+msgid "\"%1$s\" is now an answer, with %2$s vote."
+msgid_plural "\"%1$s\" is now an answer, with %2$s votes."
+msgstr[0] "「%1$s」が回答になりました（%2$s 票）。"
+
+#: build/dashboard.js:5
+#: build/dashboard.js:15
+#: build/dashboard.js:34
+msgid "Written answers"
+msgstr "記述回答"
+
+#. translators: %s: a number of answers
+#: build/dashboard.js:6
+#, js-format
+msgid "%s answer in \"Other\""
+msgid_plural "%s answers in \"Other\""
+msgstr[0] "「その他」の回答 %s 件"
+
+#: build/dashboard.js:6
+msgid "Written most often"
+msgstr "よく書かれた回答"
+
+#. translators: %s: a number of people
+#: build/dashboard.js:7
+#, js-format
+msgid "%s person"
+msgid_plural "%s people"
+msgstr[0] "%s 人"
+
+#: build/dashboard.js:7
+msgid "Add as answer"
+msgstr "回答として追加"
+
+#: build/dashboard.js:7
+msgid "Nobody has written an answer yet."
+msgstr "まだ誰も回答を書いていません。"
+
+#: build/dashboard.js:7
+msgid "Delete this answer? The vote stays counted."
+msgstr "この回答を削除しますか？票は数えられたままです。"
+
+#: build/dashboard.js:7
+#: build/dashboard.js:12
+msgid "Delete"
+msgstr "削除"
+
+#: build/dashboard.js:7
+msgid "Pages of written answers"
+msgstr "記述回答のページ"
+
+#: build/dashboard.js:7
+#: build/dashboard.js:12
+msgid "Newer"
+msgstr "新しい順"
+
+#. translators: 1: the page shown, 2: the number of pages
+#: build/dashboard.js:8
+#: build/dashboard.js:13
+#, js-format
+msgid "Page %1$d of %2$d"
+msgstr "%1$d / %2$d ページ"
+
+#: build/dashboard.js:8
+#: build/dashboard.js:13
+msgid "Older"
+msgstr "古い順"
+
+#: build/dashboard.js:8
+#: build/index.js:4
+#, js-format
+msgid "Watch how it works (%s)"
+msgstr "使い方を見る（%s）"
+
+#. translators: %s: the name of the admin who added the vote
+#: build/dashboard.js:9
+#, js-format
+msgid "Added by %s"
+msgstr "%s が追加"
+
+#: build/dashboard.js:9
+msgid "A visitor who was not logged in. The IP address is never saved; the same code means the same visitor."
+msgstr "ログインしていない訪問者です。IP アドレスは保存されません。同じコードは同じ訪問者を表します。"
+
+#. translators: %s: a short code for a visitor
+#: build/dashboard.js:10
+#, js-format
+msgid "Visitor %s"
+msgstr "訪問者 %s"
+
+#. translators: %s: a number of votes
+#: build/dashboard.js:11
+#, js-format
+msgid "%s vote added."
+msgid_plural "%s votes added."
+msgstr[0] "%s 票を追加しました。"
+
+#: build/dashboard.js:11
+msgid "Add votes by hand"
+msgstr "手動で票を追加"
+
+#: build/dashboard.js:11
+msgid "Votes counted somewhere else, such as on paper or by a show of hands."
+msgstr "紙や挙手など、別の場所で数えた票。"
+
+#: build/dashboard.js:11
+msgid "Number of votes"
+msgstr "票数"
+
+#: build/dashboard.js:11
+msgid "Adding…"
+msgstr "追加中…"
+
+#: build/dashboard.js:11
+msgid "Add"
+msgstr "追加"
+
+#. translators: %s: a number of people
+#: build/dashboard.js:12
+#, js-format
+msgid "%s person voted"
+msgid_plural "%s people voted"
+msgstr[0] "%s 人が投票"
+
+#: build/dashboard.js:12
+msgid "A fake or test vote? Delete just that one. Votes counted on paper? Add them below."
+msgstr "不正票やテスト票ですか？その票だけを削除できます。紙で数えた票ですか？下で追加してください。"
+
+#: build/dashboard.js:12
+msgid "Nobody has voted yet."
+msgstr "まだ誰も投票していません。"
+
+#: build/dashboard.js:12
+msgid "When"
+msgstr "日時"
+
+#: build/dashboard.js:12
+msgid "Voter"
+msgstr "投票者"
+
+#: build/dashboard.js:12
+msgid "Actions"
+msgstr "操作"
+
+#: build/dashboard.js:12
+msgid "Delete this vote? It is taken out of the results, with its written answer and details. This cannot be undone."
+msgstr "この票を削除しますか？記述回答や詳細とともに結果から除かれます。元に戻すことはできません。"
+
+#: build/dashboard.js:12
+msgid "Pages of votes"
+msgstr "票のページ"
+
+#: build/dashboard.js:13
+msgid "No polls yet"
+msgstr "投票はまだありません"
+
+#: build/dashboard.js:13
+msgid "Add the Poll block to any page or post, or make a poll under Poll → All Polls and use its shortcode. Every poll shows up here once it is saved."
+msgstr "任意のページや投稿に投票ブロックを追加するか、投票 → すべての投票 で投票を作ってショートコードを使います。保存した投票はすべてここに表示されます。"
+
+#: build/dashboard.js:13
+msgid "Scheduled"
+msgstr "予約済み"
+
+#. translators: %s: the date and time the poll opens
+#: build/dashboard.js:14
+#, js-format
+msgid "Opens %s"
+msgstr "%s に開始"
+
+#. translators: %s: the date and time the poll closes
+#: build/dashboard.js:15
+#, js-format
+msgid "Ends %s"
+msgstr "%s に終了"
+
+#: build/dashboard.js:15
+msgid "(no question)"
+msgstr "（質問なし）"
+
+#: build/dashboard.js:15
+msgid "Hide votes"
+msgstr "票を隠す"
+
+#: build/dashboard.js:15
+msgid "Every vote, one row per voter, as a CSV file for Excel, Numbers or Google Sheets"
+msgstr "すべての票（投票者ごとに1行）を Excel、Numbers、Google スプレッドシート用の CSV ファイルで"
+
+#: build/dashboard.js:15
+msgid "Votes CSV"
+msgstr "票の CSV"
+
+#: build/dashboard.js:15
+msgid "The votes and percent of each answer, as a CSV file"
+msgstr "各回答の票数と割合を CSV ファイルで"
+
+#: build/dashboard.js:15
+msgid "Summary CSV"
+msgstr "集計の CSV"
+
+#: build/dashboard.js:15
+msgid "Hide written answers"
+msgstr "記述回答を隠す"
+
+#: build/dashboard.js:15
+msgid "A new poll under All Polls with the same question, answers and settings, without the votes"
+msgstr "同じ質問・回答・設定で、票を含まない新しい投票を「すべての投票」に作成"
+
+#: build/dashboard.js:15
+msgid "View"
+msgstr "表示"
+
+#: build/dashboard.js:16
+msgid "Only polls made under Poll → All Polls have a shortcode."
+msgstr "ショートコードがあるのは、投票 → すべての投票 で作成した投票だけです。"
+
+#. translators: %d: the number of polls shown
+#: build/dashboard.js:17
+#, js-format
+msgid "The newest %d polls on this site."
+msgstr "このサイトの最新の投票 %d 件。"
+
+#. translators: %d: the number of polls
+#: build/dashboard.js:18
+#, js-format
+msgid "%d poll on this site, in pages, posts, patterns, templates and under All Polls."
+msgid_plural "%d polls on this site, in pages, posts, patterns, templates and under All Polls."
+msgstr[0] "このサイトの投票 %d 件（ページ、投稿、パターン、テンプレート、「すべての投票」内）。"
+
+#: build/dashboard.js:18
+msgid "Export all (CSV)"
+msgstr "すべてエクスポート（CSV）"
+
+#: build/dashboard.js:18
+msgid "No poll matches your search."
+msgstr "検索に一致する投票はありません。"
+
+#: build/dashboard.js:18
+msgid "Plugin"
+msgstr "プラグイン"
+
+#: build/dashboard.js:18
+msgid "Theme"
+msgstr "テーマ"
+
+#: build/dashboard.js:18
+msgid "Browser"
+msgstr "ブラウザー"
+
+#: build/dashboard.js:18
+msgid "Do I need an account or an outside service?"
+msgstr "アカウントや外部サービスは必要ですか？"
+
+#: build/dashboard.js:18
+msgid "No. Everything runs on your own site, and the votes are saved in your own database, in a table named wp_alpl_votes (with your table prefix). The only outside service is an optional opt-in for you, the site admin."
+msgstr "いいえ。すべて自分のサイトで動作し、票は自分のデータベースの wp_alpl_votes というテーブル（テーブル接頭辞付き）に保存されます。外部サービスは、サイト管理者向けの任意のオプトインだけです。"
+
+#: build/dashboard.js:18
+msgid "How does \"one vote per person\" work?"
+msgstr "「1人1票」はどのように機能しますか？"
+
+#: build/dashboard.js:18
+msgid "A logged-in visitor votes once per account. Other visitors are recognised by a browser cookie and by a scrambled code made from the IP address, so clearing cookies does not allow a second vote. People who share one connection, like a family or an office, share one IP address: turn on \"Only logged-in users\" in the Voting panel if every account should vote once."
+msgstr "ログインした訪問者はアカウントごとに1回投票できます。その他の訪問者はブラウザーの Cookie と IP アドレスから作った暗号化コードで識別されるため、Cookie を消しても2回目の投票はできません。家族やオフィスなど1つの回線を共有する人は同じ IP アドレスになります。各アカウントに1回ずつ投票させたい場合は、「投票」パネルで「ログインしたユーザーのみ」をオンにしてください。"
+
+#: build/dashboard.js:18
+msgid "Does it work with the Classic Editor or page builders?"
+msgstr "クラシックエディターやページビルダーでも使えますか？"
+
+#: build/dashboard.js:18
+msgid "Yes. Go to Poll → All Polls, click Add a poll, write the question and the answers and publish. The list shows its shortcode, such as [softicon_poll id=\"123\"]; paste it in the Classic Editor, a widget, Elementor's Shortcode widget, a Code module in Divi, an HTML module in Beaver Builder, a Text Block in WPBakery or the Shortcode element in Bricks and Oxygen."
+msgstr "はい。投票 → すべての投票 で「投票を追加」をクリックし、質問と回答を書いて公開します。一覧に [softicon_poll id=\"123\"] のようなショートコードが表示されるので、クラシックエディター、ウィジェット、Elementor の Shortcode ウィジェット、Divi の Code モジュール、Beaver Builder の HTML モジュール、WPBakery の Text Block、Bricks や Oxygen の Shortcode 要素に貼り付けます。"
+
+#: build/dashboard.js:18
+msgid "Does it work with caching plugins?"
+msgstr "キャッシュプラグインと一緒に使えますか？"
+
+#: build/dashboard.js:18
+msgid "Yes. The page holds only the question and the answers. Whether the visitor has voted, and the results, are loaded from your site when the poll comes into view, so a cached page still shows the current results and a poll you have closed."
+msgstr "はい。ページには質問と回答だけが含まれます。訪問者が投票済みかどうかと結果は、投票が画面に入ったときにサイトから読み込まれるため、キャッシュされたページでも最新の結果や終了した投票が表示されます。"
+
+#: build/dashboard.js:18
+msgid "My site is behind Cloudflare or another proxy. Does that matter?"
+msgstr "サイトが Cloudflare や他のプロキシの背後にあります。影響はありますか？"
+
+#: build/dashboard.js:18
+msgid "Behind Cloudflare the plugin reads the visitor's real address from Cloudflare's header, but only when the request really comes from Cloudflare. Behind another proxy every visitor may seem to have the same address; return the real one with the alpl_voter_ip filter."
+msgstr "Cloudflare の背後では、リクエストが本当に Cloudflare から来た場合に限り、Cloudflare のヘッダーから訪問者の実際のアドレスを読み取ります。他のプロキシの背後では全訪問者が同じアドレスに見えることがあるため、alpl_voter_ip フィルターで実際のアドレスを返してください。"
+
+#: build/dashboard.js:18
+msgid "Why do the percentages add up to more than 100%?"
+msgstr "割合の合計が 100% を超えるのはなぜですか？"
+
+#: build/dashboard.js:18
+msgid "Only in polls that allow several answers. The percent is the share of people who voted that picked that answer, so if every voter picks two answers the shares add up to 200%."
+msgstr "複数回答を許可した投票だけです。割合は、その回答を選んだ投票者の割合なので、全員が2つの回答を選ぶと合計は 200% になります。"
+
+#: build/dashboard.js:18
+msgid "Can I put a poll in the sidebar or footer?"
+msgstr "サイドバーやフッターに投票を置けますか？"
+
+#: build/dashboard.js:18
+msgid "Yes. With a block theme, add it to a template or template part, such as the footer, in the Site Editor. With a classic theme, put the poll's shortcode in a Shortcode or Text widget, or put the poll in a synced pattern and add that pattern to the widget area."
+msgstr "はい。ブロックテーマでは、サイトエディターでフッターなどのテンプレートやテンプレートパーツに追加します。クラシックテーマでは、投票のショートコードをショートコードまたはテキストのウィジェットに入れるか、投票を同期パターンに入れてそのパターンをウィジェットエリアに追加します。"
+
+#: build/dashboard.js:18
+msgid "What happens if I copy a poll to another post?"
+msgstr "投票を別の投稿にコピーするとどうなりますか？"
+
+#: build/dashboard.js:18
+msgid "The copy gets its own new id when you open it in the editor, so the two polls keep separate votes. A poll inside a synced pattern keeps one set of votes wherever the pattern is used."
+msgstr "コピーはエディターで開いたときに新しい ID を受け取るため、2つの投票の票は別々になります。同期パターン内の投票は、パターンをどこで使っても1組の票を共有します。"
+
+#: build/dashboard.js:18
+msgid "How do I reset the votes?"
+msgstr "票をリセットするには？"
+
+#: build/dashboard.js:18
+msgid "Select the poll, open the Votes panel in the block settings and click \"Reset votes\". You are asked to confirm first."
+msgstr "投票を選択し、ブロック設定の「票」パネルを開いて「票をリセット」をクリックします。先に確認を求められます。"
+
+#: build/dashboard.js:18
+msgid "Is it GDPR friendly?"
+msgstr "GDPR に対応していますか？"
+
+#: build/dashboard.js:18
+msgid "The plugin saves the chosen answers and a scrambled code made from the user account or the IP address, which can't be turned back into the address. Visitors who are not logged in get a cookie for one year. Suggested text for your privacy policy is under Settings → Privacy → Policy Guide."
+msgstr "プラグインは選ばれた回答と、ユーザーアカウントまたは IP アドレスから作った暗号化コード（アドレスに戻すことはできません）を保存します。ログインしていない訪問者には1年間有効な Cookie が付きます。プライバシーポリシー用の文例は 設定 → プライバシー → ポリシーガイド にあります。"
+
+#: build/dashboard.js:18
+msgid "Does the plugin collect any data?"
+msgstr "プラグインはデータを収集しますか？"
+
+#: build/dashboard.js:18
+msgid "Nothing from your visitors. From you, only if you click \"Allow & Continue\" on the opt-in: your name and email, your site address, title and language, and the WordPress, PHP and plugin versions, through Freemius. You can opt out from the Plugins page at any time."
+msgstr "訪問者からは何も収集しません。あなたからは、オプトインで「許可して続行」をクリックした場合のみ、名前とメールアドレス、サイトのアドレス・タイトル・言語、WordPress・PHP・プラグインのバージョンを Freemius 経由で収集します。プラグインページからいつでもオプトアウトできます。"
+
+#: build/dashboard.js:18
+msgid "What is removed when I delete the plugin?"
+msgstr "プラグインを削除すると何が消えますか？"
+
+#: build/dashboard.js:18
+msgid "The votes table, its settings, the opt-in choice and the note of which post each poll belongs to. The polls in your posts stay as blocks. Deleting a post for good also deletes the votes of the polls made in it."
+msgstr "票のテーブル、その設定、オプトインの選択、各投票がどの投稿に属するかの記録です。投稿内の投票はブロックとして残ります。投稿を完全に削除すると、その中で作った投票の票も削除されます。"
+
+#: build/dashboard.js:18
+msgid "Support forum"
+msgstr "サポートフォーラム"
+
+#: build/dashboard.js:18
+msgid "Ask on WordPress.org; the people who build the plugin answer, and you can search past answers."
+msgstr "WordPress.org で質問してください。プラグインの開発者が回答し、過去の回答も検索できます。"
+
+#: build/dashboard.js:18
+msgid "Visit the forum"
+msgstr "フォーラムへ"
+
+#: build/dashboard.js:18
+msgid "Questions and answers"
+msgstr "よくある質問と回答"
+
+#: build/dashboard.js:18
+msgid "Every question from the plugin page, in one list."
+msgstr "プラグインページのすべての質問を1つの一覧に。"
+
+#: build/dashboard.js:18
+msgid "Read the FAQ"
+msgstr "FAQ を読む"
+
+#: build/dashboard.js:18
+msgid "The whole plugin in half a minute."
+msgstr "プラグインの全体を30秒で。"
+
+#: build/dashboard.js:18
+msgid "Watch here"
+msgstr "ここで見る"
+
+#: build/dashboard.js:18
+msgid "Write to us"
+msgstr "お問い合わせ"
+
+#: build/dashboard.js:18
+msgid "Support"
+msgstr "サポート"
+
+#: build/dashboard.js:18
+msgid "How can we help?"
+msgstr "どのようなご用件でしょうか ?"
+
+#: build/dashboard.js:18
+msgid "A real person reads every message: the developers who build SoftIcon Poll."
+msgstr "すべてのメッセージを実際の人が読みます。SoftIcon Poll を作っている開発者です。"
+
+#: build/dashboard.js:18
+msgid "Search the answers"
+msgstr "回答を検索"
+
+#: build/dashboard.js:18
+msgid "Quick answers"
+msgstr "クイック回答"
+
+#. translators: %d: the number of answers that match the search
+#: build/dashboard.js:19
+#, js-format
+msgid "%d found"
+msgstr "%d 件見つかりました"
+
+#: build/dashboard.js:19
+msgid "The questions people ask most"
+msgstr "よくある質問"
+
+#: build/dashboard.js:19
+msgid "No quick answer for that."
+msgstr "それに対するクイック回答はありません。"
+
+#: build/dashboard.js:19
+msgid "Ask in the forum"
+msgstr "フォーラムで質問"
+
+#: build/dashboard.js:19
+msgid "All questions and answers"
+msgstr "すべての質問と回答"
+
+#: build/dashboard.js:19
+msgid "Your site details"
+msgstr "サイトの詳細"
+
+#: build/dashboard.js:19
+msgid "Paste these into your forum topic or email, with the address of the page and what you see. They are only copied, never sent."
+msgstr "フォーラムのトピックやメールに、ページのアドレスと表示内容とともにこれを貼り付けてください。コピーされるだけで、送信されることはありません。"
+
+#: build/dashboard.js:19
+msgid "A review helps other people find it and keeps it free."
+msgstr "レビューは他の人がこのプラグインを見つける助けになり、無料での提供を続ける支えになります。"
+
+#: build/dashboard.js:19
+#: build/index.js:2
+msgid "More plugins"
+msgstr "その他のプラグイン"
+
+#: build/dashboard.js:19
+msgid "Source on GitHub"
+msgstr "GitHub のソースコード"
+
+#: build/dashboard.js:19
+msgid "Import polls"
+msgstr "投票をインポート"
+
+#: build/dashboard.js:19
+msgid "Moving from another poll plugin? Its polls become polls under Poll → All Polls, with their answers, multiple choice, closed state, end date and vote counts. Its tables are only read, nothing there changes."
+msgstr "他の投票プラグインから移行しますか？その投票は、回答、複数選択、終了状態、終了日、票数とともに 投票 → すべての投票 の投票になります。元のテーブルは読み取るだけで、何も変更しません。"
+
+#: build/dashboard.js:19
+msgid "Then turn the old plugin off: its shortcodes in your posts, such as [poll id=\"3\"], show the new polls by themselves."
+msgstr "その後、古いプラグインを停止してください。投稿内の [poll id=\"3\"] などのショートコードが、自動的に新しい投票を表示します。"
+
+#. translators: 1: a number of polls, 2: how many of them are imported
+#: build/dashboard.js:20
+#, js-format
+msgid "%1$s poll, %2$s imported"
+msgid_plural "%1$s polls, %2$s imported"
+msgstr[0] "%1$s 件の投票、%2$s 件をインポート"
+
+#. translators: 1: a number of polls, 2: a number of votes, 3: the other plugin's name
+#: build/dashboard.js:21
+#, js-format
+msgid "%1$s poll with %2$s votes imported from %3$s."
+msgid_plural "%1$s polls with %2$s votes imported from %3$s."
+msgstr[0] "%3$s から %1$s 件の投票（%2$s 票）をインポートしました。"
+
+#: build/dashboard.js:21
+msgid "Importing…"
+msgstr "インポート中…"
+
+#: build/dashboard.js:21
+msgid "Import"
+msgstr "インポート"
+
+#: build/dashboard.js:21
+msgid "Bring the vote counts too. They show as votes added by hand, dated the day the poll was made; people who voted before can vote again, because the old plugin keeps IP addresses and this one never does."
+msgstr "票数も移行します。投票の作成日を日付とする手動追加の票として表示されます。古いプラグインは IP アドレスを保存していますが、このプラグインは保存しないため、以前に投票した人も再度投票できます。"
+
+#: build/dashboard.js:21
+msgid "None"
+msgstr "なし"
+
+#: build/dashboard.js:21
+msgid "Free, and usually no puzzle for visitors."
+msgstr "無料で、通常は訪問者にパズルが出ません。"
+
+#: build/dashboard.js:21
+msgid "Free plan; visitors may get a picture puzzle."
+msgstr "無料プラン。訪問者に画像パズルが出ることがあります。"
+
+#: build/dashboard.js:21
+msgid "No box to tick; Google scores each vote. Choose \"Score based (v3)\" when you make the keys."
+msgstr "チェックボックスはなく、Google が各票をスコア化します。キーを作るときは「Score based (v3)」を選んでください。"
+
+#: build/dashboard.js:21
+msgid "Settings saved."
+msgstr "設定を保存しました。"
+
+#: build/dashboard.js:21
+#: build/index.js:8
+msgid "CAPTCHA"
+msgstr "CAPTCHA"
+
+#: build/dashboard.js:21
+msgid "Stops robots from voting. Pick a service and paste its two keys here once; then turn on CAPTCHA in a poll's Voting panel. Its script loads only on pages with such a poll."
+msgstr "ロボットの投票を防ぎます。サービスを選び、2つのキーをここに一度貼り付けてから、投票の「投票」パネルで CAPTCHA をオンにします。スクリプトはそのような投票があるページでのみ読み込まれます。"
+
+#: build/dashboard.js:21
+msgid "Service"
+msgstr "サービス"
+
+#: build/dashboard.js:21
+msgid "Get the keys"
+msgstr "キーを取得"
+
+#: build/dashboard.js:21
+msgid "Site key"
+msgstr "サイトキー"
+
+#: build/dashboard.js:21
+msgid "Secret key"
+msgstr "シークレットキー"
+
+#: build/dashboard.js:21
+#: build/dashboard.js:22
+msgid "Saved. Type a new one to change it."
+msgstr "保存済み。変更するには新しいキーを入力してください。"
+
+#: build/dashboard.js:21
+#: build/dashboard.js:22
+msgid "Saving…"
+msgstr "保存中…"
+
+#: build/dashboard.js:21
+#: build/dashboard.js:22
+msgid "Save settings"
+msgstr "設定を保存"
+
+#: build/dashboard.js:21
+msgid "CAPTCHA ready"
+msgstr "CAPTCHA 準備完了"
+
+#: build/dashboard.js:21
+msgid "CAPTCHA off"
+msgstr "CAPTCHA オフ"
+
+#: build/dashboard.js:21
+msgid "Where poll emails go, such as \"Email me each vote\" (turn it on in a poll's After voting settings). Your site sends them with WordPress; if they don't arrive, an SMTP plugin helps."
+msgstr "「票ごとにメールで通知」など、投票のメールの送り先です（投票の「投票後」設定でオンにします）。サイトは WordPress でメールを送ります。届かない場合は SMTP プラグインが役立ちます。"
+
+#: build/dashboard.js:21
+msgid "Send to"
+msgstr "送信先"
+
+#. translators: %s: the site's admin email address
+#: build/dashboard.js:22
+#, js-format
+msgid "One or more addresses, separated by commas. Empty: %s, the site's admin email."
+msgstr "1つ以上のアドレスをカンマ区切りで。空欄: %s（サイト管理者のメール）。"
+
+#: build/dashboard.js:22
+msgid "An email at 10, 100 or 1,000 votes, a weekly summary of every poll and the final results when a poll closes."
+msgstr "10・100・1,000 票でのメール、全投票の週間サマリー、投票終了時の最終結果。"
+
+#: build/dashboard.js:22
+#: build/dashboard.js:24
+msgid "See Pro"
+msgstr "Pro を見る"
+
+#: build/dashboard.js:22
+msgid "Mailchimp"
+msgstr "Mailchimp"
+
+#: build/dashboard.js:22
+msgid "Polls that ask for the voter's email can add it to a Mailchimp audience (turn on \"Add to Mailchimp\" in a poll's Voter details). The email and name are sent to Mailchimp only for those polls."
+msgstr "投票者のメールアドレスを尋ねる投票では、それを Mailchimp のオーディエンスに追加できます（投票の「投票者情報」で「Mailchimp に追加」をオン）。メールアドレスと名前は、その投票の分だけ Mailchimp に送られます。"
+
+#: build/dashboard.js:22
+msgid "Get an API key"
+msgstr "API キーを取得"
+
+#: build/dashboard.js:22
+msgid "API key"
+msgstr "API キー"
+
+#: build/dashboard.js:22
+msgid "Audience ID"
+msgstr "オーディエンス ID"
+
+#: build/dashboard.js:22
+msgid "In Mailchimp: Audience → All contacts → Settings → Audience name and defaults. Leave empty and save to turn Mailchimp off."
+msgstr "Mailchimp で: Audience → All contacts → Settings → Audience name and defaults。空欄で保存すると Mailchimp はオフになります。"
+
+#: build/dashboard.js:22
+msgid "Double opt-in: Mailchimp asks new people to confirm first (recommended)"
+msgstr "ダブルオプトイン: Mailchimp が新しい人にまず確認を求めます（推奨）"
+
+#: build/dashboard.js:22
+msgid "Checking…"
+msgstr "確認中…"
+
+#. translators: %s: the name of a Mailchimp audience
+#: build/dashboard.js:23
+#, js-format
+msgid "Connected: %s"
+msgstr "接続済み: %s"
+
+#: build/dashboard.js:23
+msgid "Mailchimp off"
+msgstr "Mailchimp オフ"
+
+#. translators: %s: an error message from Mailchimp
+#: build/dashboard.js:24
+#, js-format
+msgid "The last contact could not be added: %s"
+msgstr "最後の連絡先を追加できませんでした: %s"
+
+#: build/dashboard.js:24
+msgid "More apps"
+msgstr "その他のアプリ"
+
+#: build/dashboard.js:24
+msgid "Send each vote, with the voter's name and email, to Zapier, Make, Slack, Google Sheets or any app with a webhook, and add voters to FluentCRM or MailPoet."
+msgstr "投票者の名前とメールアドレスとともに、各票を Zapier、Make、Slack、Google スプレッドシート、または Webhook 対応のアプリへ送り、投票者を FluentCRM や MailPoet に追加します。"
+
+#: build/dashboard.js:24
+msgid "Try Pro without risk"
+msgstr "Pro をリスクなしで試す"
+
+#. translators: %d: number of days
+#: build/dashboard.js:25
+#, js-format
+msgid "If Pro is not right for you, tell us within %d days and you get all your money back, no questions asked."
+msgstr "Pro が合わなかった場合は、%d日以内にご連絡いただければ、理由を問わず全額返金します。"
+
+#: build/dashboard.js:25
+msgid "If Pro is not right for you, tell us and we will make it right."
+msgstr "Pro が合わなかった場合はご連絡ください。必ず対応します。"
+
+#. translators: %s: email address
+#: build/dashboard.js:26
+#, js-format
+msgid "Any problem or question? Email us at %s, a real person from our team will help you."
+msgstr "問題や質問がありましたら、%s までメールでお問い合わせください。チームのスタッフが対応します。"
+
+#: build/dashboard.js:26
+msgid "We build SoftIcon Poll for the people who use it, and your satisfaction comes first."
+msgstr "私たちは SoftIcon Poll を使う方々のために開発しており、お客様の満足を最優先にしています。"
+
+#. translators: %d: number of days
+#: build/dashboard.js:27
+#, js-format
+msgid "%d-day money-back guarantee"
+msgstr "%d日間返金保証"
+
+#. translators: %s: email address
+#: build/dashboard.js:28
+#, js-format
+msgid "Questions? %s"
+msgstr "ご質問は %s まで"
+
+#. translators: %d: percent off, e.g. 40
+#: build/dashboard.js:29
+#, js-format
+msgid "Black Friday: %d%% off"
+msgstr "ブラックフライデー: %d%% オフ"
+
+#: build/dashboard.js:29
+msgid "one-time"
+msgstr "買い切り"
+
+#: build/dashboard.js:29
+msgid "per year"
+msgstr "年額"
+
+#: build/dashboard.js:29
+msgid "per month"
+msgstr "月額"
+
+#. translators: %s: coupon code
+#: build/dashboard.js:30
+#, js-format
+msgid "Code %s is applied at checkout. The sale ends on 5 December."
+msgstr "コード %s は決済時に適用されます。セールは12月5日に終了します。"
+
+#: build/dashboard.js:30
+msgid "Unlimited websites"
+msgstr "サイト数無制限"
+
+#. translators: %d: number of websites
+#: build/dashboard.js:31
+#, js-format
+msgid "%d website"
+msgid_plural "%d websites"
+msgstr[0] "%dサイト"
+
+#: build/dashboard.js:31
+msgid "Get Pro"
+msgstr "Pro を入手"
+
+#. translators: %d: number of days
+#: build/dashboard.js:32
+#, js-format
+msgid "Start %d-day free trial"
+msgid_plural "Start %d-day free trial"
+msgstr[0] "%d日間の無料トライアルを開始"
+
+#. translators: %d: number of days
+#: build/dashboard.js:33
+#, js-format
+msgid "Try Pro free for %d day"
+msgid_plural "Try Pro free for %d days"
+msgstr[0] "Pro を%d日間無料で試す"
+
+#: build/dashboard.js:33
+msgid "Every Pro feature on one website. Cancel before the trial ends and you pay nothing."
+msgstr "1つのウェブサイトですべての Pro 機能を利用できます。トライアル終了前にキャンセルすれば料金はかかりません。"
+
+#: build/dashboard.js:33
+msgid "Every Pro feature on one website, no card needed. When the trial ends, pick a plan or keep using the free plugin."
+msgstr "1つのウェブサイトですべての Pro 機能を利用でき、カードは不要です。トライアル終了後は、プランを選ぶか無料版プラグインを使い続けてください。"
+
+#: build/dashboard.js:33
+msgid "The Pro plans could not be loaded right now. Please try again later."
+msgstr "現在 Pro プランを読み込めません。しばらくしてからもう一度お試しください。"
+
+#: build/dashboard.js:33
+msgid "SoftIcon Poll Pro is coming soon."
+msgstr "SoftIcon Poll Pro は近日公開予定です。"
+
+#: build/dashboard.js:33
+msgid "Pay once, use it for life"
+msgstr "一度の支払いで永久に使用"
+
+#: build/dashboard.js:33
+msgid "Pick your plan"
+msgstr "プランを選択"
+
+#: build/dashboard.js:33
+msgid "Every plan has all Pro features; pick how many websites you need."
+msgstr "どのプランにもすべての Pro 機能が含まれます。必要なウェブサイト数を選んでください。"
+
+#: build/dashboard.js:33
+msgid "Every free feature"
+msgstr "すべての無料機能"
+
+#: build/dashboard.js:33
+msgid "Secure checkout by Freemius. Pro replaces the free plugin and keeps every poll and vote."
+msgstr "Freemius による安全な決済。Pro は無料版の代わりになり、すべての投票と票をそのまま残します。"
+
+#: build/dashboard.js:33
+#: build/dashboard.js:35
+msgid "Compare Free and Pro"
+msgstr "無料版と Pro 版を比較"
+
+#: build/dashboard.js:33
+msgid "Included"
+msgstr "含まれる"
+
+#: build/dashboard.js:33
+msgid "Not included"
+msgstr "含まれない"
+
+#: build/dashboard.js:33
+msgid "In Free and Pro"
+msgstr "無料版と Pro 版"
+
+#: build/dashboard.js:33
+msgid "Only in Pro"
+msgstr "Pro 版のみ"
+
+#: build/dashboard.js:33
+msgid "Compare"
+msgstr "比較"
+
+#: build/dashboard.js:33
+msgid "Free vs Pro at a glance"
+msgstr "無料版と Pro 版の比較一覧"
+
+#. translators: %s: number of features
+#: build/dashboard.js:34
+#, js-format
+msgid "See what you get when you upgrade. %s features are only in Pro."
+msgstr "アップグレードで得られるものをご確認ください。%s 個の機能は Pro 版のみです。"
+
+#: build/dashboard.js:34
+msgid "Free"
+msgstr "無料版"
+
+#: build/dashboard.js:34
+msgid "Free forever, everything you need to run polls on your site."
+msgstr "ずっと無料。サイトで投票を運営するのに必要なものがすべてそろっています。"
+
+#: build/dashboard.js:34
+msgid "forever"
+msgstr "永久"
+
+#: build/dashboard.js:34
+msgid "You already have it"
+msgstr "すでにお持ちです"
+
+#: build/dashboard.js:34
+msgid "Plans for more websites"
+msgstr "より多くのウェブサイト向けプラン"
+
+#: build/dashboard.js:34
+msgid "Feature breakdown"
+msgstr "機能の内訳"
+
+#: build/dashboard.js:34
+msgid "Filter features"
+msgstr "機能を絞り込む"
+
+#: build/dashboard.js:34
+msgid "Filter features…"
+msgstr "機能を絞り込む…"
+
+#: build/dashboard.js:34
+msgid "Feature"
+msgstr "機能"
+
+#: build/dashboard.js:34
+msgid "No features match."
+msgstr "一致する機能はありません。"
+
+#: build/dashboard.js:34
+msgid "Saturday morning"
+msgstr "土曜日の午前"
+
+#: build/dashboard.js:34
+msgid "Friday evening"
+msgstr "金曜日の夜"
+
+#: build/dashboard.js:34
+msgid "Sunday afternoon"
+msgstr "日曜日の午後"
+
+#: build/dashboard.js:34
+msgid "7 days"
+msgstr "7日間"
+
+#: build/dashboard.js:34
+msgid "30 days"
+msgstr "30日間"
+
+#: build/dashboard.js:34
+msgid "90 days"
+msgstr "90日間"
+
+#: build/dashboard.js:34
+msgid "Download CSV"
+msgstr "CSV をダウンロード"
+
+#: build/dashboard.js:34
+msgid "Votes per day"
+msgstr "1日あたりの票数"
+
+#: build/dashboard.js:34
+msgid "Which day suits the workshop?"
+msgstr "ワークショップに都合の良い日は？"
+
+#: build/dashboard.js:34
+msgid "Share"
+msgstr "共有"
+
+#: build/dashboard.js:34
+msgid "Try it"
+msgstr "試してみる"
+
+#. translators: %s: the Pro feature, such as Poll analytics
+#: build/dashboard.js:35
+#, js-format
+msgid "A working demo of %s with sample data. Click around; nothing is saved."
+msgstr "サンプルデータを使った %s の動作デモです。自由にクリックしてください。何も保存されません。"
+
+#: build/dashboard.js:35
+msgid "Insights"
+msgstr "インサイト"
+
+#: build/dashboard.js:35
+msgid "Poll analytics"
+msgstr "投票のアナリティクス"
+
+#: build/dashboard.js:35
+msgid "See when people vote, how each answer does, and share a poll with a QR code."
+msgstr "いつ投票されたか、各回答の状況を確認し、QR コードで投票を共有できます。"
+
+#: build/dashboard.js:35
+msgid "Votes over time, by hour, day or month"
+msgstr "時間・日・月ごとの票の推移"
+
+#: build/dashboard.js:35
+msgid "Today, 7, 30 or 90 days, all time, or your own dates"
+msgstr "今日、7日、30日、90日、全期間、または任意の日付"
+
+#: build/dashboard.js:35
+msgid "Every vote or a summary of any period as a CSV file"
+msgstr "すべての票、または任意の期間の集計を CSV ファイルで"
+
+#: build/dashboard.js:35
+msgid "A QR code, a vote page and a full-screen presentation for each poll"
+msgstr "投票ごとの QR コード、投票ページ、全画面プレゼンテーション"
+
+#: build/dashboard.js:35
+msgid "See Pro plans"
+msgstr "Pro プランを見る"
+
+#: build/dashboard.js:35
+msgid "Watch it in action"
+msgstr "実際の動作を見る"
+
+#: build/index.js:2
+#, js-format
+msgid "%s color"
+msgstr "%s の色"
+
+#: build/index.js:2
+msgid "(opens in a new tab)"
+msgstr "(新しいタブで開く)"
+
+#: build/index.js:2
+msgid "General"
+msgstr "一般"
+
+#: build/index.js:2
+msgid "Style"
+msgstr "スタイル"
+
+#: build/index.js:2
+#: build/index.js:7
+msgid "After voting"
+msgstr "投票後"
+
+#: build/index.js:2
+msgid "Always"
+msgstr "常に"
+
+#: build/index.js:2
+msgid "When closed"
+msgstr "終了時"
+
+#: build/index.js:2
+msgid "Never"
+msgstr "表示しない"
+
+#: build/index.js:2
+msgid "On a date"
+msgstr "指定日"
+
+#: build/index.js:2
+msgid "Both"
+msgstr "両方"
+
+#: build/index.js:2
+msgid "Percent"
+msgstr "割合"
+
+#: build/index.js:2
+#: build/poll-list/index.js:1
+msgid "List"
+msgstr "リスト"
+
+#: build/index.js:2
+msgid "2 cols"
+msgstr "2列"
+
+#: build/index.js:2
+msgid "3 cols"
+msgstr "3列"
+
+#: build/index.js:2
+msgid "4 cols"
+msgstr "4列"
+
+#: build/index.js:2
+msgid "Once"
+msgstr "1回のみ"
+
+#: build/index.js:2
+msgid "Hourly"
+msgstr "1時間ごと"
+
+#: build/index.js:2
+msgid "Daily"
+msgstr "毎日"
+
+#: build/index.js:2
+msgid "Weekly"
+msgstr "毎週"
+
+#: build/index.js:2
+msgid "Monthly"
+msgstr "毎月"
+
+#: build/index.js:2
+msgid "Get support"
+msgstr "サポートを受ける"
+
+#: build/index.js:2
+msgid "Rate Poll"
+msgstr "Poll を評価"
+
+#: build/index.js:3
+msgid "Rating"
+msgstr "評価"
+
+#: build/index.js:3
+msgid "Like / Dislike"
+msgstr "いいね / よくないね"
+
+#: build/index.js:3
+msgid "Stars"
+msgstr "星"
+
+#: build/index.js:3
+msgid "Faces"
+msgstr "顔"
+
+#: build/index.js:3
+msgid "Pro feature"
+msgstr "Pro 機能"
+
+#: build/index.js:3
+msgid "Unlock with Pro"
+msgstr "Pro でロック解除"
+
+#: build/index.js:3
+msgid "Short text"
+msgstr "短いテキスト"
+
+#: build/index.js:3
+msgid "Long text"
+msgstr "長いテキスト"
+
+#: build/index.js:3
+msgid "Number"
+msgstr "数値"
+
+#: build/index.js:3
+msgid "Phone"
+msgstr "スマートフォン"
+
+#: build/index.js:3
+msgid "Choice list"
+msgstr "選択リスト"
+
+#: build/index.js:3
+msgid "Checkbox"
+msgstr "チェックボックス"
+
+#: build/index.js:3
+msgid "More fields"
+msgstr "その他の項目"
+
+#: build/index.js:3
+msgid "Ask for more, such as the city, a phone number, a choice from a list or a checkbox. They are saved with the vote and shown in the vote log and the votes CSV."
+msgstr "市区町村、電話番号、リストからの選択、チェックボックスなど、さらに情報を尋ねます。票とともに保存され、投票ログと票の CSV に表示されます。"
+
+#. translators: %d: the field's position, like 1
+#: build/index.js:4
+#, js-format
+msgid "Field %d"
+msgstr "項目 %d"
+
+#: build/index.js:4
+msgid "City"
+msgstr "市区町村"
+
+#: build/index.js:4
+msgid "Choices, one per line"
+msgstr "選択肢（1行に1つ）"
+
+#: build/index.js:4
+msgid "Required"
+msgstr "必須"
+
+#: build/index.js:4
+#: build/index.js:11
+msgid "Remove"
+msgstr "削除"
+
+#: build/index.js:4
+msgid "A field without a label is not shown."
+msgstr "ラベルのない項目は表示されません。"
+
+#: build/index.js:4
+msgid "Add a field"
+msgstr "項目を追加"
+
+#: build/index.js:6
+msgid "Refresh"
+msgstr "更新"
+
+#: build/index.js:6
+msgid "Reset votes"
+msgstr "票をリセット"
+
+#: build/index.js:6
+msgid "Reset votes?"
+msgstr "票をリセットしますか？"
+
+#: build/index.js:6
+msgid "Every vote of this poll is deleted and everyone can vote again. This cannot be undone."
+msgstr "この投票のすべての票が削除され、誰でももう一度投票できるようになります。元に戻すことはできません。"
+
+#: build/index.js:6
+msgid "The votes show here once the post is saved."
+msgstr "投稿を保存すると、ここに票が表示されます。"
+
+#: build/index.js:6
+msgid "A message for each answer"
+msgstr "回答ごとのメッセージ"
+
+#: build/index.js:6
+msgid "Voters see the message of the answer they picked instead of the thank-you message, such as a tip, a fact or a next step. Leave one empty for the thank-you message."
+msgstr "投票者には、お礼メッセージの代わりに選んだ回答のメッセージ（ヒント、豆知識、次のステップなど）が表示されます。空欄にするとお礼メッセージが表示されます。"
+
+#: build/index.js:7
+msgid "Link after voting"
+msgstr "投票後のリンク"
+
+#: build/index.js:7
+msgid "A button under the poll for people who voted, such as your newsletter, a product or the full report. Leave empty for none."
+msgstr "投票した人向けに、ニュースレター、商品、詳しいレポートなどへのボタンを投票の下に表示します。空欄なら表示しません。"
+
+#: build/index.js:7
+msgid "Start the link with https:// or with / for a page of this site."
+msgstr "リンクは https:// で始めるか、このサイトのページなら / で始めてください。"
+
+#: build/index.js:7
+#: build/index.js:8
+msgid "Button text"
+msgstr "ボタンのテキスト"
+
+#: build/index.js:7
+msgid "Leave empty for \"Continue\" in the visitor's language."
+msgstr "空欄にすると、訪問者の言語で「続ける」と表示します。"
+
+#: build/index.js:7
+#: build/view.js:6
+msgid "Continue"
+msgstr "続ける"
+
+#: build/index.js:7
+msgid "Go there right after voting"
+msgstr "投票直後にそのページへ移動"
+
+#: build/index.js:7
+msgid "Voters are taken to the link a moment after the thank-you, instead of clicking the button. Only for pages of this site; a link to another site stays a button. People who come back still see the button."
+msgstr "投票者はボタンをクリックせず、お礼の少し後にリンク先へ移動します。このサイトのページのみ対象で、他のサイトへのリンクはボタンのままです。戻ってきた人には引き続きボタンが表示されます。"
+
+#: build/index.js:7
+msgid "Email:"
+msgstr "メール:"
+
+#: build/index.js:7
+msgid "This poll was set up with SoftIcon Poll Pro (a password or written answers), so it stays closed on the page while Pro is not active."
+msgstr "この投票は SoftIcon Poll Pro（パスワードまたは記述回答）で設定されているため、Pro が有効でない間はページ上で終了状態のままです。"
+
+#: build/index.js:7
+msgid "Poll type"
+msgstr "投票の種類"
+
+#: build/index.js:7
+msgid "Answers: you write them. Rating: stars or faces, with the average in the results. Like / Dislike: two thumbs. A rating and Like / Dislike vote with one click. Your written answers are kept if you switch back."
+msgstr "回答: 自分で書きます。評価: 星または顔で、結果に平均が表示されます。いいね / よくないね: 2つの親指。評価と「いいね / よくないね」はワンクリックで投票します。切り替えても、書いた回答は保持されます。"
+
+#: build/index.js:7
+msgid "Rate with"
+msgstr "評価の方法"
+
+#: build/index.js:7
+msgid "Number of stars"
+msgstr "星の数"
+
+#: build/index.js:7
+msgid "From 3 to 10."
+msgstr "3〜10。"
+
+#: build/index.js:7
+msgid "Allow more than one answer"
+msgstr "複数回答を許可"
+
+#: build/index.js:7
+msgid "Visitors tick boxes instead of picking one answer."
+msgstr "訪問者は1つの回答を選ぶ代わりにチェックボックスにチェックを入れます。"
+
+#: build/index.js:7
+msgid "Most answers per visitor"
+msgstr "訪問者1人あたりの最大回答数"
+
+#: build/index.js:7
+msgid "0 means any number of answers."
+msgstr "0 は回答数の制限なしです。"
+
+#: build/index.js:7
+msgid "Shuffle the answers"
+msgstr "回答をシャッフル"
+
+#: build/index.js:7
+msgid "Each visitor sees the answers in a new order, so the first one gets no extra votes. The editor and the results keep your order."
+msgstr "訪問者ごとに回答の順番が変わるため、最初の回答に票が偏りません。エディターと結果はあなたの順番のままです。"
+
+#: build/index.js:7
+msgid "\"Other\" with a text box"
+msgstr "テキスト欄付きの「その他」"
+
+#: build/index.js:7
+msgid "A last answer where visitors write their own. It is counted like the others; what they write is listed under Poll → Dashboard → Polls and in the votes CSV."
+msgstr "訪問者が自分で書く最後の回答です。他の回答と同様に数えられ、書かれた内容は 投票 → ダッシュボード → 投票一覧 と票の CSV に表示されます。"
+
+#: build/index.js:7
+msgid "Answer text"
+msgstr "回答のテキスト"
+
+#: build/index.js:7
+msgid "Leave empty for \"Other\" in the visitor's language."
+msgstr "空欄にすると、訪問者の言語で「その他」と表示します。"
+
+#: build/index.js:7
+msgid "It shows on the page as the last answer, after the ones you wrote."
+msgstr "ページでは、あなたが書いた回答の後に最後の回答として表示されます。"
+
+#: build/index.js:7
+msgid "Layout"
+msgstr "レイアウト"
+
+#: build/index.js:7
+msgid "Columns show the answers as cards, best with an image on each answer. Phones show two columns at most."
+msgstr "列表示では回答をカードで表示します。各回答に画像があると最適です。スマートフォンでは最大2列です。"
+
+#: build/index.js:7
+msgid "Write the answers in the block. Press Enter for the next one."
+msgstr "ブロックに回答を書きます。Enter で次の回答へ。"
+
+#: build/index.js:7
+msgid "Results"
+msgstr "結果"
+
+#: build/index.js:7
+msgid "Show results"
+msgstr "結果を表示"
+
+#: build/index.js:7
+msgid "When visitors see the votes. Always adds a \"View results\" link before voting. With Never, visitors never see them; people who can edit this post see them here and on the page. On a date keeps them hidden until the day you announce them."
+msgstr "訪問者が票を見られるタイミングです。「常に」は投票前に「結果を見る」リンクを追加します。「表示しない」では訪問者は結果を見られず、この投稿を編集できる人だけがここやページで見られます。「指定日」は発表する日まで結果を隠します。"
+
+#: build/index.js:7
+msgid "Results date"
+msgstr "結果の公開日"
+
+#: build/index.js:7
+msgid "From this time on, everyone sees the results, in your site's time zone. If the poll closes first, they show then."
+msgstr "この時刻から、サイトのタイムゾーンで全員が結果を見られます。それより先に投票が終了した場合は、その時点で表示されます。"
+
+#: build/index.js:7
+msgid "Pick a date"
+msgstr "日付を選択"
+
+#: build/index.js:7
+msgid "Pick a date, or the results show only when the poll closes."
+msgstr "日付を選んでください。選ばない場合、結果は投票終了時にのみ表示されます。"
+
+#: build/index.js:7
+msgid "Show as"
+msgstr "表示形式"
+
+#: build/index.js:7
+msgid "Total votes"
+msgstr "総票数"
+
+#: build/index.js:7
+msgid "The number of people who voted, under the results."
+msgstr "結果の下に投票した人数を表示します。"
+
+#: build/index.js:7
+msgid "Most votes first"
+msgstr "票の多い順"
+
+#: build/index.js:7
+msgid "The results are sorted by votes. Answers with the same number keep their order."
+msgstr "結果を票数で並べ替えます。同じ票数の回答は元の順番のままです。"
+
+#: build/index.js:7
+msgid "Results that update by themselves while people watch, pie, donut and column charts, and results shown only after enough votes or to some roles are available in Pro."
+msgstr "見ている間に自動で更新される結果、円グラフ・ドーナツグラフ・縦棒グラフ、十分な票が集まった後や特定の権限グループだけに表示する結果は Pro で利用できます。"
+
+#: build/index.js:7
+msgid "Texts"
+msgstr "テキスト"
+
+#: build/index.js:7
+msgid "Vote button"
+msgstr "投票ボタン"
+
+#: build/index.js:7
+msgid "Leave empty for \"Vote\" in the visitor's language."
+msgstr "空欄にすると、訪問者の言語で「投票する」と表示します。"
+
+#: build/index.js:7
+msgid "Thank-you message"
+msgstr "お礼メッセージ"
+
+#: build/index.js:7
+msgid "Shown after voting. Leave empty for \"Thanks for voting!\" in the visitor's language."
+msgstr "投票後に表示されます。空欄にすると、訪問者の言語で「投票ありがとうございました！」と表示します。"
+
+#: build/index.js:7
+msgid "Voters often vote and leave. Show each answer its own message, and send them on to your next page."
+msgstr "投票者は投票してすぐ帰ってしまいがちです。回答ごとにメッセージを表示し、次のページへ案内しましょう。"
+
+#: build/index.js:7
+msgid "Share buttons"
+msgstr "共有ボタン"
+
+#: build/index.js:7
+msgid "After voting, people see buttons to share the poll on Facebook, X, LinkedIn, WhatsApp and by email, and to copy its link. More visitors, more votes."
+msgstr "投票後、Facebook、X、LinkedIn、WhatsApp、メールで投票を共有したり、リンクをコピーしたりするボタンが表示されます。訪問者が増えれば票も増えます。"
+
+#: build/index.js:7
+msgid "Email me each vote"
+msgstr "票ごとにメールで通知"
+
+#. translators: %s: email addresses
+#: build/index.js:8
+#, js-format
+msgid "A short email with the answer and the results so far, to %s. Change the address under Poll → Dashboard → Manage → Settings."
+msgstr "回答と現在の結果を記した短いメールを %s に送ります。アドレスは 投票 → ダッシュボード → 管理 → 設定 で変更できます。"
+
+#: build/index.js:8
+msgid "the site's admin email"
+msgstr "サイト管理者のメール"
+
+#: build/index.js:8
+msgid "An email at 10, 100 or 1,000 votes, a weekly summary and the final results when the poll closes are available in Pro."
+msgstr "10・100・1,000 票でのメール、週間サマリー、投票終了時の最終結果は Pro で利用できます。"
+
+#: build/index.js:8
+msgid "Voter details"
+msgstr "投票者情報"
+
+#: build/index.js:8
+msgid "Turn votes into leads: ask for the name and email, and add voters to Mailchimp."
+msgstr "票をリードに変える: 名前とメールアドレスを尋ね、投票者を Mailchimp に追加します。"
+
+#: build/index.js:8
+msgid "Ask for the name"
+msgstr "名前を尋ねる"
+
+#: build/index.js:8
+msgid "A Name field above the Vote button."
+msgstr "投票ボタンの上に名前欄を表示します。"
+
+#: build/index.js:8
+msgid "Ask for the email"
+msgstr "メールアドレスを尋ねる"
+
+#: build/index.js:8
+msgid "An Email field above the Vote button. Good for giveaways, follow-ups and growing your list."
+msgstr "投票ボタンの上にメールアドレス欄を表示します。プレゼント企画、フォローアップ、リストの拡大に役立ちます。"
+
+#: build/index.js:8
+msgid "Name and email required"
+msgstr "名前とメールアドレスを必須にする"
+
+#: build/index.js:8
+msgid "Off: visitors may leave the name and email empty and still vote. Your own fields have their own Required box."
+msgstr "オフ: 訪問者は名前とメールアドレスを空欄のままでも投票できます。独自の項目にはそれぞれ「必須」のチェックがあります。"
+
+#: build/index.js:8
+msgid "Consent checkbox"
+msgstr "同意チェックボックス"
+
+#: build/index.js:8
+msgid "A box visitors tick to agree, such as to get your newsletter. Leave empty for none. With a box, the details are kept only when it is ticked."
+msgstr "ニュースレターの受け取りなど、訪問者が同意するためにチェックするボックスです。空欄なら表示しません。ボックスがある場合、チェックされたときだけ情報が保存されます。"
+
+#: build/index.js:8
+msgid "I agree to get emails from this site."
+msgstr "このサイトからのメール受信に同意します。"
+
+#: build/index.js:8
+msgid "Add to Mailchimp"
+msgstr "Mailchimp に追加"
+
+#: build/index.js:8
+msgid "The email (and name) goes to your Mailchimp audience a moment after the vote. Set the API key and audience once under Poll → Dashboard → Manage → Settings."
+msgstr "メールアドレス（と名前）は投票の少し後に Mailchimp のオーディエンスに送られます。API キーとオーディエンスは 投票 → ダッシュボード → 管理 → 設定 で一度設定してください。"
+
+#: build/index.js:8
+msgid "No Mailchimp audience is set up yet."
+msgstr "Mailchimp のオーディエンスがまだ設定されていません。"
+
+#: build/index.js:8
+msgid "Set it up"
+msgstr "設定する"
+
+#: build/index.js:8
+msgid "The details are listed with each vote under Poll → Dashboard → Polls → Votes, and in the votes CSV. Mention them in your privacy policy."
+msgstr "情報は 投票 → ダッシュボード → 投票一覧 → 票 で各票とともに一覧表示され、票の CSV にも含まれます。プライバシーポリシーで触れておいてください。"
+
+#: build/index.js:8
+msgid "Sending the details to FluentCRM, Zapier or any app with a webhook is available in Pro."
+msgstr "FluentCRM、Zapier、Webhook 対応のアプリへの情報送信は Pro で利用できます。"
+
+#: build/index.js:8
+msgid "Voting"
+msgstr "投票"
+
+#: build/index.js:8
+msgid "Only logged-in users"
+msgstr "ログインしたユーザーのみ"
+
+#: build/index.js:8
+msgid "Visitors who are not logged in see a link to log in. Each account votes once."
+msgstr "ログインしていない訪問者にはログイン用のリンクが表示されます。各アカウントは1回投票できます。"
+
+#: build/index.js:8
+msgid "Each visitor votes once, checked by browser and by a scrambled form of the IP address. The address itself is never saved."
+msgstr "各訪問者は1回投票できます。ブラウザーと IP アドレスの暗号化形式で確認し、アドレス自体は保存しません。"
+
+#: build/index.js:8
+msgid "Each visitor votes"
+msgstr "訪問者の投票頻度"
+
+#: build/index.js:8
+msgid "Daily lets the same person vote again every day, as in a contest. The day, hour and week follow the site's time zone."
+msgstr "「毎日」にすると、コンテストのように同じ人が毎日もう一度投票できます。日・時間・週はサイトのタイムゾーンに従います。"
+
+#: build/index.js:8
+msgid "Start over"
+msgstr "最初からやり直す"
+
+#: build/index.js:8
+msgid "A fresh poll every day, week (from Monday) or month, such as \"Question of the week\": the results count from the start of the period and everyone votes again. Earlier votes are kept in the vote log and the votes CSV."
+msgstr "「今週の質問」のように、毎日・毎週（月曜日から）・毎月新しい投票にします。結果は期間の初めから数え、全員がもう一度投票します。以前の票は投票ログと票の CSV に残ります。"
+
+#: build/index.js:8
+msgid "Allow changing the vote"
+msgstr "投票の変更を許可"
+
+#: build/index.js:8
+msgid "Voters see a \"Change your vote\" link under the results while the poll is open. Only when the vote is surely theirs: by account, or by the same browser."
+msgstr "投票が開いている間、投票者には結果の下に「投票を変更」リンクが表示されます。アカウントまたは同じブラウザーにより、本人の票と確実にわかる場合のみです。"
+
+#: build/index.js:8
+msgid "Only these roles vote"
+msgstr "投票できる権限グループ"
+
+#: build/index.js:8
+msgid "None ticked: everyone can vote. Ticked: visitors log in, and only accounts with one of these roles vote."
+msgstr "チェックなし: 誰でも投票できます。チェックあり: 訪問者はログインし、いずれかの権限グループを持つアカウントだけが投票できます。"
+
+#: build/index.js:8
+msgid "With roles ticked, visitors must log in to vote."
+msgstr "権限グループにチェックがある場合、訪問者は投票するためにログインが必要です。"
+
+#: build/index.js:8
+msgid "Visitors prove they are not a robot before the vote counts. Set the service and its keys once under Poll → Dashboard → Manage → Settings."
+msgstr "票が数えられる前に、訪問者はロボットでないことを証明します。サービスとキーは 投票 → ダッシュボード → 管理 → 設定 で一度設定してください。"
+
+#: build/index.js:8
+msgid "No CAPTCHA service is set up yet, so votes are not checked."
+msgstr "CAPTCHA サービスがまだ設定されていないため、票は確認されません。"
+
+#: build/index.js:8
+msgid "Poll closed"
+msgstr "投票を終了"
+
+#: build/index.js:8
+msgid "No more votes. Visitors see the results unless they are set to Never."
+msgstr "これ以上投票できません。結果が「表示しない」でなければ、訪問者は結果を見られます。"
+
+#: build/index.js:8
+msgid "Start date"
+msgstr "開始日"
+
+#: build/index.js:8
+msgid "The poll opens by itself at this time, in your site's time zone. Until then visitors see the question and when voting opens."
+msgstr "投票はサイトのタイムゾーンでこの時刻に自動で始まります。それまで訪問者には質問と投票の開始日時が表示されます。"
+
+#: build/index.js:8
+msgid "Open now"
+msgstr "今すぐ開始"
+
+#: build/index.js:8
+msgid "End date"
+msgstr "終了日"
+
+#: build/index.js:8
+msgid "The poll closes by itself at this time, in your site's time zone."
+msgstr "投票はサイトのタイムゾーンでこの時刻に自動で終了します。"
+
+#: build/index.js:8
+msgid "Set an end date"
+msgstr "終了日を設定"
+
+#: build/index.js:8
+msgid "The start date is after the end date, so the poll never opens."
+msgstr "開始日が終了日より後なので、投票が始まることはありません。"
+
+#: build/index.js:8
+msgid "Countdown"
+msgstr "カウントダウン"
+
+#: build/index.js:8
+msgid "Shows the time left, like \"Voting opens in 2 days\" or \"Voting ends in 3 hours\", instead of the date."
+msgstr "日付の代わりに「投票開始まであと2日」「投票終了まであと3時間」のように残り時間を表示します。"
+
+#: build/index.js:8
+msgid "The end date has passed, the poll is closed."
+msgstr "終了日を過ぎたため、投票は終了しました。"
+
+#: build/index.js:8
+msgid "A vote limit that closes the poll by itself after a number of votes is available in Pro."
+msgstr "一定の票数で投票を自動終了する票数の上限は Pro で利用できます。"
+
+#: build/index.js:8
+msgid "Every single vote, to delete a fake one or add votes counted on paper, is under Poll → Dashboard → Polls → Votes."
+msgstr "不正票の削除や、紙で数えた票の追加など、1票ずつの管理は 投票 → ダッシュボード → 投票一覧 → 票 で行えます。"
+
+#: build/index.js:8
+msgid "Live results & sharing"
+msgstr "ライブ結果と共有"
+
+#: build/index.js:8
+msgid "Results that update by themselves, a share link, a QR code and a full-screen presentation for events and classes are available in Pro."
+msgstr "自動で更新される結果、共有リンク、QR コード、イベントや授業向けの全画面プレゼンテーションは Pro で利用できます。"
+
+#: build/index.js:8
+msgid "Who sees the results"
+msgstr "結果を見られる人"
+
+#: build/index.js:8
+msgid "Showing the results only after a number of votes, or only to the user roles you choose, is available in Pro."
+msgstr "一定の票数が集まった後や、選んだユーザー権限グループだけに結果を表示する機能は Pro で利用できます。"
+
+#: build/index.js:8
+msgid "Colors"
+msgstr "色"
+
+#: build/index.js:8
+msgid "Background"
+msgstr "背景"
+
+#: build/index.js:8
+msgid "Text"
+msgstr "テキスト"
+
+#: build/index.js:8
+msgid "Accent"
+msgstr "アクセント"
+
+#: build/index.js:8
+msgid "Bar background"
+msgstr "バーの背景"
+
+#: build/index.js:8
+msgid "Border"
+msgstr "枠線"
+
+#: build/index.js:8
+msgid "Button"
+msgstr "ボタン"
+
+#: build/index.js:8
+msgid "Accent colors the bars, the chosen answer and the Vote button. Button colors win over the accent. Without either the button follows your theme. Font size and corner radius are in the Typography and Border panels. The toolbar's chart button previews the results."
+msgstr "アクセントカラーはバー、選んだ回答、投票ボタンに使われます。ボタンの色はアクセントより優先されます。どちらもない場合、ボタンはテーマに従います。文字サイズと角の丸みは「タイポグラフィ」と「枠線」パネルにあります。ツールバーのグラフボタンで結果をプレビューできます。"
+
+#: build/index.js:8
+msgid "Result bars"
+msgstr "結果のバー"
+
+#: build/index.js:8
+msgid "Animate the bars"
+msgstr "バーをアニメーション"
+
+#: build/index.js:8
+msgid "The bars grow when the results appear. Visitors who prefer less motion see them without it."
+msgstr "結果が表示されるとバーが伸びます。動きを減らす設定の訪問者には、アニメーションなしで表示されます。"
+
+#: build/index.js:8
+msgid "Results chart"
+msgstr "結果のグラフ"
+
+#: build/index.js:8
+msgid "Showing the results as columns, a pie or a donut, each answer in its own color, is available in Pro."
+msgstr "回答ごとに色を分けて、縦棒グラフ・円グラフ・ドーナツグラフで結果を表示する機能は Pro で利用できます。"
+
+#: build/index.js:8
+msgid "Publish the poll first, the shortcode shows only published polls."
+msgstr "先に投票を公開してください。ショートコードは公開済みの投票だけを表示します。"
+
+#: build/index.js:8
+msgid "Paste it in the Classic Editor, a widget, or a page builder: the Shortcode widget in Elementor, a Code module in Divi, an HTML module in Beaver Builder, a Text Block in WPBakery, or the Shortcode element in Bricks and Oxygen."
+msgstr "クラシックエディター、ウィジェット、またはページビルダーに貼り付けます: Elementor の Shortcode ウィジェット、Divi の Code モジュール、Beaver Builder の HTML モジュール、WPBakery の Text Block、Bricks や Oxygen の Shortcode 要素。"
+
+#: build/index.js:8
+#: build/view.js:1
+#, js-format
+msgid "%1$d%%"
+msgstr "%1$d%%"
+
+#: build/index.js:8
+#: build/index.js:10
+#: build/view.js:1
+#: build/view.js:9
+#, js-format
+msgid "%s vote"
+msgid_plural "%s votes"
+msgstr[0] "%s 票"
+
+#. translators: %1$d: a share of the votes, like 40
+#: build/index.js:9
+msgid "Sample results, this poll has no votes yet."
+msgstr "サンプルの結果です。この投票にはまだ票がありません。"
+
+#. translators: 1: the average rating, like 4.2, 2: the highest rating, like 5
+#: build/index.js:10
+#: build/view.js:3
+#, js-format
+msgid "%1$s out of %2$s"
+msgstr "%2$s 中 %1$s"
+
+#: build/index.js:10
+#: build/view.js:9
+#, js-format
+msgid "%s voter"
+msgid_plural "%s voters"
+msgstr[0] "投票者 %s 人"
+
+#: build/index.js:11
+msgid "This link cannot be used here."
+msgstr "このリンクはここでは使えません。"
+
+#: build/index.js:11
+msgid "Apply"
+msgstr "適用"
+
+#: build/index.js:11
+msgid "Change video or sound"
+msgstr "動画または音声を変更"
+
+#: build/index.js:11
+msgid "Add video or sound"
+msgstr "動画または音声を追加"
+
+#: build/index.js:11
+msgid "Video or sound"
+msgstr "動画または音声"
+
+#: build/index.js:11
+msgid "Media Library"
+msgstr "メディアライブラリ"
+
+#: build/index.js:11
+msgid "Or paste a link"
+msgstr "またはリンクを貼り付け"
+
+#: build/index.js:11
+msgid "YouTube, Vimeo, or an MP4 or MP3 file. YouTube and Vimeo load only when the visitor clicks play."
+msgstr "YouTube、Vimeo、または MP4・MP3 ファイル。YouTube と Vimeo は訪問者が再生をクリックしたときだけ読み込まれます。"
+
+#: build/index.js:11
+msgid "Change link"
+msgstr "リンクを変更"
+
+#: build/index.js:11
+msgid "Add link"
+msgstr "リンクを追加"
+
+#: build/index.js:11
+msgid "Link"
+msgstr "リンク"
+
+#: build/index.js:11
+msgid "A page about this answer"
+msgstr "この回答についてのページ"
+
+#: build/index.js:11
+msgid "A small link icon beside the answer opens it in a new tab, such as the product or the person."
+msgstr "回答の横の小さなリンクアイコンで、商品や人物などのページを新しいタブで開きます。"
+
+#: build/index.js:11
+msgid "Bar color"
+msgstr "バーの色"
+
+#: build/index.js:11
+msgid "The color of this answer in the results, such as a team or brand color. Empty: the accent color."
+msgstr "結果でのこの回答の色です（チームやブランドの色など）。空欄: アクセントカラー。"
+
+#: build/index.js:11
+msgid "Write your question and at least two answers, right here in the block."
+msgstr "質問と2つ以上の回答を、このブロックに直接書いてください。"
+
+#: build/index.js:11
+msgid "Give the poll a title, then click Publish."
+msgstr "投票にタイトルを付けて、「公開」をクリックします。"
+
+#: build/index.js:11
+msgid "Copy its shortcode from the Shortcode panel in the sidebar and paste it in your page: the Classic Editor, an Elementor Shortcode widget or any page builder."
+msgstr "サイドバーの「ショートコード」パネルからショートコードをコピーし、ページに貼り付けます: クラシックエディター、Elementor の Shortcode ウィジェット、または任意のページビルダー。"
+
+#: build/index.js:11
+msgid "Choose when the results show, and the colors, in the sidebar on the right."
+msgstr "結果を表示するタイミングと色は、右側のサイドバーで選びます。"
+
+#: build/index.js:11
+msgid "Click Publish: the poll shows on the page."
+msgstr "「公開」をクリックすると、ページに投票が表示されます。"
+
+#: build/index.js:11
+msgid "Yes / No poll"
+msgstr "はい / いいえ の投票"
+
+#: build/index.js:11
+msgid "A quick question with a Yes and a No."
+msgstr "「はい」と「いいえ」で答える簡単な質問。"
+
+#: build/index.js:11
+msgid "yes"
+msgstr "はい"
+
+#: build/index.js:11
+msgid "no"
+msgstr "いいえ"
+
+#: build/index.js:11
+msgid "feedback"
+msgstr "フィードバック"
+
+#: build/index.js:11
+msgid "helpful"
+msgstr "役に立った"
+
+#: build/index.js:11
+msgid "Was this article helpful?"
+msgstr "この記事は役に立ちましたか？"
+
+#: build/index.js:11
+msgid "No"
+msgstr "いいえ"
+
+#: build/index.js:11
+msgid "Rating poll"
+msgstr "評価の投票"
+
+#: build/index.js:11
+msgid "Visitors rate from 1 to 5 stars."
+msgstr "訪問者が星1〜5で評価します。"
+
+#: build/index.js:11
+msgid "rating"
+msgstr "評価"
+
+#: build/index.js:11
+msgid "stars"
+msgstr "星"
+
+#: build/index.js:11
+msgid "score"
+msgstr "スコア"
+
+#: build/index.js:11
+msgid "review"
+msgstr "レビュー"
+
+#: build/index.js:11
+msgid "How would you rate this?"
+msgstr "これをどう評価しますか？"
+
+#: build/index.js:11
+msgid "Poor"
+msgstr "いまいち"
+
+#: build/index.js:11
+msgid "Reactions poll"
+msgstr "リアクションの投票"
+
+#: build/index.js:11
+msgid "Visitors react with an emoji."
+msgstr "訪問者が絵文字でリアクションします。"
+
+#: build/index.js:11
+msgid "reaction"
+msgstr "リアクション"
+
+#: build/index.js:11
+msgid "emoji"
+msgstr "絵文字"
+
+#: build/index.js:11
+msgid "like"
+msgstr "いいね"
+
+#: build/index.js:11
+msgid "mood"
+msgstr "気分"
+
+#: build/index.js:11
+msgid "What do you think?"
+msgstr "どう思いますか？"
+
+#: build/index.js:11
+msgid "Love"
+msgstr "大好き"
+
+#: build/index.js:11
+msgid "Funny"
+msgstr "おもしろい"
+
+#: build/index.js:11
+msgid "Surprised"
+msgstr "びっくり"
+
+#: build/index.js:11
+msgid "Multiple choice poll"
+msgstr "複数選択の投票"
+
+#: build/index.js:11
+msgid "Visitors tick every answer that fits."
+msgstr "訪問者は当てはまる回答すべてにチェックを入れます。"
+
+#: build/index.js:11
+msgid "checkbox"
+msgstr "チェックボックス"
+
+#: build/index.js:11
+msgid "multiple"
+msgstr "複数"
+
+#: build/index.js:11
+msgid "survey"
+msgstr "アンケート"
+
+#: build/index.js:11
+msgid "Which of these do you use?"
+msgstr "このうちどれを使っていますか？"
+
+#: build/index.js:11
+msgid "Your poll is ready. Give it a title and click Publish, then copy its shortcode from the Shortcode panel in the sidebar."
+msgstr "投票の準備ができました。タイトルを付けて「公開」をクリックし、サイドバーの「ショートコード」パネルからショートコードをコピーしてください。"
+
+#: build/index.js:11
+msgid "Your poll is ready. Choose when the results show in the sidebar, then click Publish."
+msgstr "投票の準備ができました。サイドバーで結果を表示するタイミングを選び、「公開」をクリックしてください。"
+
+#: build/index.js:13
+msgid "Add answer"
+msgstr "回答を追加"
+
+#: build/index.js:13
+msgid "Preview results"
+msgstr "結果をプレビュー"
+
+#: build/index.js:13
+msgid "Ask a question…"
+msgstr "質問を入力…"
+
+#: build/index.js:13
+#: build/view.js:2
+msgid "Write your answer"
+msgstr "回答を入力"
+
+#: build/index.js:13
+msgid "Visitors vote with one click. Change the type under Answers in the sidebar."
+msgstr "訪問者はワンクリックで投票します。種類はサイドバーの「回答」で変更できます。"
+
+#: build/index.js:13
+msgid "YouTube video"
+msgstr "YouTube 動画"
+
+#: build/index.js:13
+msgid "Vimeo video"
+msgstr "Vimeo 動画"
+
+#: build/index.js:13
+msgid "Replace image"
+msgstr "画像を置換"
+
+#: build/index.js:13
+msgid "Add image"
+msgstr "画像を追加"
+
+#: build/index.js:13
+msgid "Remove image"
+msgstr "画像を削除"
+
+#: build/index.js:13
+msgid "Move up"
+msgstr "上へ移動"
+
+#: build/index.js:13
+msgid "Move down"
+msgstr "下へ移動"
+
+#: build/index.js:13
+msgid "Remove answer"
+msgstr "回答を削除"
+
+#: build/index.js:13
+msgid "Write at least two answers, the poll shows on the page only then."
+msgstr "回答を2つ以上書いてください。そうしないとページに投票が表示されません。"
+
+#: build/poll-list/index.js:1
+msgid "Newest"
+msgstr "最新"
+
+#: build/poll-list/index.js:1
+msgid "Random"
+msgstr "ランダム"
+
+#: build/poll-list/index.js:1
+msgid "The newest polls, one under the other."
+msgstr "最新の投票を縦に並べて表示。"
+
+#: build/poll-list/index.js:1
+msgid "Only the newest poll. Publish a new one and it takes its place."
+msgstr "最新の投票のみ。新しい投票を公開すると置き換わります。"
+
+#: build/poll-list/index.js:1
+msgid "Each visitor gets one of the newest polls at random, also on a cached page."
+msgstr "キャッシュされたページでも、訪問者ごとに最新の投票からランダムに1つを表示します。"
+
+#: build/poll-list/index.js:1
+msgid "Poll List"
+msgstr "投票リスト"
+
+#: build/poll-list/index.js:1
+msgid "No published polls yet. Make one under Poll → All Polls; this block shows them here."
+msgstr "公開済みの投票はまだありません。投票 → すべての投票 で作成すると、このブロックにここで表示されます。"
+
+#: build/poll-list/index.js:1
+msgid "Show"
+msgstr "表示"
+
+#: build/poll-list/index.js:1
+msgid "Pick from the newest"
+msgstr "最新の中から選ぶ"
+
+#: build/poll-list/index.js:1
+msgid "Number of polls"
+msgstr "投票の数"
+
+#: build/poll-list/index.js:1
+msgid "Hide closed polls"
+msgstr "終了した投票を隠す"
+
+#: build/poll-list/index.js:1
+msgid "Show poll titles"
+msgstr "投票のタイトルを表示"
+
+#: build/poll-list/index.js:1
+msgid "The title each poll has under All Polls, above it."
+msgstr "「すべての投票」での各投票のタイトルを、その上に表示します。"
+
+#: build/poll-list/index.js:1
+msgid "Only polls made under Poll → All Polls show here, not polls inside pages and posts."
+msgstr "ここに表示されるのは 投票 → すべての投票 で作成した投票だけで、ページや投稿内の投票は表示されません。"
+
+#. translators: %1$d: a share of the votes, like 40
+#: build/view.js:2
+msgid "Protected by reCAPTCHA."
+msgstr "reCAPTCHA で保護されています。"
+
+#: build/view.js:2
+msgid "The anti-robot check could not be loaded. Please reload the page."
+msgstr "ロボット対策を読み込めませんでした。ページを再読み込みしてください。"
+
+#: build/view.js:2
+msgid "Your answer"
+msgstr "あなたの回答"
+
+#: build/view.js:2
+msgid "Change your vote"
+msgstr "投票を変更"
+
+#: build/view.js:2
+msgid "Please fill in the fields above the button."
+msgstr "ボタンの上の項目を入力してください。"
+
+#: build/view.js:2
+msgid "Share this poll:"
+msgstr "この投票を共有:"
+
+#: build/view.js:2
+msgid "Copy link"
+msgstr "リンクをコピー"
+
+#: build/view.js:3
+msgid "No ratings yet."
+msgstr "まだ評価はありません。"
+
+#. translators: %s: how long until the poll opens, like "in 3 hours"
+#: build/view.js:4
+#, js-format
+msgid "Voting opens %s."
+msgstr "投票開始: %s"
+
+#. translators: %s: how long until the poll closes, like "in 3 hours"
+#: build/view.js:5
+#, js-format
+msgid "Voting ends %s."
+msgstr "投票終了: %s"
+
+#: build/view.js:6
+msgid "The poll could not be loaded. Please reload the page."
+msgstr "投票を読み込めませんでした。ページを再読み込みしてください。"
+
+#: build/view.js:8
+msgid "Your vote"
+msgstr "あなたの票"
+
+#. translators: %s: the date and time the results are shown
+#: build/view.js:9
+#, js-format
+msgid "The results will be shown on %s."
+msgstr "結果は %s に表示されます。"
+
+#: build/view.js:9
+msgid "The results will be shown when the poll closes."
+msgstr "結果は投票終了時に表示されます。"
+
+#: build/view.js:10
+msgid "Your vote could not be saved. Please try again."
+msgstr "票を保存できませんでした。もう一度お試しください。"
+
+#: build/block.json
+msgctxt "block title"
+msgid "Poll"
+msgstr "投票"
+
+#: build/block.json
+msgctxt "block description"
+msgid "Ask a question and let visitors vote. Votes are saved on your own site."
+msgstr "質問をして訪問者に投票してもらいます。票は自分のサイトに保存されます。"
+
+#: build/block.json
+#: build/poll-list/block.json
+msgctxt "block keyword"
+msgid "poll"
+msgstr "投票"
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "vote"
+msgstr "票"
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "voting"
+msgstr "投票する"
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "survey"
+msgstr "アンケート"
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "question"
+msgstr "質問"
+
+#: build/block.json
+msgctxt "block style label"
+msgid "Default"
+msgstr "デフォルト"
+
+#: build/block.json
+msgctxt "block style label"
+msgid "Card"
+msgstr "カード"
+
+#: build/block.json
+msgctxt "block style label"
+msgid "Minimal"
+msgstr "ミニマル"
+
+#: build/block.json
+msgctxt "block style label"
+msgid "Pill"
+msgstr "ピル"
+
+#: build/poll-list/block.json
+msgctxt "block title"
+msgid "Poll List"
+msgstr "投票リスト"
+
+#: build/poll-list/block.json
+msgctxt "block description"
+msgid "Show the polls made under Poll → All Polls: a list of them, the newest one, or a random one."
+msgstr "投票 → すべての投票 で作成した投票を表示します: 一覧、最新の1件、またはランダムな1件。"
+
+#: build/poll-list/block.json
+msgctxt "block keyword"
+msgid "polls"
+msgstr "投票一覧"
+
+#: build/poll-list/block.json
+msgctxt "block keyword"
+msgid "archive"
+msgstr "アーカイブ"
+
+#: build/poll-list/block.json
+msgctxt "block keyword"
+msgid "random poll"
+msgstr "ランダムな投票"
+
+#: build/poll-list/block.json
+msgctxt "block keyword"
+msgid "latest poll"
+msgstr "最新の投票"
