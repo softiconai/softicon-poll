@@ -14,7 +14,13 @@ class ALPL_Poll {
 	}
 
 	public function load_textdomain() {
-		load_plugin_textdomain( 'softicon-poll', false, dirname( plugin_basename( ALPL_PLUGIN_PATH . 'softicon-poll.php' ) ) . '/languages' );
+		$locale = determine_locale();
+		$pack   = WP_LANG_DIR . '/plugins/softicon-poll-' . $locale;
+		// a language pack from translate.wordpress.org: WordPress loads it by itself when it is needed
+		if ( file_exists( $pack . '.mo' ) || file_exists( $pack . '.l10n.php' ) ) {
+			return;
+		}
+		load_textdomain( 'softicon-poll', ALPL_PLUGIN_PATH . 'languages/softicon-poll-' . $locale . '.mo', $locale );
 	}
 
 	public static function get_instance() {
