@@ -300,7 +300,7 @@ msgstr "Stemmen, maar geen idee waarom?"
 
 #: includes/class-dashboard.php:162
 msgid "Leads, a vote log and scheduled polls"
-msgstr "Leads, een stemlog en geplande polls"
+msgstr "Leads, een log met stemmen en geplande polls"
 
 #: includes/class-dashboard.php:162
 msgid "Getting votes, but nothing more?"
@@ -318,7 +318,7 @@ msgstr "Bezoekers stemmen en gaan weer weg?"
 #: includes/class-dashboard.php:164
 #: build/dashboard.js:12
 msgid "Delete fake votes with the vote log"
-msgstr "Verwijder nepstemmen met het stemlog"
+msgstr "Verwijder nepstemmen met het log met stemmen"
 
 #: includes/class-dashboard.php:164
 msgid "A fake or test vote in your results?"
@@ -2429,7 +2429,7 @@ msgstr "Meer velden"
 
 #: build/index.js:3
 msgid "Ask for more, such as the city, a phone number, a choice from a list or a checkbox. They are saved with the vote and shown in the vote log and the votes CSV."
-msgstr "Vraag om meer, zoals de woonplaats, een telefoonnummer, een keuze uit een lijst of een selectievakje. Ze worden met de stem opgeslagen en getoond in het stemlog en de stemmen-CSV."
+msgstr "Vraag om meer, zoals de woonplaats, een telefoonnummer, een keuze uit een lijst of een selectievakje. Ze worden met de stem opgeslagen en getoond in het log met stemmen en de stemmen-CSV."
 
 #. translators: %d: the field's position, like 1
 #: build/index.js:4
@@ -2808,7 +2808,7 @@ msgstr "Opnieuw beginnen"
 
 #: build/index.js:8
 msgid "A fresh poll every day, week (from Monday) or month, such as \"Question of the week\": the results count from the start of the period and everyone votes again. Earlier votes are kept in the vote log and the votes CSV."
-msgstr "Een nieuwe poll elke dag, week (vanaf maandag) of maand, zoals \"Vraag van de week\": de resultaten tellen vanaf het begin van de periode en iedereen stemt opnieuw. Eerdere stemmen blijven in het stemlog en de stemmen-CSV."
+msgstr "Een nieuwe poll elke dag, week (vanaf maandag) of maand, zoals \"Vraag van de week\": de resultaten tellen vanaf het begin van de periode en iedereen stemt opnieuw. Eerdere stemmen blijven in het log met stemmen en de stemmen-CSV."
 
 #: build/index.js:8
 msgid "Allow changing the vote"
