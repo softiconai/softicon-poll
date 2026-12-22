@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SoftIcon Poll\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/softicon-poll\n"
-"POT-Creation-Date: 2026-12-21T16:15:52+00:00\n"
-"PO-Revision-Date: 2026-12-11 12:00+0000\n"
+"POT-Creation-Date: 2026-12-22T17:24:02+00:00\n"
+"PO-Revision-Date: 2026-12-23 10:00+0000\n"
 "Last-Translator: SoftIcon\n"
 "Language-Team: SoftIcon\n"
 "Language: pt_BR\n"
@@ -132,64 +132,72 @@ msgstr "“%s” não é um e-mail, @domínio, nome de usuário nem endereço IP
 msgid "The list can have up to %d lines."
 msgstr "A lista pode ter até %d linhas."
 
-#: includes/class-black-friday.php:36 includes/class-contacts.php:446
+#: includes/class-black-friday.php:40
+msgid "New Year Sale"
+msgstr "Promoção de Ano Novo"
+
+#: includes/class-black-friday.php:40
+msgid "Christmas Sale"
+msgstr "Promoção de Natal"
+
+#: includes/class-black-friday.php:44 includes/class-contacts.php:446
 #: includes/class-contacts.php:454 includes/class-dashboard.php:178
-#: includes/class-dashboard.php:187 includes/class-dashboard.php:552
+#: includes/class-dashboard.php:187 includes/class-dashboard.php:554
 msgid "SoftIcon Poll"
 msgstr "SoftIcon Poll"
 
-#: includes/class-black-friday.php:40 includes/class-dashboard.php:272
+#: includes/class-black-friday.php:48 includes/class-dashboard.php:272
 msgid "Analytics"
 msgstr "Estatísticas"
 
-#: includes/class-black-friday.php:40
+#: includes/class-black-friday.php:48
 msgid "Live results"
 msgstr "Resultados ao vivo"
 
-#: includes/class-black-friday.php:40
+#: includes/class-black-friday.php:48
 msgid "QR code voting"
 msgstr "Votação por QR code"
 
-#: includes/class-black-friday.php:40
+#: includes/class-black-friday.php:48
 msgid "Presentation mode"
 msgstr "Modo apresentação"
 
-#. translators: %s: the discount, e.g. 40%
-#: includes/class-black-friday.php:52
+#. translators: 1: the sale's name, e.g. Christmas Sale, 2: the discount, e.g. 30%
+#: includes/class-black-friday.php:67
 #, php-format
-msgid "Black Friday: Save %s!"
-msgstr "Black Friday: economize %s!"
+msgid "%1$s: Save %2$s!"
+msgstr "%1$s: economize %2$s!"
 
-#. translators: 1: plugin name, 2: the discount, e.g. 40%
-#: includes/class-black-friday.php:92
+#. translators: 1: plugin name, 2: the sale's name, e.g. Christmas Sale, 3: the discount, e.g. 30%
+#: includes/class-black-friday.php:107
 #, php-format
-msgid "%1$s's Biggest Black Friday Sale is Live – %2$s OFF!"
-msgstr "A maior promoção de Black Friday do %1$s começou – %2$s OFF!"
+msgid "%1$s %2$s is Live – %3$s OFF!"
+msgstr "A %2$s do %1$s começou – %3$s de desconto!"
 
 #. translators: 1: plugin name, 2: the discount, 3: the coupon code
-#: includes/class-black-friday.php:96
+#: includes/class-black-friday.php:111
 #, php-format
 msgid ""
-"The biggest deal of the year: get %1$s Pro at %2$s off until 5 December with "
-"code %3$s, and unlock every Pro feature at the lowest price of the year."
+"Our holiday gift to you: get %1$s Pro at %2$s off until 1 January with code "
+"%3$s. Pay once and keep every Pro feature for life."
 msgstr ""
-"A melhor oferta do ano: obtenha o %1$s Pro com %2$s de desconto até 5 de "
-"dezembro com o código %3$s e desbloqueie todos os recursos Pro pelo menor "
-"preço do ano."
+"Nosso presente de fim de ano: tenha o %1$s Pro com %2$s de desconto até 1º "
+"de janeiro com o código %3$s. Pague uma vez e fique com todos os recursos "
+"Pro para sempre."
 
-#: includes/class-black-friday.php:98
+#: includes/class-black-friday.php:113
 msgid "Unlock PRO Features →"
 msgstr "Desbloquear recursos PRO →"
 
-#: includes/class-black-friday.php:101
+#: includes/class-black-friday.php:116
 msgid "Pro features"
 msgstr "Recursos Pro"
 
-#: includes/class-black-friday.php:103
+#: includes/class-black-friday.php:118
 msgid "And much more →"
 msgstr "E muito mais →"
 
-#: includes/class-black-friday.php:105
+#: includes/class-black-friday.php:120
 msgid "Dismiss"
 msgstr "Dispensar"
 
@@ -390,11 +398,11 @@ msgstr "CAPTCHA, e-mail e Mailchimp"
 msgid "(no title)"
 msgstr "(sem título)"
 
-#: includes/class-dashboard.php:552
+#: includes/class-dashboard.php:554
 msgid "SoftIcon Poll Pro"
 msgstr "SoftIcon Poll Pro"
 
-#: includes/class-dashboard.php:556
+#: includes/class-dashboard.php:558
 msgid "The Poll dashboard needs JavaScript."
 msgstr "O painel de enquetes precisa de JavaScript."
 
@@ -2321,10 +2329,10 @@ msgstr "Garantia de reembolso de %d dias"
 msgid "Questions? %s"
 msgstr "Dúvidas? %s"
 
-#. translators: %d: percent off, e.g. 40
+#. translators: 1: the sale's name, e.g. Christmas Sale, 2: percent off, e.g. 30
 #: build/dashboard.js:30
-msgid "Black Friday: %d%% off"
-msgstr "Black Friday: %d%% de desconto"
+msgid "%1$s: %2$d%% off"
+msgstr "%1$s: %2$d%% de desconto"
 
 #: build/dashboard.js:30
 msgid "one-time"
@@ -2340,9 +2348,9 @@ msgstr "por mês"
 
 #. translators: %s: coupon code
 #: build/dashboard.js:31
-msgid "Code %s is applied at checkout. The sale ends on 5 December."
+msgid "Code %s is applied at checkout. The sale ends on 1 January."
 msgstr ""
-"O código %s é aplicado no checkout. A promoção termina em 5 de dezembro."
+"O código %s é aplicado no checkout. A promoção termina em 1º de janeiro."
 
 #: build/dashboard.js:31
 msgid "Unlimited websites"

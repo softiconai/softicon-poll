@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: SoftIcon Poll – Poll & Survey Block 1.5.0\n"
+"Project-Id-Version: SoftIcon Poll – Poll & Survey Block 1.5.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/softicon-poll\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-21T16:15:52+00:00\n"
+"POT-Creation-Date: 2026-12-22T23:28:01+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: softicon-poll\n"
@@ -148,63 +148,71 @@ msgstr ""
 msgid "The list can have up to %d lines."
 msgstr ""
 
-#: includes/class-black-friday.php:36
+#: includes/class-black-friday.php:40
+msgid "New Year Sale"
+msgstr ""
+
+#: includes/class-black-friday.php:40
+msgid "Christmas Sale"
+msgstr ""
+
+#: includes/class-black-friday.php:44
 #: includes/class-contacts.php:446
 #: includes/class-contacts.php:454
 #: includes/class-dashboard.php:178
 #: includes/class-dashboard.php:187
-#: includes/class-dashboard.php:552
+#: includes/class-dashboard.php:554
 msgid "SoftIcon Poll"
 msgstr ""
 
-#: includes/class-black-friday.php:40
+#: includes/class-black-friday.php:48
 #: includes/class-dashboard.php:272
 msgid "Analytics"
 msgstr ""
 
-#: includes/class-black-friday.php:40
+#: includes/class-black-friday.php:48
 msgid "Live results"
 msgstr ""
 
-#: includes/class-black-friday.php:40
+#: includes/class-black-friday.php:48
 msgid "QR code voting"
 msgstr ""
 
-#: includes/class-black-friday.php:40
+#: includes/class-black-friday.php:48
 msgid "Presentation mode"
 msgstr ""
 
-#. translators: %s: the discount, e.g. 40%
-#: includes/class-black-friday.php:52
+#. translators: 1: the sale's name, e.g. Christmas Sale, 2: the discount, e.g. 30%
+#: includes/class-black-friday.php:67
 #, php-format
-msgid "Black Friday: Save %s!"
+msgid "%1$s: Save %2$s!"
 msgstr ""
 
-#. translators: 1: plugin name, 2: the discount, e.g. 40%
-#: includes/class-black-friday.php:92
+#. translators: 1: plugin name, 2: the sale's name, e.g. Christmas Sale, 3: the discount, e.g. 30%
+#: includes/class-black-friday.php:107
 #, php-format
-msgid "%1$s's Biggest Black Friday Sale is Live – %2$s OFF!"
+msgid "%1$s %2$s is Live – %3$s OFF!"
 msgstr ""
 
 #. translators: 1: plugin name, 2: the discount, 3: the coupon code
-#: includes/class-black-friday.php:96
+#: includes/class-black-friday.php:111
 #, php-format
-msgid "The biggest deal of the year: get %1$s Pro at %2$s off until 5 December with code %3$s, and unlock every Pro feature at the lowest price of the year."
+msgid "Our holiday gift to you: get %1$s Pro at %2$s off until 1 January with code %3$s. Pay once and keep every Pro feature for life."
 msgstr ""
 
-#: includes/class-black-friday.php:98
+#: includes/class-black-friday.php:113
 msgid "Unlock PRO Features →"
 msgstr ""
 
-#: includes/class-black-friday.php:101
+#: includes/class-black-friday.php:116
 msgid "Pro features"
 msgstr ""
 
-#: includes/class-black-friday.php:103
+#: includes/class-black-friday.php:118
 msgid "And much more →"
 msgstr ""
 
-#: includes/class-black-friday.php:105
+#: includes/class-black-friday.php:120
 msgid "Dismiss"
 msgstr ""
 
@@ -418,11 +426,11 @@ msgstr ""
 msgid "(no title)"
 msgstr ""
 
-#: includes/class-dashboard.php:552
+#: includes/class-dashboard.php:554
 msgid "SoftIcon Poll Pro"
 msgstr ""
 
-#: includes/class-dashboard.php:556
+#: includes/class-dashboard.php:558
 msgid "The Poll dashboard needs JavaScript."
 msgstr ""
 
@@ -2103,10 +2111,10 @@ msgstr ""
 msgid "Questions? %s"
 msgstr ""
 
-#. translators: %d: percent off, e.g. 40
+#. translators: 1: the sale's name, e.g. Christmas Sale, 2: percent off, e.g. 30
 #: build/dashboard.js:30
 #, js-format
-msgid "Black Friday: %d%% off"
+msgid "%1$s: %2$d%% off"
 msgstr ""
 
 #: build/dashboard.js:30
@@ -2124,7 +2132,7 @@ msgstr ""
 #. translators: %s: coupon code
 #: build/dashboard.js:31
 #, js-format
-msgid "Code %s is applied at checkout. The sale ends on 5 December."
+msgid "Code %s is applied at checkout. The sale ends on 1 January."
 msgstr ""
 
 #: build/dashboard.js:31

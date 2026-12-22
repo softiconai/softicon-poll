@@ -65,12 +65,13 @@ const saleOff = ( checkout ) => ( checkout && checkout.coupon && checkout.off > 
 const salePrice = ( price, off ) => Math.round( ( price - ( Math.round( price * off ) / 100 ) ) * 100 ) / 100;
 
 // in a sale: the old price struck through, the sale's name and the price at checkout
-const Price = ( { price, off = 0 } ) => <>
+const Price = ( { price, off = 0, sale = '' } ) => <>
 	{ off > 0 && <div className="alpl-price-was">
 		<s>{ symbol( price ) }{ amount( price.price ) }</s>
 		<span className="alpl-sale">{ sprintf(
-			/* translators: %d: percent off, e.g. 40 */
-			__( 'Black Friday: %d%% off', 'softicon-poll' ),
+			/* translators: 1: the sale's name, e.g. Christmas Sale, 2: percent off, e.g. 30 */
+			__( '%1$s: %2$d%% off', 'softicon-poll' ),
+			sale,
 			off
 		) }</span>
 	</div> }
@@ -85,7 +86,7 @@ const Price = ( { price, off = 0 } ) => <>
 const SaleNote = ( { checkout } ) => <div className="alpl-sale-note">
 	{ createInterpolateElement( sprintf(
 		/* translators: %s: coupon code */
-		__( 'Code %s is applied at checkout. The sale ends on 5 December.', 'softicon-poll' ),
+		__( 'Code %s is applied at checkout. The sale ends on 1 January.', 'softicon-poll' ),
 		'<b>' + checkout.coupon + '</b>'
 	), { b: <strong /> } ) }
 </div>;
@@ -184,7 +185,7 @@ export const Pricing = () => {
 			{ plan.prices.map( ( price ) => <div className="alpl-plan" key={ price.licenses }>
 				<span className="alpl-tag">{ sites( price.licenses ) }</span>
 				<h3>{ plan.title }</h3>
-				<Price price={ price } off={ off } />
+				<Price price={ price } off={ off } sale={ data.checkout && data.checkout.sale } />
 				<ProButton checkout={ data.checkout } plan={ plan } price={ price } className="alpl-btn-coral" />
 				{ off > 0 && <SaleNote checkout={ data.checkout } /> }
 				<ul className="alpl-checks">
@@ -247,7 +248,7 @@ export const Compare = () => {
 				<span className="alpl-tag">{ __( 'Pro', 'softicon-poll' ) }</span>
 				<h3>{ plan.title }</h3>
 				{ plan.text && <p>{ plan.text }</p> }
-				<Price price={ plan.prices[ 0 ] } off={ saleOff( data.checkout ) } />
+				<Price price={ plan.prices[ 0 ] } off={ saleOff( data.checkout ) } sale={ data.checkout && data.checkout.sale } />
 				<ProButton checkout={ data.checkout } plan={ plan } price={ plan.prices[ 0 ] } className="alpl-btn-light" />
 				{ saleOff( data.checkout ) > 0 && <SaleNote checkout={ data.checkout } /> }
 				{ plan.trial > 0 && <TrialButton checkout={ data.checkout } plan={ plan } className="alpl-more-plans alpl-trial-link">{ trialLabel( plan ) }</TrialButton> }

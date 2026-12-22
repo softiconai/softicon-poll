@@ -538,6 +538,8 @@ class Dashboard {
 			'coupon'  => Black_Friday::coupon(),
 			// the percent off, for the sale prices on the cards
 			'off'     => Black_Friday::coupon() ? (int) Black_Friday::OFF : 0,
+			// the sale's name, beside the percent off
+			'sale'    => Black_Friday::coupon() ? Black_Friday::label() : '',
 		);
 		return rest_ensure_response( $data );
 	}
