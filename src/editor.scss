@@ -334,3 +334,8 @@
 	align-items: center;
 	justify-content: space-between;
 }
+
+// the poll types wrap to more rows once an add-on adds its own
+.alplPollTypes .siTilesGrid {
+	grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)) !important;
+}

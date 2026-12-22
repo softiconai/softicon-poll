@@ -141,8 +141,12 @@ const General = ( { attributes, setAttributes, votes } ) => {
 
 		<Panel id="answers" title={ __( 'Answers', 'softicon-poll' ) }>
 			{ /* a password or a written-answer poll from SoftIcon Poll Pro: without Pro the poll stays closed */ }
-			{ ! window.alplPro && ( attributes.pollPassword || 'text' === pollType ) && <p className="alplHelp alplWarn">{ __( 'This poll was set up with SoftIcon Poll Pro (a password or written answers), so it stays closed on the page while Pro is not active.', 'softicon-poll' ) }</p> }
-			<Tiles label={ __( 'Poll type', 'softicon-poll' ) } tip={ __( 'Answers: you write them. Rating: stars or faces, with the average in the results. Like / Dislike: two thumbs. A rating and Like / Dislike vote with one click. Your written answers are kept if you switch back.', 'softicon-poll' ) } value={ pollType || 'choice' } options={ applyFilters( 'alpl.block.pollTypes', pollTypes ) } onChange={ set( 'pollType' ) } />
+			{ ! window.alplPro && ( attributes.pollPassword || 'text' === pollType || 'range' === pollType ) && <p className="alplHelp alplWarn">{ __( 'This poll was set up with SoftIcon Poll Pro (a password, written answers or a slider). While Pro is not active, the page shows it closed or not at all.', 'softicon-poll' ) }</p> }
+			<div className="alplPollTypes">
+				<Tiles label={ __( 'Poll type', 'softicon-poll' ) } tip={ __( 'Answers: you write them. Rating: stars or faces, with the average in the results. Like / Dislike: two thumbs. A rating and Like / Dislike vote with one click. Your written answers are kept if you switch back.', 'softicon-poll' ) } value={ pollType || 'choice' } options={ applyFilters( 'alpl.block.pollTypes', pollTypes ) } onChange={ set( 'pollType' ) } />
+			</div>
+			{ /* SoftIcon Poll Pro adds the settings of its own poll types here, such as the slider's numbers */ }
+			{ applyFilters( 'alpl.block.typeSettings', null, { attributes, setAttributes } ) }
 			{ 'rating' === pollType && <>
 				<Tiles label={ __( 'Rate with', 'softicon-poll' ) } value={ ratingIcon || 'stars' } options={ ratingIcons } onChange={ set( 'ratingIcon' ) } />
 				{ 'emoji' !== ratingIcon && <div>

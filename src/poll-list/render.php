@@ -10,6 +10,7 @@ $alpl_list = ALPL_Poll\Poll_List::render(
 		'count'       => $attributes['count'] ?? 5,
 		'hide_closed' => ! empty( $attributes['hideClosed'] ),
 		'titles'      => ! empty( $attributes['showTitles'] ),
+		'categories'  => $attributes['categories'] ?? array(),
 	)
 );
 if ( '' === $alpl_list['html'] ) {

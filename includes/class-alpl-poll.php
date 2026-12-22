@@ -43,6 +43,7 @@ class ALPL_Poll {
 		require_once ALPL_PLUGIN_PATH . 'includes/class-dashboard.php';
 		require_once ALPL_PLUGIN_PATH . 'includes/class-rules.php';
 		require_once ALPL_PLUGIN_PATH . 'includes/class-captcha.php';
+		require_once ALPL_PLUGIN_PATH . 'includes/class-ban.php';
 		require_once ALPL_PLUGIN_PATH . 'includes/class-other.php';
 		require_once ALPL_PLUGIN_PATH . 'includes/class-export.php';
 		require_once ALPL_PLUGIN_PATH . 'includes/class-duplicate.php';
@@ -62,6 +63,7 @@ class ALPL_Poll {
 		// voting again, changing the vote, voting by role, CAPTCHA and the "Other" answer
 		new ALPL_Poll\Rules();
 		new ALPL_Poll\Captcha();
+		new ALPL_Poll\Ban();
 		new ALPL_Poll\Other();
 		// the voter's name and email (and Mailchimp), an email per vote, and the vote log on the dashboard
 		new ALPL_Poll\Contacts();

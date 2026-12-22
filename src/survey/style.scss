@@ -1,0 +1,86 @@
+// the Poll Survey block: its Poll blocks one under the other, and the buttons view.js adds under them
+.alpl_survey {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+
+	[hidden] {
+		display: none !important;
+	}
+
+	// the survey's buttons send the answers, not each question's own
+	&.is-survey .alpl_poll :is(.alpl_vote, .alpl_show) {
+		display: none !important;
+	}
+
+	&.alpl_busy .alpl_survey_buttons {
+		opacity: 0.6;
+	}
+}
+
+.alpl_survey_nav {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.alpl_survey_progress {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	font-size: 0.875em;
+}
+
+.alpl_survey_bar {
+	display: block;
+	overflow: hidden;
+	height: 6px;
+	border-radius: 999px;
+	background: rgba(0, 0, 0, 0.1);
+}
+
+.alpl_survey_fill {
+	display: block;
+	height: 100%;
+	border-radius: inherit;
+	background: var(--alpl-survey-accent, #059669);
+	transition: width 0.3s ease;
+}
+
+.alpl_survey_buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+
+	button:disabled {
+		cursor: not-allowed;
+		opacity: 0.5;
+	}
+}
+
+.alpl_survey_nav.alpl_has_accent :is(.alpl_survey_next, .alpl_survey_send) {
+	border-color: var(--alpl-survey-accent);
+	background: var(--alpl-survey-accent);
+	color: #fff;
+}
+
+// Back is the quieter one
+.alpl_survey_back.wp-element-button {
+	border: 1px solid currentColor;
+	background: transparent;
+	color: inherit;
+}
+
+.alpl_survey_message {
+	margin: 0;
+
+	&:empty {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.alpl_survey_fill {
+		transition: none;
+	}
+}

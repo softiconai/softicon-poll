@@ -150,8 +150,11 @@ class Block {
 	public function register() {
 		register_block_type( ALPL_PLUGIN_PATH . 'build' );
 		// the block's scripts also read the translations kept in languages/
+		// the Poll Survey block: several Poll blocks sent with one button (src/survey)
+		register_block_type( ALPL_PLUGIN_PATH . 'build/survey' );
 		foreach ( array( 'editorScript', 'viewScript' ) as $script ) {
 			wp_set_script_translations( generate_block_asset_handle( self::NAME, $script ), 'softicon-poll', ALPL_PLUGIN_PATH . 'languages' );
+			wp_set_script_translations( generate_block_asset_handle( 'softicon/poll-survey', $script ), 'softicon-poll', ALPL_PLUGIN_PATH . 'languages' );
 		}
 	}
 

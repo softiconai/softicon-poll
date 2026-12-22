@@ -5,6 +5,16 @@ export const FACES = [ '😠', '🙁', '😐', '🙂', '😍' ];
 
 export const ratingScale = ( attributes ) => ( 'emoji' === attributes.ratingIcon ? 5 : Math.max( 3, Math.min( 10, parseInt( attributes.ratingScale, 10 ) || 5 ) ) );
 
+// the slider's lowest and highest number, as includes/pro/class-kinds.php reads them
+const clamp = ( value, min, max, fallback ) => {
+	const number = parseInt( value, 10 );
+	return Number.isNaN( number ) ? fallback : Math.max( min, Math.min( max, number ) );
+};
+export const rangeBounds = ( attributes ) => {
+	const min = clamp( attributes.rangeMin, 0, 99, 1 );
+	return [ min, Math.max( min + 1, clamp( attributes.rangeMax, 1, 100, 10 ) ) ];
+};
+
 export const typedOptions = ( attributes ) => {
 	const type = attributes.pollType || 'choice';
 	if ( 'like' === type ) {
@@ -12,6 +22,11 @@ export const typedOptions = ( attributes ) => {
 			{ id: 'up', text: __( 'Like', 'softicon-poll' ), icon: '👍' },
 			{ id: 'down', text: __( 'Dislike', 'softicon-poll' ), icon: '👎' },
 		];
+	}
+	// SoftIcon Poll Pro's slider: each number is an answer (includes/pro/class-kinds.php)
+	if ( 'range' === type ) {
+		const [ min, max ] = rangeBounds( attributes );
+		return Array.from( { length: max - min + 1 }, ( _, i ) => ( { id: 'v' + ( min + i ), text: String( min + i ) } ) );
 	}
 	// SoftIcon Poll Pro's written-answer poll: one box, kept like the "Other" answer
 	if ( 'text' === type ) {

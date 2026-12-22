@@ -5,9 +5,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// The Poll List block (src/poll-list) and [softicon_poll show="list|latest|random" count="5"]: the published polls of
-// Poll → All Polls, newest first. A random poll is picked in the browser from a few in <template>s, so a cached page
-// still gives each visitor another one.
+// The Poll List block (src/poll-list) and [softicon_poll show="list|latest|random" count="5" category="news"]: the published
+// polls of Poll → All Polls, newest first, only of some categories if the author picked them. A random poll is picked in the
+// browser from a few in <template>s, so a cached page still gives each visitor another one.
 class Poll_List {
 
 	const MAX = 20;
@@ -45,6 +45,16 @@ class Poll_List {
 		// the editor's preview has no script to pick a random one: it shows the newest
 		$random = 'random' === $show && ! ( defined( 'REST_REQUEST' ) && REST_REQUEST );
 
+		// only the polls of these categories (term ids from the block, slugs from the shortcode)
+		$categories = array_filter( array_map( 'absint', is_array( $args['categories'] ?? null ) ? $args['categories'] : array() ) );
+		$tax_query  = $categories ? array(
+			array(
+				'taxonomy' => Shortcode::CATEGORY,
+				'field'    => 'term_id',
+				'terms'    => $categories,
+			),
+		) : array();
+
 		$query = new \WP_Query(
 			array(
 				'post_type'              => Shortcode::TYPE,
@@ -57,6 +67,7 @@ class Poll_List {
 				'no_found_rows'          => true,
 				'ignore_sticky_posts'    => true,
 				'update_post_term_cache' => false,
+				'tax_query'              => $tax_query, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- only when the author picked categories
 			)
 		);
 
@@ -101,6 +112,16 @@ class Poll_List {
 		);
 	}
 
+	// category="news, events": the ids of those category slugs; a slug that does not exist matches no poll
+	private static function category_ids( $value ) {
+		$ids = array();
+		foreach ( array_filter( array_map( 'sanitize_title', explode( ',', (string) $value ) ) ) as $slug ) {
+			$term  = get_term_by( 'slug', $slug, Shortcode::CATEGORY );
+			$ids[] = $term ? (int) $term->term_id : PHP_INT_MAX;
+		}
+		return $ids;
+	}
+
 	// the shortcode's version: the same polls in a plain wrapper
 	public static function shortcode( $atts ) {
 		$list = self::render(
@@ -109,6 +130,7 @@ class Poll_List {
 				'count'       => isset( $atts['count'] ) ? $atts['count'] : 5,
 				'hide_closed' => isset( $atts['hide_closed'] ) && in_array( strtolower( (string) $atts['hide_closed'] ), array( '1', 'yes', 'true' ), true ),
 				'titles'      => isset( $atts['titles'] ) && in_array( strtolower( (string) $atts['titles'] ), array( '1', 'yes', 'true' ), true ),
+				'categories'  => isset( $atts['category'] ) ? self::category_ids( $atts['category'] ) : array(),
 			)
 		);
 		if ( '' === $list['html'] ) {

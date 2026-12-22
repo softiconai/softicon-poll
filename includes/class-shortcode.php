@@ -9,11 +9,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 // block editor), and [softicon_poll id="123"] shows it anywhere a shortcode works ([softicon_poll show="list"] a list).
 class Shortcode {
 
-	const TYPE = 'alpl_poll';
-	const TAG  = 'softicon_poll';
+	const TYPE     = 'alpl_poll';
+	const TAG      = 'softicon_poll';
+	const CATEGORY = 'alpl_poll_category';
 
 	public function __construct() {
 		add_action( 'init', array( $this, 'post_type' ) );
+		add_action( 'admin_menu', array( $this, 'categories_menu' ), 12 ); // after Add a poll
+		add_filter( 'parent_file', array( $this, 'categories_parent' ) );
+		add_filter( 'submenu_file', array( $this, 'categories_item' ) );
 		add_shortcode( self::TAG, array( $this, 'render' ) );
 		add_filter( 'manage_' . self::TYPE . '_posts_columns', array( $this, 'columns' ) );
 		add_action( 'manage_' . self::TYPE . '_posts_custom_column', array( $this, 'column' ), 10, 2 );
@@ -54,6 +58,55 @@ class Shortcode {
 				'template_lock'   => 'all',
 			)
 		);
+		$this->taxonomy();
+	}
+
+	// Poll categories, for the Poll List block: only the editor and the admin see them, they have no pages of their own
+	public function taxonomy() {
+		register_taxonomy(
+			self::CATEGORY,
+			self::TYPE,
+			array(
+				'labels'            => array(
+					'name'          => __( 'Poll categories', 'softicon-poll' ),
+					'singular_name' => __( 'Poll category', 'softicon-poll' ),
+					'menu_name'     => __( 'Categories', 'softicon-poll' ),
+					'all_items'     => __( 'All categories', 'softicon-poll' ),
+					'edit_item'     => __( 'Edit category', 'softicon-poll' ),
+					'add_new_item'  => __( 'Add a category', 'softicon-poll' ),
+					'search_items'  => __( 'Search categories', 'softicon-poll' ),
+					'not_found'     => __( 'No categories yet.', 'softicon-poll' ),
+				),
+				'public'            => false,
+				'show_ui'           => true,
+				'show_in_rest'      => true,
+				'show_admin_column' => true,
+				'hierarchical'      => true,
+				'rewrite'           => false,
+				'capabilities'      => array(
+					'manage_terms' => 'edit_pages',
+					'edit_terms'   => 'edit_pages',
+					'delete_terms' => 'edit_pages',
+					'assign_terms' => 'edit_pages',
+				),
+			)
+		);
+	}
+
+	// under the Poll menu, like All Polls (a post type shown under another menu gets no taxonomy item of its own)
+	public function categories_menu() {
+		add_submenu_page( Dashboard::PAGE, __( 'Poll categories', 'softicon-poll' ), __( 'Categories', 'softicon-poll' ), 'edit_pages', 'edit-tags.php?taxonomy=' . self::CATEGORY . '&post_type=' . self::TYPE );
+	}
+
+	// the Poll menu stays open on the categories screen
+	public function categories_parent( $parent ) {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		return $screen && self::CATEGORY === $screen->taxonomy ? Dashboard::PAGE : $parent;
+	}
+
+	public function categories_item( $file ) {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		return $screen && self::CATEGORY === $screen->taxonomy ? 'edit-tags.php?taxonomy=' . self::CATEGORY . '&post_type=' . self::TYPE : $file;
 	}
 
 	public function block_editor( $use_block_editor, $type ) {

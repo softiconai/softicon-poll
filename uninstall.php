@@ -43,10 +43,26 @@ foreach ( $alpl_sites as $alpl_site ) {
 		delete_option( 'alpl_mailchimp' );
 		delete_option( 'alpl_mailchimp_error' );
 		delete_option( 'alpl_email' );
+		// the blocked voters
+		delete_option( 'alpl_ban' );
 		// which polls came from another poll plugin, for their old shortcodes
 		delete_option( 'alpl_imported' );
-		// left by SoftIcon Poll Pro, if it was used before: its reasons, webhook, apps, FluentCRM and email notes
+		// the poll categories (the polls themselves stay); the taxonomy is not registered while uninstalling
+		register_taxonomy( 'alpl_poll_category', 'alpl_poll' );
+		foreach ( (array) get_terms(
+			array(
+				'taxonomy'   => 'alpl_poll_category',
+				'hide_empty' => false,
+				'fields'     => 'ids',
+			)
+		) as $alpl_term ) {
+			wp_delete_term( $alpl_term, 'alpl_poll_category' );
+		}
+		// left by SoftIcon Poll Pro, if it was used before: its reasons, countries, points, webhook, apps, FluentCRM and email notes
 		$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'alpl_reasons' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange -- removes this plugin's own table on uninstall
+		$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'alpl_countries' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange -- removes this plugin's own table on uninstall
+		delete_option( 'alpl_countries_db' );
+		delete_option( 'alpl_rewards' );
 		foreach ( array( 'alpl_reasons_db', 'alpl_webhook', 'alpl_apps', 'alpl_fluentcrm', 'alpl_milestones', 'alpl_closed_polls' ) as $alpl_option ) {
 			delete_option( $alpl_option );
 		}

@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "softicon/poll-survey",
+	"version": "1.5.0",
+	"title": "Poll Survey",
+	"category": "widgets",
+	"description": "Several poll questions in one form, one at a time or all together, sent with one button.",
+	"keywords": [ "poll", "survey", "questions", "quiz", "form" ],
+	"textdomain": "softicon-poll",
+	"allowedBlocks": [ "softicon/poll" ],
+	"attributes": {
+		"oneByOne": { "type": "boolean", "default": true },
+		"progress": { "type": "boolean", "default": true },
+		"submitText": { "type": "string", "default": "" },
+		"thanks": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": true, "padding": true }
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}

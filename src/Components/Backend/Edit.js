@@ -13,7 +13,7 @@ import useVotes from './useVotes';
 import { icons } from '../../utils/icons';
 import { columnCount, cssVars, hasText, isFilled, newOptionId, newPollId, safeColor, toImage } from '../../utils/functions';
 import guide from '../../utils/guide';
-import { typedOptions } from '../../utils/types';
+import { rangeBounds, typedOptions } from '../../utils/types';
 
 // the steps for the way picked on the Welcome tab (utils/guide.js), until the poll has its question and two answers
 const Steps = () => <ol className="alplGuide">
@@ -35,6 +35,10 @@ const Edit = ( props ) => {
 	const { pollId, question, options, multiple, maxChoices, animateBars, accentColor, voteText, columns, pollType, ratingIcon } = attributes;
 	// a rating or Like / Dislike has its own answers
 	const typed = typedOptions( attributes );
+	// SoftIcon Poll Pro's versus poll has two answers
+	const shown = 'versus' === pollType ? options.slice( 0, 2 ) : options;
+	const full = 'versus' === pollType && options.length >= 2;
+	const [ rangeFrom, rangeTo ] = rangeBounds( attributes );
 	const [ preview, setPreview ] = useState( false );
 	const [ focusId, setFocusId ] = useState( null );
 	const answerRefs = useRef( {} );
@@ -144,7 +148,7 @@ const Edit = ( props ) => {
 
 		<BlockControls>
 			<ToolbarGroup>
-				{ ! typed && <ToolbarButton icon={ icons.add } label={ __( 'Add answer', 'softicon-poll' ) } onClick={ () => addOption() } /> }
+				{ ! typed && ! full && <ToolbarButton icon={ icons.add } label={ __( 'Add answer', 'softicon-poll' ) } onClick={ () => addOption() } /> }
 				<ToolbarButton icon={ icons.chart } label={ __( 'Preview results', 'softicon-poll' ) } isPressed={ preview } onClick={ () => setPreview( ! preview ) } />
 			</ToolbarGroup>
 		</BlockControls>
@@ -160,7 +164,19 @@ const Edit = ( props ) => {
 					<span className="alpl_vote wp-element-button" aria-hidden="true">{ voteText?.trim() || __( 'Vote', 'softicon-poll' ) }</span>
 				</div>
 			</> }
-			{ ! preview && typed && 'text' !== pollType && <>
+			{ ! preview && 'range' === pollType && <>
+				<div className="alpl_range">
+					<input type="range" className="alpl_range_input" min={ rangeFrom } max={ rangeTo } value={ Math.round( ( rangeFrom + rangeTo ) / 2 ) } readOnly disabled aria-hidden="true" tabIndex={ -1 } />
+					<span className="alpl_range_ends">
+						<span>{ attributes.rangeLow?.trim() || rangeFrom }</span>
+						<span>{ attributes.rangeHigh?.trim() || rangeTo }</span>
+					</span>
+				</div>
+				<div className="alpl_actions">
+					<span className="alpl_vote wp-element-button" aria-hidden="true">{ voteText?.trim() || __( 'Vote', 'softicon-poll' ) }</span>
+				</div>
+			</> }
+			{ ! preview && typed && 'text' !== pollType && 'range' !== pollType && <>
 				<div className="alpl_options">
 					{ typed.map( ( option, index ) => <span key={ option.id } className={ 'alpl_option' + ( 'rating' === pollType && 'emoji' !== ratingIcon && index < typed.length - 1 ? ' is-lit' : '' ) }>
 						<span className="alpl_icon" aria-hidden="true">{ option.icon }</span>
@@ -175,7 +191,7 @@ const Edit = ( props ) => {
 				{ multiple && <p className="alpl_hint">{ hint }</p> }
 
 				<div className="alpl_options">
-					{ options.map( ( option, index ) => <div key={ option.id } className="alpl_option alplAnswer" style={ safeColor( option.color ) ? { '--alpl-row-color': safeColor( option.color ) } : undefined }>
+					{ shown.map( ( option, index ) => <div key={ option.id } className="alpl_option alplAnswer" style={ safeColor( option.color ) ? { '--alpl-row-color': safeColor( option.color ) } : undefined }>
 						<input className="alpl_input" type={ multiple ? 'checkbox' : 'radio' } tabIndex={ -1 } aria-hidden="true" readOnly checked={ false } />
 
 						{ option.image?.url && <img className="alpl_image" src={ option.image.url } alt={ option.image.alt || '' } /> }
@@ -215,13 +231,14 @@ const Edit = ( props ) => {
 							{ option.image?.url && <Button size="small" variant="link" isDestructive onClick={ () => setOption( index, { image: undefined } ) }>{ __( 'Remove image', 'softicon-poll' ) }</Button> }
 							<AnswerTools option={ option } onChange={ ( patch ) => setOption( index, patch ) } />
 							<Button size="small" icon={ icons.up } label={ __( 'Move up', 'softicon-poll' ) } disabled={ 0 === index } onClick={ () => moveOption( index, index - 1 ) } />
-							<Button size="small" icon={ icons.down } label={ __( 'Move down', 'softicon-poll' ) } disabled={ index === options.length - 1 } onClick={ () => moveOption( index, index + 1 ) } />
+							<Button size="small" icon={ icons.down } label={ __( 'Move down', 'softicon-poll' ) } disabled={ index === shown.length - 1 } onClick={ () => moveOption( index, index + 1 ) } />
 							<Button size="small" icon={ icons.remove } label={ __( 'Remove answer', 'softicon-poll' ) } disabled={ options.length <= 2 } onClick={ () => removeOption( index ) } />
 						</div>
 					</div> ) }
 				</div>
 
-				<Button className="alplAdd" variant="secondary" icon={ icons.add } onClick={ () => addOption() }>{ __( 'Add answer', 'softicon-poll' ) }</Button>
+				{ ! full && <Button className="alplAdd" variant="secondary" icon={ icons.add } onClick={ () => addOption() }>{ __( 'Add answer', 'softicon-poll' ) }</Button> }
+				{ 'versus' === pollType && <p className="alplHelp">{ __( 'Versus: two answers face to face, voted with one click. Add an image to each.', 'softicon-poll' ) }</p> }
 
 				{ filled < 2 && <p className="alplNotice">{ __( 'Write at least two answers, the poll shows on the page only then.', 'softicon-poll' ) }</p> }
 

@@ -176,10 +176,36 @@ const Mailchimp = ( { play } ) => {
 	</form>;
 };
 
+// voters who may not vote in any poll
+const Blocked = () => {
+	const { state, form, setForm, saving, notice, save } = useSettings( '/softicon-poll/v1/dashboard/settings/ban', ( { list } ) => ( { list } ) );
+	if ( state.loading || state.error ) {
+		return <Status error={ state.error } />;
+	}
+	return <form className="alpl-card alpl-settings-card" onSubmit={ save }>
+		<h2 className="alpl-card-title">{ __( 'Blocked voters', 'softicon-poll' ) }</h2>
+		<p className="alpl-card-note">{ __( 'People on this list see your polls but cannot vote in any of them, such as spammers or someone who votes again and again.', 'softicon-poll' ) }</p>
+		<div className="alpl-keys">
+			<label htmlFor="alpl-ban-list">{ __( 'One per line', 'softicon-poll' ) }</label>
+			<textarea id="alpl-ban-list" className="large-text code" rows="6" value={ form.list } placeholder={ 'name@example.com\n@spam-domain.com\nusername\n203.0.113.7\n203.0.113.0/24' } onChange={ ( event ) => setForm( { ...form, list: event.target.value } ) } />
+			<small className="alpl-field-note">{ __( 'An email address, a whole email domain (@example.com), a username, or an IP address or range. Emails match the voter\'s account and the email typed in the poll.', 'softicon-poll' ) } { state.data.ip && sprintf(
+				/* translators: %s: the IP address of the admin who is looking at the page */
+				__( 'Your own IP address is %s.', 'softicon-poll' ),
+				state.data.ip
+			) }</small>
+		</div>
+		<div className="alpl-settings-foot">
+			<button type="submit" className="alpl-btn alpl-btn-coral" disabled={ saving }>{ saving ? __( 'Saving…', 'softicon-poll' ) : __( 'Save settings', 'softicon-poll' ) }</button>
+			<Notice notice={ notice } />
+		</div>
+	</form>;
+};
+
 const Settings = ( { play } ) => <section className="alpl-settings">
 	<Captcha />
 	<Email play={ play } />
 	<Mailchimp play={ play } />
+	<Blocked />
 	<Import play={ play } />
 	{ /* SoftIcon Poll Pro adds its cards here, such as webhooks and FluentCRM */ }
 	{ applyFilters( 'alpl.dashboard.settingsCards', null ) ?? ( ! window.alplDashboard?.pro && <div className="alpl-card alpl-settings-card">

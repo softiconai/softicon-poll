@@ -4,7 +4,7 @@ Tags: poll, survey, voting, block, poll block
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -59,9 +59,12 @@ Video tutorials: [what's new in SoftIcon Poll 1.4](https://www.youtube.com/watch
 * Vote log: every vote with its time, answers, the account of a logged-in voter, the written answer and the name and email; delete a single vote, or add votes counted on paper by hand
 * "Email me each vote": a short email per vote with the answer and the results so far
 * Share buttons after voting: Facebook, X, LinkedIn, WhatsApp, email and copy link
+* Several questions in one form with the Poll Survey block: one question at a time with Next, Back and a progress bar, or all on one form, sent with one button
 * Duplicate a poll with all its settings, without the votes
 * Import polls and their vote counts from WP-Polls, YOP Poll and Democracy Poll; their old shortcodes show the new polls
 * A Poll List block and shortcode: a list of your polls, the newest one, or a random one for each visitor, for example `[softicon_poll show="random"]`
+* Poll categories under Poll → Categories, so a Poll List shows only the polls of some categories, for example `[softicon_poll show="list" category="news"]`
+* Blocked voters: email addresses, whole email domains, usernames or IP addresses that may not vote in any poll
 * Current results and a "Reset votes" button in the block settings
 * Colors for the background, text, accent, bars, border and the Vote button; font size and corner radius; wide and full width alignment
 * Works in posts, pages, synced patterns, templates and template parts (for example a poll in the footer of every page)
@@ -118,6 +121,9 @@ Everything above stays free, with no limits on polls, answers or votes. SoftIcon
 * **Results rules** – hide the results until a number of votes, or show them only to some roles.
 * **More emails** – an email when a poll reaches 10, 100 or 1,000 votes, a weekly summary of every poll, and the final results when a poll closes.
 * **Webhook and FluentCRM** – each vote, with the voter's name and email, to Zapier, Make or any app with a webhook, and voters added to FluentCRM.
+* **Slider and Versus polls** – pick a number on a slider (the results show the average), or two images face to face.
+* **Members** – a My Poll Votes block with the polls each member voted in, a leaderboard of the members who vote most, points in myCred or GamiPress, and a Poll Form block where members make their own polls.
+* **Countries and Google Analytics** – the voters' countries in Analytics (from the time zone, never the IP address), and a Google Analytics event for each vote.
 
 Pro replaces the free plugin when you activate it, and every poll and vote you have keeps working. Prices and a full comparison are in Poll → Pricing in your dashboard.
 
@@ -245,7 +251,7 @@ Every Pro plan comes with a 14-day money-back guarantee. Email support@softicona
 
 = What is removed when I delete the plugin? =
 
-Deleting the plugin removes the votes table, the written "Other" answers, the voters' names and emails, its settings (with the CAPTCHA and Mailchimp keys), the opt-in choice and the note of which post each poll belongs to. The polls in your posts stay as blocks. Deleting a post for good also deletes the votes of the polls made in it.
+Deleting the plugin removes the votes table, the written "Other" answers, the voters' names and emails, its settings (with the CAPTCHA and Mailchimp keys and the blocked voters), the poll categories, the opt-in choice and the note of which post each poll belongs to. The polls in your posts stay as blocks. Deleting a post for good also deletes the votes of the polls made in it.
 
 = Where can I get help? =
 
@@ -267,6 +273,11 @@ Ask in the [support forum](https://wordpress.org/support/plugin/softicon-poll/) 
 12. The After voting panel: a message for each answer, a link after voting and "Email me each vote".
 
 == Changelog ==
+
+= 1.5.0 =
+* New: the Poll Survey block: several Poll blocks in one form. Visitors answer one question at a time, with Next, Back and "Question 2 of 5", or all on one form, and send every answer with one button. Each question keeps its own settings and results.
+* New: poll categories under Poll → Categories. The Poll List block can show only some categories, and so can the shortcode, for example `[softicon_poll show="list" category="news"]`.
+* New: blocked voters under Poll → Dashboard → Manage → Settings: email addresses, whole email domains (@example.com), usernames or IP addresses and ranges. They still see the polls but cannot vote in any of them.
 
 = 1.4.0 =
 * New: poll types in the Answers panel: a star or face rating, with the average in the results, and Like / Dislike. Both vote with one click.

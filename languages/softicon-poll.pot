@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: SoftIcon Poll – Poll & Survey Block 1.4.0\n"
+"Project-Id-Version: SoftIcon Poll – Poll & Survey Block 1.5.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/softicon-poll\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-11T13:41:56+00:00\n"
+"POT-Creation-Date: 2026-12-21T16:15:52+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: softicon-poll\n"
@@ -89,7 +89,7 @@ msgstr ""
 #: includes/class-contacts.php:480
 #: includes/class-dashboard.php:179
 #: includes/class-duplicate.php:91
-#: includes/class-shortcode.php:35
+#: includes/class-shortcode.php:39
 #: build/dashboard.js:1
 msgid "Poll"
 msgstr ""
@@ -129,6 +129,23 @@ msgstr ""
 
 #: build/render.php:267
 msgid "Please turn on JavaScript to vote."
+msgstr ""
+
+#: includes/class-ban.php:119
+#: includes/class-rest.php:346
+msgid "You cannot vote in this poll."
+msgstr ""
+
+#. translators: %s: a line of the blocked voters list that is not an email, domain, username or IP address
+#: includes/class-ban.php:165
+#, php-format
+msgid "\"%s\" is not an email, @domain, username or IP address."
+msgstr ""
+
+#. translators: %d: the most lines the list can have
+#: includes/class-ban.php:172
+#, php-format
+msgid "The list can have up to %d lines."
 msgstr ""
 
 #: includes/class-black-friday.php:36
@@ -191,7 +208,7 @@ msgstr ""
 msgid "Dismiss"
 msgstr ""
 
-#: includes/class-block.php:238
+#: includes/class-block.php:245
 #: includes/class-export.php:198
 #: build/index.js:2
 msgid "Written answer"
@@ -255,8 +272,8 @@ msgstr ""
 
 #: includes/class-contacts.php:475
 #: includes/class-dashboard.php:239
-#: includes/class-shortcode.php:34
-#: includes/class-shortcode.php:36
+#: includes/class-shortcode.php:38
+#: includes/class-shortcode.php:40
 #: build/poll-list/index.js:1
 msgid "Polls"
 msgstr ""
@@ -370,7 +387,7 @@ msgid "Welcome"
 msgstr ""
 
 #: includes/class-dashboard.php:249
-#: build/dashboard.js:33
+#: build/dashboard.js:34
 msgid "Pricing"
 msgstr ""
 
@@ -471,7 +488,7 @@ msgid "Question"
 msgstr ""
 
 #: includes/class-export.php:292
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "Period"
 msgstr ""
 
@@ -485,7 +502,7 @@ msgstr ""
 #: includes/class-export.php:294
 #: build/dashboard.js:11
 #: build/dashboard.js:15
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 #: build/index.js:2
 #: build/index.js:8
 msgid "Votes"
@@ -502,7 +519,7 @@ msgstr ""
 #: includes/class-export.php:305
 #: includes/class-export.php:322
 #: build/dashboard.js:18
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "Voters"
 msgstr ""
 
@@ -530,8 +547,8 @@ msgid "Last vote"
 msgstr ""
 
 #: includes/class-export.php:322
-#: includes/class-shortcode.php:107
-#: includes/class-shortcode.php:112
+#: includes/class-shortcode.php:160
+#: includes/class-shortcode.php:165
 #: build/dashboard.js:3
 #: build/dashboard.js:18
 #: build/index.js:8
@@ -635,7 +652,7 @@ msgstr ""
 
 #: includes/class-other.php:77
 #: vendor/fs-lite/fs-lite.php:527
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 #: build/index.js:7
 msgid "Other"
 msgstr ""
@@ -674,10 +691,6 @@ msgstr ""
 msgid "You have already voted."
 msgstr ""
 
-#: includes/class-rest.php:346
-msgid "You cannot vote in this poll."
-msgstr ""
-
 #: includes/class-rest.php:352
 #: includes/class-vote-log.php:152
 msgid "Please choose a valid answer."
@@ -709,40 +722,74 @@ msgstr ""
 msgid "Thanks for voting!"
 msgstr ""
 
-#: includes/class-shortcode.php:37
-#: includes/class-shortcode.php:38
+#: includes/class-shortcode.php:41
+#: includes/class-shortcode.php:42
 #: build/dashboard.js:3
 #: build/dashboard.js:13
 #: build/dashboard.js:18
 msgid "Add a poll"
 msgstr ""
 
-#: includes/class-shortcode.php:39
+#: includes/class-shortcode.php:43
 msgid "Edit poll"
 msgstr ""
 
-#: includes/class-shortcode.php:40
+#: includes/class-shortcode.php:44
 msgid "All Polls"
 msgstr ""
 
-#: includes/class-shortcode.php:41
+#: includes/class-shortcode.php:45
 msgid "No polls yet."
 msgstr ""
 
-#: includes/class-shortcode.php:42
+#: includes/class-shortcode.php:46
 msgid "No polls in the trash."
 msgstr ""
 
-#: includes/class-shortcode.php:43
+#: includes/class-shortcode.php:47
 #: build/dashboard.js:18
 msgid "Search polls"
 msgstr ""
 
-#: includes/class-shortcode.php:112
+#: includes/class-shortcode.php:71
+#: includes/class-shortcode.php:98
+msgid "Poll categories"
+msgstr ""
+
+#: includes/class-shortcode.php:72
+msgid "Poll category"
+msgstr ""
+
+#: includes/class-shortcode.php:73
+#: includes/class-shortcode.php:98
+msgid "Categories"
+msgstr ""
+
+#: includes/class-shortcode.php:74
+msgid "All categories"
+msgstr ""
+
+#: includes/class-shortcode.php:75
+msgid "Edit category"
+msgstr ""
+
+#: includes/class-shortcode.php:76
+msgid "Add a category"
+msgstr ""
+
+#: includes/class-shortcode.php:77
+msgid "Search categories"
+msgstr ""
+
+#: includes/class-shortcode.php:78
+msgid "No categories yet."
+msgstr ""
+
+#: includes/class-shortcode.php:165
 msgid "Click to copy"
 msgstr ""
 
-#: includes/class-shortcode.php:122
+#: includes/class-shortcode.php:175
 #: build/dashboard.js:1
 #: build/dashboard.js:19
 #: build/index.js:8
@@ -1115,9 +1162,9 @@ msgstr ""
 
 #: build/dashboard.js:1
 #: build/dashboard.js:22
-#: build/dashboard.js:24
-#: build/dashboard.js:34
+#: build/dashboard.js:25
 #: build/dashboard.js:35
+#: build/dashboard.js:36
 #: build/index.js:8
 msgid "Pro"
 msgstr ""
@@ -1368,7 +1415,7 @@ msgstr[1] ""
 
 #: build/dashboard.js:5
 #: build/dashboard.js:15
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "Written answers"
 msgstr ""
 
@@ -1901,11 +1948,13 @@ msgstr ""
 
 #: build/dashboard.js:21
 #: build/dashboard.js:22
+#: build/dashboard.js:25
 msgid "Saving…"
 msgstr ""
 
 #: build/dashboard.js:21
 #: build/dashboard.js:22
+#: build/dashboard.js:25
 msgid "Save settings"
 msgstr ""
 
@@ -1936,7 +1985,7 @@ msgid "An email at 10, 100 or 1,000 votes, a weekly summary of every poll and th
 msgstr ""
 
 #: build/dashboard.js:22
-#: build/dashboard.js:24
+#: build/dashboard.js:25
 msgid "See Pro"
 msgstr ""
 
@@ -1989,91 +2038,113 @@ msgid "The last contact could not be added: %s"
 msgstr ""
 
 #: build/dashboard.js:24
+msgid "Blocked voters"
+msgstr ""
+
+#: build/dashboard.js:24
+msgid "People on this list see your polls but cannot vote in any of them, such as spammers or someone who votes again and again."
+msgstr ""
+
+#: build/dashboard.js:24
+msgid "One per line"
+msgstr ""
+
+#: build/dashboard.js:24
+msgid "An email address, a whole email domain (@example.com), a username, or an IP address or range. Emails match the voter's account and the email typed in the poll."
+msgstr ""
+
+#. translators: %s: the IP address of the admin who is looking at the page
+#: build/dashboard.js:25
+#, js-format
+msgid "Your own IP address is %s."
+msgstr ""
+
+#: build/dashboard.js:25
 msgid "More apps"
 msgstr ""
 
-#: build/dashboard.js:24
+#: build/dashboard.js:25
 msgid "Send each vote, with the voter's name and email, to Zapier, Make, Slack, Google Sheets or any app with a webhook, and add voters to FluentCRM or MailPoet."
 msgstr ""
 
-#: build/dashboard.js:24
+#: build/dashboard.js:25
 msgid "Try Pro without risk"
 msgstr ""
 
 #. translators: %d: number of days
-#: build/dashboard.js:25
+#: build/dashboard.js:26
 #, js-format
 msgid "If Pro is not right for you, tell us within %d days and you get all your money back, no questions asked."
 msgstr ""
 
-#: build/dashboard.js:25
+#: build/dashboard.js:26
 msgid "If Pro is not right for you, tell us and we will make it right."
 msgstr ""
 
 #. translators: %s: email address
-#: build/dashboard.js:26
+#: build/dashboard.js:27
 #, js-format
 msgid "Any problem or question? Email us at %s, a real person from our team will help you."
 msgstr ""
 
-#: build/dashboard.js:26
+#: build/dashboard.js:27
 msgid "We build SoftIcon Poll for the people who use it, and your satisfaction comes first."
 msgstr ""
 
 #. translators: %d: number of days
-#: build/dashboard.js:27
+#: build/dashboard.js:28
 #, js-format
 msgid "%d-day money-back guarantee"
 msgstr ""
 
 #. translators: %s: email address
-#: build/dashboard.js:28
+#: build/dashboard.js:29
 #, js-format
 msgid "Questions? %s"
 msgstr ""
 
 #. translators: %d: percent off, e.g. 40
-#: build/dashboard.js:29
+#: build/dashboard.js:30
 #, js-format
 msgid "Black Friday: %d%% off"
 msgstr ""
 
-#: build/dashboard.js:29
+#: build/dashboard.js:30
 msgid "one-time"
 msgstr ""
 
-#: build/dashboard.js:29
+#: build/dashboard.js:30
 msgid "per year"
 msgstr ""
 
-#: build/dashboard.js:29
+#: build/dashboard.js:30
 msgid "per month"
 msgstr ""
 
 #. translators: %s: coupon code
-#: build/dashboard.js:30
+#: build/dashboard.js:31
 #, js-format
 msgid "Code %s is applied at checkout. The sale ends on 5 December."
 msgstr ""
 
-#: build/dashboard.js:30
+#: build/dashboard.js:31
 msgid "Unlimited websites"
 msgstr ""
 
 #. translators: %d: number of websites
-#: build/dashboard.js:31
+#: build/dashboard.js:32
 #, js-format
 msgid "%d website"
 msgid_plural "%d websites"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/dashboard.js:31
+#: build/dashboard.js:32
 msgid "Get Pro"
 msgstr ""
 
 #. translators: %d: number of days
-#: build/dashboard.js:32
+#: build/dashboard.js:33
 #, js-format
 msgid "Start %d-day free trial"
 msgid_plural "Start %d-day free trial"
@@ -2081,207 +2152,207 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of days
-#: build/dashboard.js:33
+#: build/dashboard.js:34
 #, js-format
 msgid "Try Pro free for %d day"
 msgid_plural "Try Pro free for %d days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:34
 msgid "Every Pro feature on one website. Cancel before the trial ends and you pay nothing."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:34
 msgid "Every Pro feature on one website, no card needed. When the trial ends, pick a plan or keep using the free plugin."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:34
 msgid "The Pro plans could not be loaded right now. Please try again later."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:34
 msgid "SoftIcon Poll Pro is coming soon."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:34
 msgid "Pay once, use it for life"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:34
 msgid "Pick your plan"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:34
 msgid "Every plan has all Pro features; pick how many websites you need."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:34
 msgid "Every free feature"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:34
 msgid "Secure checkout by Freemius. Pro replaces the free plugin and keeps every poll and vote."
 msgstr ""
 
-#: build/dashboard.js:33
-#: build/dashboard.js:35
+#: build/dashboard.js:34
+#: build/dashboard.js:36
 msgid "Compare Free and Pro"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:34
 msgid "Included"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:34
 msgid "Not included"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:34
 msgid "In Free and Pro"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:34
 msgid "Only in Pro"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:34
 msgid "Compare"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:34
 msgid "Free vs Pro at a glance"
 msgstr ""
 
 #. translators: %s: number of features
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 #, js-format
 msgid "See what you get when you upgrade. %s features are only in Pro."
 msgstr ""
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "Free"
 msgstr ""
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "Free forever, everything you need to run polls on your site."
 msgstr ""
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "forever"
 msgstr ""
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "You already have it"
 msgstr ""
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "Plans for more websites"
 msgstr ""
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "Feature breakdown"
 msgstr ""
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "Filter features"
 msgstr ""
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "Filter features…"
 msgstr ""
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "Feature"
 msgstr ""
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "No features match."
 msgstr ""
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "Saturday morning"
 msgstr ""
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "Friday evening"
 msgstr ""
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "Sunday afternoon"
 msgstr ""
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "7 days"
 msgstr ""
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "30 days"
 msgstr ""
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "90 days"
 msgstr ""
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "Download CSV"
 msgstr ""
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "Votes per day"
 msgstr ""
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "Which day suits the workshop?"
 msgstr ""
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "Share"
 msgstr ""
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "Try it"
 msgstr ""
 
 #. translators: %s: the Pro feature, such as Poll analytics
-#: build/dashboard.js:35
+#: build/dashboard.js:36
 #, js-format
 msgid "A working demo of %s with sample data. Click around; nothing is saved."
 msgstr ""
 
-#: build/dashboard.js:35
+#: build/dashboard.js:36
 msgid "Insights"
 msgstr ""
 
-#: build/dashboard.js:35
+#: build/dashboard.js:36
 msgid "Poll analytics"
 msgstr ""
 
-#: build/dashboard.js:35
+#: build/dashboard.js:36
 msgid "See when people vote, how each answer does, and share a poll with a QR code."
 msgstr ""
 
-#: build/dashboard.js:35
+#: build/dashboard.js:36
 msgid "Votes over time, by hour, day or month"
 msgstr ""
 
-#: build/dashboard.js:35
+#: build/dashboard.js:36
 msgid "Today, 7, 30 or 90 days, all time, or your own dates"
 msgstr ""
 
-#: build/dashboard.js:35
+#: build/dashboard.js:36
 msgid "Every vote or a summary of any period as a CSV file"
 msgstr ""
 
-#: build/dashboard.js:35
+#: build/dashboard.js:36
 msgid "A QR code, a vote page and a full-screen presentation for each poll"
 msgstr ""
 
-#: build/dashboard.js:35
+#: build/dashboard.js:36
 msgid "See Pro plans"
 msgstr ""
 
-#: build/dashboard.js:35
+#: build/dashboard.js:36
 msgid "Watch it in action"
 msgstr ""
 
@@ -2530,7 +2601,7 @@ msgid "Email:"
 msgstr ""
 
 #: build/index.js:7
-msgid "This poll was set up with SoftIcon Poll Pro (a password or written answers), so it stays closed on the page while Pro is not active."
+msgid "This poll was set up with SoftIcon Poll Pro (a password, written answers or a slider). While Pro is not active, the page shows it closed or not at all."
 msgstr ""
 
 #: build/index.js:7
@@ -2674,6 +2745,7 @@ msgid "Leave empty for \"Vote\" in the visitor's language."
 msgstr ""
 
 #: build/index.js:7
+#: build/survey/index.js:1
 msgid "Thank-you message"
 msgstr ""
 
@@ -3277,6 +3349,10 @@ msgid "Remove answer"
 msgstr ""
 
 #: build/index.js:13
+msgid "Versus: two answers face to face, voted with one click. Add an image to each."
+msgstr ""
+
+#: build/index.js:13
 msgid "Write at least two answers, the poll shows on the page only then."
 msgstr ""
 
@@ -3309,6 +3385,18 @@ msgid "No published polls yet. Make one under Poll → All Polls; this block sho
 msgstr ""
 
 #: build/poll-list/index.js:1
+msgid "Sort polls into categories under Poll → Categories to show only some of them here."
+msgstr ""
+
+#: build/poll-list/index.js:1
+msgid "Only these categories"
+msgstr ""
+
+#: build/poll-list/index.js:1
+msgid "None ticked: polls of every category."
+msgstr ""
+
+#: build/poll-list/index.js:1
 msgid "Show"
 msgstr ""
 
@@ -3334,6 +3422,66 @@ msgstr ""
 
 #: build/poll-list/index.js:1
 msgid "Only polls made under Poll → All Polls show here, not polls inside pages and posts."
+msgstr ""
+
+#: build/survey/index.js:1
+msgid "Survey"
+msgstr ""
+
+#: build/survey/index.js:1
+msgid "One question at a time"
+msgstr ""
+
+#: build/survey/index.js:1
+msgid "Next and Back buttons, the answers are sent after the last question."
+msgstr ""
+
+#: build/survey/index.js:1
+msgid "Every question on one form, with one button under them."
+msgstr ""
+
+#: build/survey/index.js:1
+msgid "Show progress"
+msgstr ""
+
+#: build/survey/index.js:1
+msgid "\"Question 2 of 5\" and a bar above the buttons."
+msgstr ""
+
+#: build/survey/index.js:1
+msgid "Send button text"
+msgstr ""
+
+#: build/survey/index.js:1
+#: build/survey/view.js:1
+msgid "Send answers"
+msgstr ""
+
+#: build/survey/index.js:1
+#: build/survey/view.js:2
+msgid "Thanks! Your answers were saved."
+msgstr ""
+
+#: build/survey/index.js:1
+msgid "Shown once every answer is sent. Each question shows its results by its own settings."
+msgstr ""
+
+#: build/survey/view.js:1
+msgid "Back"
+msgstr ""
+
+#: build/survey/view.js:1
+msgid "Next"
+msgstr ""
+
+#. translators: 1: the number of the question shown, 2: how many questions there are
+#: build/survey/view.js:2
+#, js-format
+msgid "Question %1$d of %2$d"
+msgstr ""
+
+#: build/survey/view.js:2
+msgid "Please check this question, then send again."
 msgstr ""
 
 #. translators: %1$d: a share of the votes, like 40
@@ -3415,6 +3563,7 @@ msgstr ""
 
 #: build/block.json
 #: build/poll-list/block.json
+#: build/survey/block.json
 msgctxt "block keyword"
 msgid "poll"
 msgstr ""
@@ -3430,6 +3579,7 @@ msgid "voting"
 msgstr ""
 
 #: build/block.json
+#: build/survey/block.json
 msgctxt "block keyword"
 msgid "survey"
 msgstr ""
@@ -3487,4 +3637,29 @@ msgstr ""
 #: build/poll-list/block.json
 msgctxt "block keyword"
 msgid "latest poll"
+msgstr ""
+
+#: build/survey/block.json
+msgctxt "block title"
+msgid "Poll Survey"
+msgstr ""
+
+#: build/survey/block.json
+msgctxt "block description"
+msgid "Several poll questions in one form, one at a time or all together, sent with one button."
+msgstr ""
+
+#: build/survey/block.json
+msgctxt "block keyword"
+msgid "questions"
+msgstr ""
+
+#: build/survey/block.json
+msgctxt "block keyword"
+msgid "quiz"
+msgstr ""
+
+#: build/survey/block.json
+msgctxt "block keyword"
+msgid "form"
 msgstr ""
