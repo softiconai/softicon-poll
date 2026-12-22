@@ -1,15 +1,15 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: SoftIcon Poll\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/softicon-poll\n"
+"POT-Creation-Date: 2026-12-21T16:15:52+00:00\n"
+"PO-Revision-Date: 2026-12-11 12:00+0000\n"
 "Last-Translator: SoftIcon\n"
 "Language-Team: SoftIcon\n"
+"Language: nl_NL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-11T13:41:56+00:00\n"
-"PO-Revision-Date: 2026-12-11 12:00+0000\n"
-"Language: nl_NL\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Domain: softicon-poll\n"
 
@@ -20,8 +20,12 @@ msgstr "SoftIcon Poll – Poll- en enquêteblok"
 
 #. Description of the plugin
 #: softicon-poll.php
-msgid "A poll block for the block editor. Votes are saved on your own site, no account or outside service needed."
-msgstr "Een pollblok voor de blokeditor. Stemmen worden op je eigen site opgeslagen, zonder account of externe dienst."
+msgid ""
+"A poll block for the block editor. Votes are saved on your own site, no "
+"account or outside service needed."
+msgstr ""
+"Een pollblok voor de blokeditor. Stemmen worden op je eigen site opgeslagen, "
+"zonder account of externe dienst."
 
 #. Author of the plugin
 #: softicon-poll.php
@@ -34,47 +38,38 @@ msgid "https://profiles.wordpress.org/softiconai/"
 msgstr "https://profiles.wordpress.org/softiconai/"
 
 #. translators: %d: how many answers a visitor may pick
-#: build/render.php:106
-#: build/index.js:12
-#, php-format,js-format
+#: build/render.php:106 build/index.js:12
+#, php-format
 msgid "Choose up to %d answer."
 msgid_plural "Choose up to %d answers."
 msgstr[0] "Kies maximaal %d antwoord."
 msgstr[1] "Kies maximaal %d antwoorden."
 
-#: build/render.php:107
-#: build/index.js:12
+#: build/render.php:107 build/index.js:12
 msgid "Choose one or more answers."
 msgstr "Kies een of meer antwoorden."
 
 #. translators: %s: the date and time the poll opens
-#: build/render.php:113
-#: build/view.js:8
-#, php-format,js-format
+#: build/render.php:113 build/view.js:8
+#, php-format
 msgid "Voting opens on %s."
 msgstr "Stemmen kan vanaf %s."
 
-#: build/render.php:115
-#: includes/class-rest.php:336
-#: build/view.js:8
+#: build/render.php:115 includes/class-rest.php:336 build/view.js:8
 msgid "This poll is closed."
 msgstr "Deze poll is gesloten."
 
 #. translators: %s: the date and time the poll closes
-#: build/render.php:118
-#: build/view.js:5
-#, php-format,js-format
+#: build/render.php:118 build/view.js:5
+#, php-format
 msgid "Voting ends on %s."
 msgstr "Stemmen eindigt op %s."
 
 #. translators: %d: the answer's position, like 1
 #. translators: %d: the answer's number in the poll
-#: build/render.php:148
-#: includes/class-export.php:180
-#: build/index.js:5
-#: build/index.js:7
-#: build/index.js:13
-#, php-format,js-format
+#: build/render.php:148 includes/class-export.php:180 build/index.js:5
+#: build/index.js:7 build/index.js:13
+#, php-format
 msgid "Answer %d"
 msgstr "Antwoord %d"
 
@@ -84,26 +79,19 @@ msgstr "Antwoord %d"
 msgid "More about %s (opens in a new tab)"
 msgstr "Meer over %s (opent in een nieuwe tab)"
 
-#: build/render.php:186
-#: includes/class-contacts.php:480
-#: includes/class-dashboard.php:179
-#: includes/class-duplicate.php:91
-#: includes/class-shortcode.php:35
-#: build/dashboard.js:1
+#: build/render.php:186 includes/class-contacts.php:480
+#: includes/class-dashboard.php:179 includes/class-duplicate.php:91
+#: includes/class-shortcode.php:39 build/dashboard.js:1
 msgid "Poll"
 msgstr "Poll"
 
-#: build/render.php:203
-#: includes/class-contacts.php:484
+#: build/render.php:203 includes/class-contacts.php:484
 #: includes/class-export.php:205
 msgid "Name"
 msgstr "Naam"
 
-#: build/render.php:206
-#: includes/class-contacts.php:488
-#: includes/class-export.php:206
-#: build/dashboard.js:18
-#: build/dashboard.js:21
+#: build/render.php:206 includes/class-contacts.php:488
+#: includes/class-export.php:206 build/dashboard.js:18 build/dashboard.js:21
 #: build/view.js:2
 msgid "Email"
 msgstr "E-mail"
@@ -112,9 +100,7 @@ msgstr "E-mail"
 msgid "Choose…"
 msgstr "Kies…"
 
-#: build/render.php:238
-#: build/index.js:7
-#: build/index.js:13
+#: build/render.php:238 build/index.js:7 build/index.js:13
 msgid "Vote"
 msgstr "Stem"
 
@@ -130,17 +116,29 @@ msgstr "Terug naar stemmen"
 msgid "Please turn on JavaScript to vote."
 msgstr "Zet JavaScript aan om te stemmen."
 
-#: includes/class-black-friday.php:36
-#: includes/class-contacts.php:446
-#: includes/class-contacts.php:454
-#: includes/class-dashboard.php:178
-#: includes/class-dashboard.php:187
-#: includes/class-dashboard.php:552
+#: includes/class-ban.php:119 includes/class-rest.php:346
+msgid "You cannot vote in this poll."
+msgstr "Je kunt niet stemmen in deze poll."
+
+#. translators: %s: a line of the blocked voters list that is not an email, domain, username or IP address
+#: includes/class-ban.php:165
+#, php-format
+msgid "\"%s\" is not an email, @domain, username or IP address."
+msgstr "‘%s’ is geen e-mailadres, @domein, gebruikersnaam of IP-adres."
+
+#. translators: %d: the most lines the list can have
+#: includes/class-ban.php:172
+#, php-format
+msgid "The list can have up to %d lines."
+msgstr "De lijst kan maximaal %d regels hebben."
+
+#: includes/class-black-friday.php:36 includes/class-contacts.php:446
+#: includes/class-contacts.php:454 includes/class-dashboard.php:178
+#: includes/class-dashboard.php:187 includes/class-dashboard.php:552
 msgid "SoftIcon Poll"
 msgstr "SoftIcon Poll"
 
-#: includes/class-black-friday.php:40
-#: includes/class-dashboard.php:272
+#: includes/class-black-friday.php:40 includes/class-dashboard.php:272
 msgid "Analytics"
 msgstr "Statistieken"
 
@@ -171,8 +169,13 @@ msgstr "De grootste Black Friday-sale van %1$s is live – %2$s KORTING!"
 #. translators: 1: plugin name, 2: the discount, 3: the coupon code
 #: includes/class-black-friday.php:96
 #, php-format
-msgid "The biggest deal of the year: get %1$s Pro at %2$s off until 5 December with code %3$s, and unlock every Pro feature at the lowest price of the year."
-msgstr "De beste deal van het jaar: krijg %1$s Pro met %2$s korting tot 5 december met code %3$s, en ontgrendel alle Pro-functies voor de laagste prijs van het jaar."
+msgid ""
+"The biggest deal of the year: get %1$s Pro at %2$s off until 5 December with "
+"code %3$s, and unlock every Pro feature at the lowest price of the year."
+msgstr ""
+"De beste deal van het jaar: krijg %1$s Pro met %2$s korting tot 5 december "
+"met code %3$s, en ontgrendel alle Pro-functies voor de laagste prijs van het "
+"jaar."
 
 #: includes/class-black-friday.php:98
 msgid "Unlock PRO Features →"
@@ -190,14 +193,11 @@ msgstr "En nog veel meer →"
 msgid "Dismiss"
 msgstr "Sluiten"
 
-#: includes/class-block.php:238
-#: includes/class-export.php:198
-#: build/index.js:2
+#: includes/class-block.php:245 includes/class-export.php:198 build/index.js:2
 msgid "Written answer"
 msgstr "Eigen antwoord"
 
-#: includes/class-captcha.php:74
-#: build/view.js:2
+#: includes/class-captcha.php:74 build/view.js:2
 msgid "Please confirm that you are not a robot, then vote again."
 msgstr "Bevestig dat je geen robot bent en stem dan opnieuw."
 
@@ -221,8 +221,7 @@ msgstr "Vul je naam in om te stemmen."
 msgid "Please tick the box to agree before you vote."
 msgstr "Vink het vakje aan om akkoord te gaan voordat je stemt."
 
-#: includes/class-contacts.php:173
-#: build/index.js:11
+#: includes/class-contacts.php:173 build/index.js:11
 msgid "Yes"
 msgstr "Ja"
 
@@ -239,8 +238,12 @@ msgid "Please fill in \"%s\" to vote."
 msgstr "Vul \"%s\" in om te stemmen."
 
 #: includes/class-contacts.php:314
-msgid "This does not look like a Mailchimp API key. It ends with the data center, such as -us21."
-msgstr "Dit lijkt geen Mailchimp API-sleutel. Die eindigt met het datacenter, zoals -us21."
+msgid ""
+"This does not look like a Mailchimp API key. It ends with the data center, "
+"such as -us21."
+msgstr ""
+"Dit lijkt geen Mailchimp API-sleutel. Die eindigt met het datacenter, zoals "
+"-us21."
 
 #. translators: %s: Mailchimp's own error message
 #: includes/class-contacts.php:336
@@ -252,16 +255,13 @@ msgstr "Mailchimp zei: %s"
 msgid "Please enter your Mailchimp API key."
 msgstr "Vul je Mailchimp API-sleutel in."
 
-#: includes/class-contacts.php:475
-#: includes/class-dashboard.php:239
-#: includes/class-shortcode.php:34
-#: includes/class-shortcode.php:36
+#: includes/class-contacts.php:475 includes/class-dashboard.php:239
+#: includes/class-shortcode.php:38 includes/class-shortcode.php:40
 #: build/poll-list/index.js:1
 msgid "Polls"
 msgstr "Polls"
 
-#: includes/class-contacts.php:492
-#: build/index.js:3
+#: includes/class-contacts.php:492 build/index.js:3
 msgid "Date"
 msgstr "Datum"
 
@@ -273,8 +273,7 @@ msgstr "Nieuw in SoftIcon Poll 1.4"
 msgid "Need more than a list of answers?"
 msgstr "Meer nodig dan een lijst met antwoorden?"
 
-#: includes/class-dashboard.php:159
-#: build/dashboard.js:19
+#: includes/class-dashboard.php:159 build/dashboard.js:19
 msgid "Move from WP-Polls, YOP Poll or Democracy Poll"
 msgstr "Overstappen van WP-Polls, YOP Poll of Democracy Poll"
 
@@ -306,8 +305,7 @@ msgstr "Leads, een log met stemmen en geplande polls"
 msgid "Getting votes, but nothing more?"
 msgstr "Je krijgt stemmen, maar verder niets?"
 
-#: includes/class-dashboard.php:163
-#: build/dashboard.js:22
+#: includes/class-dashboard.php:163 build/dashboard.js:22
 msgid "Turn votes into leads with Mailchimp"
 msgstr "Maak van stemmen leads met Mailchimp"
 
@@ -315,8 +313,7 @@ msgstr "Maak van stemmen leads met Mailchimp"
 msgid "Voters vote, then leave?"
 msgstr "Bezoekers stemmen en gaan weer weg?"
 
-#: includes/class-dashboard.php:164
-#: build/dashboard.js:12
+#: includes/class-dashboard.php:164 build/dashboard.js:12
 msgid "Delete fake votes with the vote log"
 msgstr "Verwijder nepstemmen met het log met stemmen"
 
@@ -324,8 +321,7 @@ msgstr "Verwijder nepstemmen met het log met stemmen"
 msgid "A fake or test vote in your results?"
 msgstr "Een nep- of teststem in je resultaten?"
 
-#: includes/class-dashboard.php:165
-#: build/dashboard.js:21
+#: includes/class-dashboard.php:165 build/dashboard.js:21
 msgid "Schedule polls and get votes by email"
 msgstr "Plan polls en ontvang stemmen per e-mail"
 
@@ -349,18 +345,15 @@ msgstr "Polls alleen voor leden: alleen ingelogde gebruikers stemmen"
 msgid "Only your members should vote?"
 msgstr "Mogen alleen je leden stemmen?"
 
-#: includes/class-dashboard.php:187
-#: includes/class-dashboard.php:199
+#: includes/class-dashboard.php:187 includes/class-dashboard.php:199
 msgid "Dashboard"
 msgstr "Dashboard"
 
-#: includes/class-dashboard.php:201
-#: includes/class-dashboard.php:250
+#: includes/class-dashboard.php:201 includes/class-dashboard.php:250
 msgid "Free vs Pro"
 msgstr "Gratis vs. Pro"
 
-#: includes/class-dashboard.php:208
-#: build/dashboard.js:3
+#: includes/class-dashboard.php:208 build/dashboard.js:3
 msgid "Video tutorials"
 msgstr "Videohandleidingen"
 
@@ -368,13 +361,11 @@ msgstr "Videohandleidingen"
 msgid "Welcome"
 msgstr "Welkom"
 
-#: includes/class-dashboard.php:249
-#: build/dashboard.js:33
+#: includes/class-dashboard.php:249 build/dashboard.js:34
 msgid "Pricing"
 msgstr "Prijzen"
 
-#: includes/class-dashboard.php:252
-#: build/index.js:7
+#: includes/class-dashboard.php:252 build/index.js:7
 msgid "Help"
 msgstr "Help"
 
@@ -394,8 +385,7 @@ msgstr "Instellingen"
 msgid "CAPTCHA, email and Mailchimp"
 msgstr "CAPTCHA, e-mail en Mailchimp"
 
-#: includes/class-dashboard.php:354
-#: includes/class-dashboard.php:448
+#: includes/class-dashboard.php:354 includes/class-dashboard.php:448
 #: includes/class-export.php:46
 msgid "(no title)"
 msgstr "(geen titel)"
@@ -408,8 +398,7 @@ msgstr "SoftIcon Poll Pro"
 msgid "The Poll dashboard needs JavaScript."
 msgstr "Het poll-dashboard heeft JavaScript nodig."
 
-#: includes/class-duplicate.php:41
-#: build/dashboard.js:15
+#: includes/class-duplicate.php:41 build/dashboard.js:15
 msgid "Duplicate"
 msgstr "Dupliceren"
 
@@ -417,8 +406,7 @@ msgstr "Dupliceren"
 msgid "You cannot duplicate this poll."
 msgstr "Je kunt deze poll niet dupliceren."
 
-#: includes/class-duplicate.php:82
-#: includes/class-rest.php:156
+#: includes/class-duplicate.php:82 includes/class-rest.php:156
 #: includes/class-vote-log.php:149
 msgid "This poll could not be found."
 msgstr "Deze poll is niet gevonden."
@@ -437,8 +425,7 @@ msgstr "Je hebt geen toestemming om polls te exporteren."
 msgid "This poll was not found."
 msgstr "Deze poll is niet gevonden."
 
-#: includes/class-export.php:193
-#: includes/class-notify.php:81
+#: includes/class-export.php:193 includes/class-notify.php:81
 #: includes/class-vote-log.php:105
 msgid "(removed answer)"
 msgstr "(verwijderd antwoord)"
@@ -447,9 +434,7 @@ msgstr "(verwijderd antwoord)"
 msgid "Date and time"
 msgstr "Datum en tijd"
 
-#: includes/class-export.php:196
-#: build/index.js:3
-#: build/index.js:7
+#: includes/class-export.php:196 build/index.js:3 build/index.js:7
 msgid "Answers"
 msgstr "Antwoorden"
 
@@ -457,36 +442,26 @@ msgstr "Antwoorden"
 msgid "Account"
 msgstr "Account"
 
-#: includes/class-export.php:242
-#: build/dashboard.js:9
+#: includes/class-export.php:242 build/dashboard.js:9
 msgid "Added by hand"
 msgstr "Met de hand toegevoegd"
 
-#: includes/class-export.php:291
-#: includes/class-export.php:322
-#: build/dashboard.js:18
-#: build/index.js:13
+#: includes/class-export.php:291 includes/class-export.php:322
+#: build/dashboard.js:18 build/index.js:13
 msgid "Question"
 msgstr "Vraag"
 
-#: includes/class-export.php:292
-#: build/dashboard.js:34
+#: includes/class-export.php:292 build/dashboard.js:35
 msgid "Period"
 msgstr "Periode"
 
-#: includes/class-export.php:294
-#: build/dashboard.js:11
-#: build/dashboard.js:12
+#: includes/class-export.php:294 build/dashboard.js:11 build/dashboard.js:12
 #: build/index.js:7
 msgid "Answer"
 msgstr "Antwoord"
 
-#: includes/class-export.php:294
-#: build/dashboard.js:11
-#: build/dashboard.js:15
-#: build/dashboard.js:34
-#: build/index.js:2
-#: build/index.js:8
+#: includes/class-export.php:294 build/dashboard.js:11 build/dashboard.js:15
+#: build/dashboard.js:35 build/index.js:2 build/index.js:8
 msgid "Votes"
 msgstr "Stemmen"
 
@@ -498,25 +473,20 @@ msgstr "Percentage van stemmers"
 msgid "(removed answers)"
 msgstr "(verwijderde antwoorden)"
 
-#: includes/class-export.php:305
-#: includes/class-export.php:322
-#: build/dashboard.js:18
-#: build/dashboard.js:34
+#: includes/class-export.php:305 includes/class-export.php:322
+#: build/dashboard.js:18 build/dashboard.js:35
 msgid "Voters"
 msgstr "Stemmers"
 
-#: includes/class-export.php:322
-#: build/dashboard.js:18
+#: includes/class-export.php:322 build/dashboard.js:18
 msgid "Where"
 msgstr "Waar"
 
-#: includes/class-export.php:322
-#: build/index.js:4
+#: includes/class-export.php:322 build/index.js:4
 msgid "Type"
 msgstr "Type"
 
-#: includes/class-export.php:322
-#: build/dashboard.js:18
+#: includes/class-export.php:322 build/dashboard.js:18
 msgid "Status"
 msgstr "Status"
 
@@ -528,11 +498,8 @@ msgstr "Eerste stem"
 msgid "Last vote"
 msgstr "Laatste stem"
 
-#: includes/class-export.php:322
-#: includes/class-shortcode.php:107
-#: includes/class-shortcode.php:112
-#: build/dashboard.js:3
-#: build/dashboard.js:18
+#: includes/class-export.php:322 includes/class-shortcode.php:160
+#: includes/class-shortcode.php:165 build/dashboard.js:3 build/dashboard.js:18
 #: build/index.js:8
 msgid "Shortcode"
 msgstr "Shortcode"
@@ -541,18 +508,15 @@ msgstr "Shortcode"
 msgid "Poll ID"
 msgstr "Poll-ID"
 
-#: includes/class-export.php:324
-#: build/dashboard.js:15
+#: includes/class-export.php:324 build/dashboard.js:15
 msgid "Not found"
 msgstr "Niet gevonden"
 
-#: includes/class-export.php:324
-#: build/dashboard.js:14
+#: includes/class-export.php:324 build/dashboard.js:14
 msgid "Open"
 msgstr "Openen"
 
-#: includes/class-export.php:324
-#: build/dashboard.js:14
+#: includes/class-export.php:324 build/dashboard.js:14
 msgid "Closed"
 msgstr "Gesloten"
 
@@ -572,9 +536,8 @@ msgstr "Video afspelen: %s"
 
 #. translators: %s: a number of people
 #. translators: %s: number of people who voted
-#: includes/class-notify.php:67
-#: build/index.js:6
-#, php-format,js-format
+#: includes/class-notify.php:67 build/index.js:6
+#, php-format
 msgid "%s person voted."
 msgid_plural "%s people voted."
 msgstr[0] "%s persoon heeft gestemd."
@@ -619,8 +582,12 @@ msgid "In: %s"
 msgstr "In: %s"
 
 #: includes/class-notify.php:112
-msgid "You get this email because \"Email me each vote\" is on in this poll's settings."
-msgstr "Je ontvangt deze e-mail omdat \"E-mail me bij elke stem\" aan staat in de instellingen van deze poll."
+msgid ""
+"You get this email because \"Email me each vote\" is on in this poll's "
+"settings."
+msgstr ""
+"Je ontvangt deze e-mail omdat \"E-mail me bij elke stem\" aan staat in de "
+"instellingen van deze poll."
 
 #: includes/class-notify.php:114
 msgid "New vote"
@@ -632,15 +599,12 @@ msgstr "Nieuwe stem"
 msgid "\"%s\" is not an email address."
 msgstr "\"%s\" is geen e-mailadres."
 
-#: includes/class-other.php:77
-#: vendor/fs-lite/fs-lite.php:527
-#: build/dashboard.js:34
-#: build/index.js:7
+#: includes/class-other.php:77 vendor/fs-lite/fs-lite.php:527
+#: build/dashboard.js:35 build/index.js:7
 msgid "Other"
 msgstr "Anders"
 
-#: includes/class-other.php:105
-#: build/view.js:2
+#: includes/class-other.php:105 build/view.js:2
 msgid "Please write your answer."
 msgstr "Schrijf je antwoord."
 
@@ -664,8 +628,7 @@ msgstr "Te veel stemmen vanaf je netwerk. Probeer het over een minuut opnieuw."
 msgid "Voting has not started yet."
 msgstr "Het stemmen is nog niet begonnen."
 
-#: includes/class-rest.php:339
-#: build/view.js:8
+#: includes/class-rest.php:339 build/view.js:8
 msgid "Please log in to vote."
 msgstr "Log in om te stemmen."
 
@@ -673,12 +636,7 @@ msgstr "Log in om te stemmen."
 msgid "You have already voted."
 msgstr "Je hebt al gestemd."
 
-#: includes/class-rest.php:346
-msgid "You cannot vote in this poll."
-msgstr "Je kunt niet stemmen in deze poll."
-
-#: includes/class-rest.php:352
-#: includes/class-vote-log.php:152
+#: includes/class-rest.php:352 includes/class-vote-log.php:152
 msgid "Please choose a valid answer."
 msgstr "Kies een geldig antwoord."
 
@@ -702,100 +660,109 @@ msgstr "Je kunt volgende week weer stemmen."
 msgid "You can vote again next month."
 msgstr "Je kunt volgende maand weer stemmen."
 
-#: includes/class-rules.php:132
-#: build/index.js:7
-#: build/view.js:9
+#: includes/class-rules.php:132 build/index.js:7 build/view.js:9
 msgid "Thanks for voting!"
 msgstr "Bedankt voor je stem!"
 
-#: includes/class-shortcode.php:37
-#: includes/class-shortcode.php:38
-#: build/dashboard.js:3
-#: build/dashboard.js:13
-#: build/dashboard.js:18
+#: includes/class-shortcode.php:41 includes/class-shortcode.php:42
+#: build/dashboard.js:3 build/dashboard.js:13 build/dashboard.js:18
 msgid "Add a poll"
 msgstr "Poll toevoegen"
 
-#: includes/class-shortcode.php:39
+#: includes/class-shortcode.php:43
 msgid "Edit poll"
 msgstr "Poll bewerken"
 
-#: includes/class-shortcode.php:40
+#: includes/class-shortcode.php:44
 msgid "All Polls"
 msgstr "Alle polls"
 
-#: includes/class-shortcode.php:41
+#: includes/class-shortcode.php:45
 msgid "No polls yet."
 msgstr "Nog geen polls."
 
-#: includes/class-shortcode.php:42
+#: includes/class-shortcode.php:46
 msgid "No polls in the trash."
 msgstr "Geen polls in de prullenbak."
 
-#: includes/class-shortcode.php:43
-#: build/dashboard.js:18
+#: includes/class-shortcode.php:47 build/dashboard.js:18
 msgid "Search polls"
 msgstr "Polls zoeken"
 
-#: includes/class-shortcode.php:112
+#: includes/class-shortcode.php:71 includes/class-shortcode.php:98
+msgid "Poll categories"
+msgstr "Pollcategorieën"
+
+#: includes/class-shortcode.php:72
+msgid "Poll category"
+msgstr "Pollcategorie"
+
+#: includes/class-shortcode.php:73 includes/class-shortcode.php:98
+msgid "Categories"
+msgstr "Categorieën"
+
+#: includes/class-shortcode.php:74
+msgid "All categories"
+msgstr "Alle categorieën"
+
+#: includes/class-shortcode.php:75
+msgid "Edit category"
+msgstr "Categorie bewerken"
+
+#: includes/class-shortcode.php:76
+msgid "Add a category"
+msgstr "Categorie toevoegen"
+
+#: includes/class-shortcode.php:77
+msgid "Search categories"
+msgstr "Categorieën zoeken"
+
+#: includes/class-shortcode.php:78
+msgid "No categories yet."
+msgstr "Nog geen categorieën."
+
+#: includes/class-shortcode.php:165
 msgid "Click to copy"
 msgstr "Klik om te kopiëren"
 
-#: includes/class-shortcode.php:122
-#: build/dashboard.js:1
-#: build/dashboard.js:19
-#: build/index.js:8
-#: build/view.js:2
+#: includes/class-shortcode.php:175 build/dashboard.js:1 build/dashboard.js:19
+#: build/index.js:8 build/view.js:2
 msgid "Copied"
 msgstr "Gekopieerd"
 
-#: includes/class-types.php:57
-#: build/index.js:2
+#: includes/class-types.php:57 build/index.js:2
 msgid "Very bad"
 msgstr "Heel slecht"
 
-#: includes/class-types.php:58
-#: build/index.js:2
-#: build/index.js:11
+#: includes/class-types.php:58 build/index.js:2 build/index.js:11
 msgid "Bad"
 msgstr "Slecht"
 
-#: includes/class-types.php:59
-#: build/index.js:2
-#: build/index.js:11
+#: includes/class-types.php:59 build/index.js:2 build/index.js:11
 msgid "Okay"
 msgstr "Oké"
 
-#: includes/class-types.php:60
-#: build/index.js:2
-#: build/index.js:11
+#: includes/class-types.php:60 build/index.js:2 build/index.js:11
 msgid "Good"
 msgstr "Goed"
 
-#: includes/class-types.php:61
-#: build/index.js:2
-#: build/index.js:11
+#: includes/class-types.php:61 build/index.js:2 build/index.js:11
 msgid "Excellent"
 msgstr "Uitstekend"
 
 #. translators: 1: a rating, like 4, 2: the highest rating, like 5
-#: includes/class-types.php:68
-#: build/index.js:3
-#, php-format,js-format
+#: includes/class-types.php:68 build/index.js:3
+#, php-format
 msgid "%1$d star out of %2$d"
 msgid_plural "%1$d stars out of %2$d"
 msgstr[0] "%1$d ster van %2$d"
 msgstr[1] "%1$d sterren van %2$d"
 
-#: includes/class-types.php:84
-#: build/index.js:2
-#: build/index.js:11
+#: includes/class-types.php:84 build/index.js:2 build/index.js:11
 msgid "Like"
 msgstr "Leuk"
 
-#: includes/class-types.php:85
-#: build/index.js:2
-#: build/index.js:11
+#: includes/class-types.php:85 build/index.js:2 build/index.js:11
 msgid "Dislike"
 msgstr "Niet leuk"
 
@@ -810,27 +777,66 @@ msgid "This vote could not be found."
 msgstr "Deze stem is niet gevonden."
 
 #: includes/class-votes.php:33
-msgid "When you vote in a poll on this site, we save which answers you chose. To allow one vote per person, we also save a scrambled code made from your user account if you are logged in, or else from your IP address. Your IP address itself is not saved, and the code cannot be turned back into it."
-msgstr "Als je stemt in een poll op deze site, slaan we op welke antwoorden je hebt gekozen. Om één stem per persoon toe te staan, slaan we ook een versleutelde code op die is gemaakt van je gebruikersaccount als je bent ingelogd, en anders van je IP-adres. Je IP-adres zelf wordt niet opgeslagen, en de code kan er niet naar worden teruggezet."
+msgid ""
+"When you vote in a poll on this site, we save which answers you chose. To "
+"allow one vote per person, we also save a scrambled code made from your user "
+"account if you are logged in, or else from your IP address. Your IP address "
+"itself is not saved, and the code cannot be turned back into it."
+msgstr ""
+"Als je stemt in een poll op deze site, slaan we op welke antwoorden je hebt "
+"gekozen. Om één stem per persoon toe te staan, slaan we ook een versleutelde "
+"code op die is gemaakt van je gebruikersaccount als je bent ingelogd, en "
+"anders van je IP-adres. Je IP-adres zelf wordt niet opgeslagen, en de code "
+"kan er niet naar worden teruggezet."
 
 #: includes/class-votes.php:34
-msgid "If you are not logged in, your browser also gets a cookie named alpl_voted_ followed by the poll's id, for one year, so the site remembers that you voted. The votes stay on this site and are not sent to anyone else."
-msgstr "Als je niet bent ingelogd, krijgt je browser ook een cookie met de naam alpl_voted_ gevolgd door de ID van de poll, voor een jaar, zodat de site onthoudt dat je hebt gestemd. De stemmen blijven op deze site en worden naar niemand anders gestuurd."
+msgid ""
+"If you are not logged in, your browser also gets a cookie named alpl_voted_ "
+"followed by the poll's id, for one year, so the site remembers that you "
+"voted. The votes stay on this site and are not sent to anyone else."
+msgstr ""
+"Als je niet bent ingelogd, krijgt je browser ook een cookie met de naam "
+"alpl_voted_ gevolgd door de ID van de poll, voor een jaar, zodat de site "
+"onthoudt dat je hebt gestemd. De stemmen blijven op deze site en worden naar "
+"niemand anders gestuurd."
 
 #: includes/class-votes.php:35
-msgid "If a poll has an \"Other\" answer and you write your own, the text you write is saved on this site with your vote. If you are logged in, the site also saves which account voted, so its administrators can see it in the list of votes."
-msgstr "Als een poll een antwoord \"Anders\" heeft en je schrijft je eigen antwoord, dan wordt de tekst die je schrijft met je stem op deze site opgeslagen. Als je bent ingelogd, slaat de site ook op welk account heeft gestemd, zodat de beheerders het in de lijst met stemmen kunnen zien."
+msgid ""
+"If a poll has an \"Other\" answer and you write your own, the text you write "
+"is saved on this site with your vote. If you are logged in, the site also "
+"saves which account voted, so its administrators can see it in the list of "
+"votes."
+msgstr ""
+"Als een poll een antwoord \"Anders\" heeft en je schrijft je eigen antwoord, "
+"dan wordt de tekst die je schrijft met je stem op deze site opgeslagen. Als "
+"je bent ingelogd, slaat de site ook op welk account heeft gestemd, zodat de "
+"beheerders het in de lijst met stemmen kunnen zien."
 
 #: includes/class-votes.php:36
-msgid "Some polls ask for your name and email address. What you enter is saved on this site with your vote. If the poll says so, your email address and name are also added to the site's mailing list at Mailchimp, which sends its own emails under its own privacy policy."
-msgstr "Sommige polls vragen om je naam en e-mailadres. Wat je invult, wordt met je stem op deze site opgeslagen. Als de poll dat aangeeft, worden je e-mailadres en naam ook toegevoegd aan de mailinglijst van de site bij Mailchimp, dat eigen e-mails stuurt volgens zijn eigen privacybeleid."
+msgid ""
+"Some polls ask for your name and email address. What you enter is saved on "
+"this site with your vote. If the poll says so, your email address and name "
+"are also added to the site's mailing list at Mailchimp, which sends its own "
+"emails under its own privacy policy."
+msgstr ""
+"Sommige polls vragen om je naam en e-mailadres. Wat je invult, wordt met je "
+"stem op deze site opgeslagen. Als de poll dat aangeeft, worden je e-"
+"mailadres en naam ook toegevoegd aan de mailinglijst van de site bij "
+"Mailchimp, dat eigen e-mails stuurt volgens zijn eigen privacybeleid."
 
 #: includes/class-votes.php:39
-msgid "Some polls check that a person is voting with a CAPTCHA service. On those polls your browser loads the service's script, which may set its own cookies, and when you vote, the CAPTCHA answer and your IP address are sent to the service to be checked."
-msgstr "Sommige polls controleren met een CAPTCHA-dienst of er een mens stemt. Bij die polls laadt je browser het script van de dienst, dat eigen cookies kan plaatsen, en als je stemt, worden het CAPTCHA-antwoord en je IP-adres ter controle naar de dienst gestuurd."
+msgid ""
+"Some polls check that a person is voting with a CAPTCHA service. On those "
+"polls your browser loads the service's script, which may set its own "
+"cookies, and when you vote, the CAPTCHA answer and your IP address are sent "
+"to the service to be checked."
+msgstr ""
+"Sommige polls controleren met een CAPTCHA-dienst of er een mens stemt. Bij "
+"die polls laadt je browser het script van de dienst, dat eigen cookies kan "
+"plaatsen, en als je stemt, worden het CAPTCHA-antwoord en je IP-adres ter "
+"controle naar de dienst gestuurd."
 
-#: vendor/fs-lite/fs-lite.php:75
-#: vendor/fs-lite/fs-lite.php:92
+#: vendor/fs-lite/fs-lite.php:75 vendor/fs-lite/fs-lite.php:92
 msgid "Opt in"
 msgstr "Aanmelden"
 
@@ -842,8 +848,7 @@ msgstr "Je hebt geen toestemming om dit te doen."
 msgid "This link has expired. Please opt in again from the Poll dashboard."
 msgstr "Deze link is verlopen. Meld je opnieuw aan vanaf het poll-dashboard."
 
-#: vendor/fs-lite/fs-lite.php:495
-#: vendor/fs-lite/fs-lite.php:569
+#: vendor/fs-lite/fs-lite.php:495 vendor/fs-lite/fs-lite.php:569
 msgid "Could not reach Freemius. Please try again."
 msgstr "Freemius kon niet worden bereikt. Probeer het opnieuw."
 
@@ -916,27 +921,37 @@ msgid "A few words help us improve the plugin"
 msgstr "Een paar woorden helpen ons de plugin te verbeteren"
 
 #: vendor/fs-lite/fs-lite.php:568
-msgid "Stop sending usage data to SoftIcon through Freemius? You can opt in again at any time."
-msgstr "Stoppen met het sturen van gebruiksgegevens naar SoftIcon via Freemius? Je kunt je op elk moment weer aanmelden."
+msgid ""
+"Stop sending usage data to SoftIcon through Freemius? You can opt in again "
+"at any time."
+msgstr ""
+"Stoppen met het sturen van gebruiksgegevens naar SoftIcon via Freemius? Je "
+"kunt je op elk moment weer aanmelden."
 
 #: vendor/fs-lite/fs-lite.php:572
 msgid "Quick question before you go"
 msgstr "Snelle vraag voordat je gaat"
 
 #: vendor/fs-lite/fs-lite.php:573
-msgid "Why are you deactivating SoftIcon Poll? Your answer helps us make it better."
-msgstr "Waarom deactiveer je SoftIcon Poll? Je antwoord helpt ons het beter te maken."
+msgid ""
+"Why are you deactivating SoftIcon Poll? Your answer helps us make it better."
+msgstr ""
+"Waarom deactiveer je SoftIcon Poll? Je antwoord helpt ons het beter te maken."
 
 #: vendor/fs-lite/fs-lite.php:575
-msgid "Only your answer and an anonymous site ID are sent, when the plugin is deleted. No name or email unless you opted in before."
-msgstr "Alleen je antwoord en een anonieme site-ID worden verzonden wanneer de plugin wordt verwijderd. Geen naam of e-mailadres, tenzij je je eerder hebt aangemeld."
+msgid ""
+"Only your answer and an anonymous site ID are sent, when the plugin is "
+"deleted. No name or email unless you opted in before."
+msgstr ""
+"Alleen je antwoord en een anonieme site-ID worden verzonden wanneer de "
+"plugin wordt verwijderd. Geen naam of e-mailadres, tenzij je je eerder hebt "
+"aangemeld."
 
 #: vendor/fs-lite/fs-lite.php:576
 msgid "Skip & Deactivate"
 msgstr "Overslaan & deactiveren"
 
-#: vendor/fs-lite/fs-lite.php:577
-#: build/index.js:6
+#: vendor/fs-lite/fs-lite.php:577 build/index.js:6
 msgid "Cancel"
 msgstr "Annuleren"
 
@@ -951,8 +966,15 @@ msgstr "Mis nooit een belangrijke update"
 #. translators: %s: the admin's first name or user name
 #: vendor/fs-lite/fs-lite.php:599
 #, php-format
-msgid "Hi %s! Opt in to get emails about security fixes and new features, and to share some basic site data with SoftIcon through Freemius. It helps us make SoftIcon Poll better. If you skip, the plugin works just the same."
-msgstr "Hoi %s! Meld je aan voor e-mails over beveiligingsoplossingen en nieuwe functies, en om wat basisgegevens van je site via Freemius met SoftIcon te delen. Zo kunnen we SoftIcon Poll beter maken. Als je overslaat, werkt de plugin precies hetzelfde."
+msgid ""
+"Hi %s! Opt in to get emails about security fixes and new features, and to "
+"share some basic site data with SoftIcon through Freemius. It helps us make "
+"SoftIcon Poll better. If you skip, the plugin works just the same."
+msgstr ""
+"Hoi %s! Meld je aan voor e-mails over beveiligingsoplossingen en nieuwe "
+"functies, en om wat basisgegevens van je site via Freemius met SoftIcon te "
+"delen. Zo kunnen we SoftIcon Poll beter maken. Als je overslaat, werkt de "
+"plugin precies hetzelfde."
 
 #: vendor/fs-lite/fs-lite.php:600
 msgid "What is shared"
@@ -983,8 +1005,12 @@ msgid "SoftIcon Poll version, activation, deactivation and uninstall"
 msgstr "Versie van SoftIcon Poll, activering, deactivering en verwijdering"
 
 #: vendor/fs-lite/fs-lite.php:606
-msgid "Nothing about your posts, visitors, other plugins or themes. You can opt out at any time from the Plugins page."
-msgstr "Niets over je berichten, bezoekers, andere plugins of thema's. Je kunt je op elk moment afmelden via de pagina Plugins."
+msgid ""
+"Nothing about your posts, visitors, other plugins or themes. You can opt out "
+"at any time from the Plugins page."
+msgstr ""
+"Niets over je berichten, bezoekers, andere plugins of thema's. Je kunt je op "
+"elk moment afmelden via de pagina Plugins."
 
 #: vendor/fs-lite/fs-lite.php:607
 msgid "Freemius privacy policy"
@@ -998,8 +1024,7 @@ msgstr "Toestaan & doorgaan"
 msgid "Connecting…"
 msgstr "Verbinden…"
 
-#: vendor/fs-lite/fs-lite.php:611
-#: vendor/fs-lite/fs-lite.php:649
+#: vendor/fs-lite/fs-lite.php:611 vendor/fs-lite/fs-lite.php:649
 msgid "Could not reach Freemius right now. Please try again later."
 msgstr "Freemius kan nu niet worden bereikt. Probeer het later opnieuw."
 
@@ -1017,15 +1042,21 @@ msgstr "We hebben een bevestigingsmail gestuurd naar"
 
 #: vendor/fs-lite/fs-lite.php:620
 msgid "Click the button in that email to finish. Until then, nothing is sent."
-msgstr "Klik op de knop in die e-mail om af te ronden. Tot die tijd wordt er niets verzonden."
+msgstr ""
+"Klik op de knop in die e-mail om af te ronden. Tot die tijd wordt er niets "
+"verzonden."
 
 #: vendor/fs-lite/fs-lite.php:621
 msgid "Not in your inbox?"
 msgstr "Niet in je inbox?"
 
 #: vendor/fs-lite/fs-lite.php:622
-msgid "Look in your Spam or Junk folder (and Promotions in Gmail). Mark the email as \"Not spam\", then click the button in it."
-msgstr "Kijk in je map Spam of Ongewenst (en Reclame in Gmail). Markeer de e-mail als “Geen spam” en klik dan op de knop erin."
+msgid ""
+"Look in your Spam or Junk folder (and Promotions in Gmail). Mark the email "
+"as \"Not spam\", then click the button in it."
+msgstr ""
+"Kijk in je map Spam of Ongewenst (en Reclame in Gmail). Markeer de e-mail "
+"als “Geen spam” en klik dan op de knop erin."
 
 #: vendor/fs-lite/fs-lite.php:623
 msgid "Go to the Poll dashboard"
@@ -1054,8 +1085,13 @@ msgstr "Bedankt! Je hoort nu over belangrijke updates van SoftIcon Poll."
 #. translators: %s: email address
 #: vendor/fs-lite/fs-lite.php:646
 #, php-format
-msgid "Almost done: open the email we sent to %s and click the button in it. Not in your inbox? Look in your Spam or Junk folder and mark it as \"Not spam\"."
-msgstr "Bijna klaar: open de e-mail die we naar %s hebben gestuurd en klik op de knop erin. Niet in je inbox? Kijk in je map Spam of Ongewenst en markeer hem als “Geen spam”."
+msgid ""
+"Almost done: open the email we sent to %s and click the button in it. Not in "
+"your inbox? Look in your Spam or Junk folder and mark it as \"Not spam\"."
+msgstr ""
+"Bijna klaar: open de e-mail die we naar %s hebben gestuurd en klik op de "
+"knop erin. Niet in je inbox? Kijk in je map Spam of Ongewenst en markeer hem "
+"als “Geen spam”."
 
 #: build/dashboard.js:1
 msgid "Locked"
@@ -1081,8 +1117,7 @@ msgstr "Pro actief"
 msgid "Upgrade to Pro"
 msgstr "Upgraden naar Pro"
 
-#: build/dashboard.js:1
-#: build/dashboard.js:18
+#: build/dashboard.js:1 build/dashboard.js:18
 msgid "Video"
 msgstr "Video"
 
@@ -1090,17 +1125,19 @@ msgstr "Video"
 msgid "Close"
 msgstr "Sluiten"
 
-#: build/dashboard.js:1
-#: build/dashboard.js:19
+#: build/dashboard.js:1 build/dashboard.js:19
 msgid "Enjoying SoftIcon Poll?"
 msgstr "Geniet je van SoftIcon Poll?"
 
 #: build/dashboard.js:1
-msgid "A quick review on WordPress.org helps other people find it, and it means a lot to our small team."
-msgstr "Een korte beoordeling op WordPress.org helpt anderen de plugin te vinden, en het betekent veel voor ons kleine team."
+msgid ""
+"A quick review on WordPress.org helps other people find it, and it means a "
+"lot to our small team."
+msgstr ""
+"Een korte beoordeling op WordPress.org helpt anderen de plugin te vinden, en "
+"het betekent veel voor ons kleine team."
 
-#: build/dashboard.js:1
-#: build/dashboard.js:19
+#: build/dashboard.js:1 build/dashboard.js:19
 msgid "Leave a review"
 msgstr "Beoordeling schrijven"
 
@@ -1112,12 +1149,8 @@ msgstr "Misschien later"
 msgid "I already did"
 msgstr "Heb ik al gedaan"
 
-#: build/dashboard.js:1
-#: build/dashboard.js:22
-#: build/dashboard.js:24
-#: build/dashboard.js:34
-#: build/dashboard.js:35
-#: build/index.js:8
+#: build/dashboard.js:1 build/dashboard.js:22 build/dashboard.js:25
+#: build/dashboard.js:35 build/dashboard.js:36 build/index.js:8
 msgid "Pro"
 msgstr "Pro"
 
@@ -1125,28 +1158,22 @@ msgstr "Pro"
 msgid "This is a Pro feature."
 msgstr "Dit is een Pro-functie."
 
-#: build/dashboard.js:1
-#: build/dashboard.js:19
-#: build/index.js:8
+#: build/dashboard.js:1 build/dashboard.js:19 build/index.js:8
 msgid "Copy"
 msgstr "Kopiëren"
 
-#: build/dashboard.js:1
-#: build/dashboard.js:16
+#: build/dashboard.js:1 build/dashboard.js:16
 msgid "Your polls"
 msgstr "Je polls"
 
 #. translators: %s: poll title
 #. translators: %s: the poll's question
-#: build/dashboard.js:2
-#: build/dashboard.js:16
-#, js-format
+#: build/dashboard.js:2 build/dashboard.js:16
 msgid "Copy the shortcode of %s"
 msgstr "De shortcode van %s kopiëren"
 
 #. translators: %d: number of polls
 #: build/dashboard.js:3
-#, js-format
 msgid "See all %d poll"
 msgid_plural "See all %d polls"
 msgstr[0] "%d poll bekijken"
@@ -1154,23 +1181,33 @@ msgstr[1] "Alle %d polls bekijken"
 
 #: build/dashboard.js:3
 msgid "No polls yet. Make one and its shortcode shows up here, ready to copy."
-msgstr "Nog geen polls. Maak er een en de shortcode verschijnt hier, klaar om te kopiëren."
+msgstr ""
+"Nog geen polls. Maak er een en de shortcode verschijnt hier, klaar om te "
+"kopiëren."
 
 #: build/dashboard.js:3
 msgid "Make the poll"
 msgstr "Maak de poll"
 
 #: build/dashboard.js:3
-msgid "Go to Poll → All Polls → Add a poll. It opens with the Poll block: write the question and the answers, then publish."
-msgstr "Ga naar Poll → Alle polls → Poll toevoegen. Die opent met het Poll-blok: schrijf de vraag en de antwoorden en publiceer."
+msgid ""
+"Go to Poll → All Polls → Add a poll. It opens with the Poll block: write the "
+"question and the answers, then publish."
+msgstr ""
+"Ga naar Poll → Alle polls → Poll toevoegen. Die opent met het Poll-blok: "
+"schrijf de vraag en de antwoorden en publiceer."
 
 #: build/dashboard.js:3
 msgid "Copy its shortcode"
 msgstr "De shortcode kopiëren"
 
 #: build/dashboard.js:3
-msgid "Every poll has a shortcode in the All Polls list and in the block's Shortcode panel. Your polls are listed here too."
-msgstr "Elke poll heeft een shortcode in de lijst Alle polls en in het Shortcode-paneel van het blok. Je polls staan hier ook."
+msgid ""
+"Every poll has a shortcode in the All Polls list and in the block's "
+"Shortcode panel. Your polls are listed here too."
+msgstr ""
+"Elke poll heeft een shortcode in de lijst Alle polls en in het Shortcode-"
+"paneel van het blok. Je polls staan hier ook."
 
 #: build/dashboard.js:3
 msgid "Block editor"
@@ -1180,30 +1217,42 @@ msgstr "Blok-editor"
 msgid "Add the Poll block"
 msgstr "Voeg het Poll-blok toe"
 
-#: build/dashboard.js:3
-#: build/dashboard.js:13
+#: build/dashboard.js:3 build/dashboard.js:13
 msgid "Create a page"
 msgstr "Pagina maken"
 
 #: build/dashboard.js:3
-msgid "In any page or post, click <b>+</b> and search for <b>Poll</b>, or type <code>/poll</code> in an empty line."
-msgstr "Klik op een pagina of in een bericht op <b>+</b> en zoek naar <b>Poll</b>, of typ <code>/poll</code> op een lege regel."
+msgid ""
+"In any page or post, click <b>+</b> and search for <b>Poll</b>, or type "
+"<code>/poll</code> in an empty line."
+msgstr ""
+"Klik op een pagina of in een bericht op <b>+</b> en zoek naar <b>Poll</b>, "
+"of typ <code>/poll</code> op een lege regel."
 
 #: build/dashboard.js:3
 msgid "Write the question and the answers"
 msgstr "Schrijf de vraag en de antwoorden"
 
 #: build/dashboard.js:3
-msgid "Type them right in the block, with an image for any answer. The inserter also has ready-made polls: Yes / No, Rating, Reactions and Multiple choice."
-msgstr "Typ ze direct in het blok, met een afbeelding bij elk antwoord dat je wilt. De inserter heeft ook kant-en-klare polls: Ja / Nee, Waardering, Reacties en Meerkeuze."
+msgid ""
+"Type them right in the block, with an image for any answer. The inserter "
+"also has ready-made polls: Yes / No, Rating, Reactions and Multiple choice."
+msgstr ""
+"Typ ze direct in het blok, met een afbeelding bij elk antwoord dat je wilt. "
+"De inserter heeft ook kant-en-klare polls: Ja / Nee, Waardering, Reacties en "
+"Meerkeuze."
 
 #: build/dashboard.js:3
 msgid "Choose when the results show, and publish"
 msgstr "Kies wanneer de resultaten zichtbaar zijn en publiceer"
 
 #: build/dashboard.js:3
-msgid "The results, an end date, the design and the colors are in the block's sidebar. Visitors vote as soon as the page is published."
-msgstr "De resultaten, een einddatum, het ontwerp en de kleuren staan in de zijbalk van het blok. Bezoekers stemmen zodra de pagina is gepubliceerd."
+msgid ""
+"The results, an end date, the design and the colors are in the block's "
+"sidebar. Visitors vote as soon as the page is published."
+msgstr ""
+"De resultaten, een einddatum, het ontwerp en de kleuren staan in de zijbalk "
+"van het blok. Bezoekers stemmen zodra de pagina is gepubliceerd."
 
 #: build/dashboard.js:3
 msgid "Classic editor"
@@ -1214,8 +1263,12 @@ msgid "Paste it in the Classic Editor"
 msgstr "Plak het in de klassieke editor"
 
 #: build/dashboard.js:3
-msgid "Paste the shortcode where the poll goes, in the Visual or the Text tab, then update the page. It works in text and Shortcode widgets too."
-msgstr "Plak de shortcode waar de poll moet komen, in de tab Visueel of Tekst, en werk de pagina bij. Het werkt ook in tekst- en Shortcode-widgets."
+msgid ""
+"Paste the shortcode where the poll goes, in the Visual or the Text tab, then "
+"update the page. It works in text and Shortcode widgets too."
+msgstr ""
+"Plak de shortcode waar de poll moet komen, in de tab Visueel of Tekst, en "
+"werk de pagina bij. Het werkt ook in tekst- en Shortcode-widgets."
 
 #: build/dashboard.js:3
 msgid "Copy the shortcode"
@@ -1230,8 +1283,14 @@ msgid "Add a Shortcode widget"
 msgstr "Een Shortcode-widget toevoegen"
 
 #: build/dashboard.js:3
-msgid "In <b>Elementor</b>, drag the <b>Shortcode</b> widget onto the page and paste the shortcode; the poll shows in Elementor's preview too. Other builders work the same way:"
-msgstr "Sleep in <b>Elementor</b> de widget <b>Shortcode</b> naar de pagina en plak de shortcode; de poll is ook te zien in de voorbeeldweergave van Elementor. Andere builders werken op dezelfde manier:"
+msgid ""
+"In <b>Elementor</b>, drag the <b>Shortcode</b> widget onto the page and "
+"paste the shortcode; the poll shows in Elementor's preview too. Other "
+"builders work the same way:"
+msgstr ""
+"Sleep in <b>Elementor</b> de widget <b>Shortcode</b> naar de pagina en plak "
+"de shortcode; de poll is ook te zien in de voorbeeldweergave van Elementor. "
+"Andere builders werken op dezelfde manier:"
 
 #: build/dashboard.js:3
 msgid "Code module"
@@ -1262,16 +1321,25 @@ msgid "Open the Site Editor"
 msgstr "De site-editor openen"
 
 #: build/dashboard.js:3
-msgid "Your theme is a block theme. In Appearance → Editor, open a template or a template part, such as the footer, and add the Poll block like on any page."
-msgstr "Je thema is een blokthema. Open bij Weergave → Editor een template of een templateonderdeel, zoals de footer, en voeg het Poll-blok toe zoals op elke pagina."
+msgid ""
+"Your theme is a block theme. In Appearance → Editor, open a template or a "
+"template part, such as the footer, and add the Poll block like on any page."
+msgstr ""
+"Je thema is een blokthema. Open bij Weergave → Editor een template of een "
+"templateonderdeel, zoals de footer, en voeg het Poll-blok toe zoals op elke "
+"pagina."
 
 #: build/dashboard.js:3
 msgid "Any theme: print the shortcode"
 msgstr "Elk thema: de shortcode weergeven"
 
 #: build/dashboard.js:3
-msgid "Make the poll under Poll → All Polls, then show it from a template file, such as <code>single.php</code>, with:"
-msgstr "Maak de poll onder Poll → Alle polls en toon hem vanuit een templatebestand, zoals <code>single.php</code>, met:"
+msgid ""
+"Make the poll under Poll → All Polls, then show it from a template file, "
+"such as <code>single.php</code>, with:"
+msgstr ""
+"Maak de poll onder Poll → Alle polls en toon hem vanuit een templatebestand, "
+"zoals <code>single.php</code>, met:"
 
 #: build/dashboard.js:3
 msgid "Copy the PHP code"
@@ -1298,8 +1366,12 @@ msgid "Fastest start"
 msgstr "Snelste start"
 
 #: build/dashboard.js:3
-msgid "Open a new page, type <code>/poll</code> and press Enter: the block is ready for your question."
-msgstr "Open een nieuwe pagina, typ <code>/poll</code> en druk op Enter: het blok is klaar voor je vraag."
+msgid ""
+"Open a new page, type <code>/poll</code> and press Enter: the block is ready "
+"for your question."
+msgstr ""
+"Open een nieuwe pagina, typ <code>/poll</code> en druk op Enter: het blok is "
+"klaar voor je vraag."
 
 #: build/dashboard.js:3
 msgid "Block"
@@ -1314,8 +1386,12 @@ msgid "Open a new page"
 msgstr "Een nieuwe pagina openen"
 
 #: build/dashboard.js:3
-msgid "Make the poll once, then paste its shortcode in the Classic Editor, Elementor or any page builder."
-msgstr "Maak de poll één keer en plak de shortcode in de klassieke editor, Elementor of een andere pagebuilder."
+msgid ""
+"Make the poll once, then paste its shortcode in the Classic Editor, "
+"Elementor or any page builder."
+msgstr ""
+"Maak de poll één keer en plak de shortcode in de klassieke editor, Elementor "
+"of een andere pagebuilder."
 
 #: build/dashboard.js:3
 msgid "Make a poll"
@@ -1338,42 +1414,45 @@ msgid "Ask your visitors, right on your own site"
 msgstr "Vraag het je bezoekers, direct op je eigen site"
 
 #: build/dashboard.js:3
-msgid "Polls and quick surveys made in the block editor. The votes stay in your own database, work on cached pages and need no account."
-msgstr "Polls en korte enquêtes gemaakt in de blokeditor. De stemmen blijven in je eigen database, werken op gecachte pagina's en hebben geen account nodig."
+msgid ""
+"Polls and quick surveys made in the block editor. The votes stay in your own "
+"database, work on cached pages and need no account."
+msgstr ""
+"Polls en korte enquêtes gemaakt in de blokeditor. De stemmen blijven in je "
+"eigen database, werken op gecachte pagina's en hebben geen account nodig."
 
 #: build/dashboard.js:3
 msgid "Something went wrong. Please try again."
 msgstr "Er ging iets mis. Probeer het opnieuw."
 
-#: build/dashboard.js:3
-#: build/dashboard.js:12
-#: build/index.js:6
+#: build/dashboard.js:3 build/dashboard.js:12 build/index.js:6
 msgid "Loading…"
 msgstr "Laden…"
 
 #. translators: %s: what a visitor wrote
 #: build/dashboard.js:4
-#, js-format
-msgid "Add \"%s\" as an answer of the poll? It shows on the page for everyone, and the votes of people who wrote it move there. If the post is open in the editor, reload it after this."
-msgstr "\"%s\" als antwoord van de poll toevoegen? Het verschijnt voor iedereen op de pagina, en de stemmen van wie het schreef gaan daarheen. Als het bericht open staat in de editor, laad het daarna opnieuw."
+msgid ""
+"Add \"%s\" as an answer of the poll? It shows on the page for everyone, and "
+"the votes of people who wrote it move there. If the post is open in the "
+"editor, reload it after this."
+msgstr ""
+"\"%s\" als antwoord van de poll toevoegen? Het verschijnt voor iedereen op "
+"de pagina, en de stemmen van wie het schreef gaan daarheen. Als het bericht "
+"open staat in de editor, laad het daarna opnieuw."
 
 #. translators: 1: the new answer, 2: a number of votes
 #: build/dashboard.js:5
-#, js-format
 msgid "\"%1$s\" is now an answer, with %2$s vote."
 msgid_plural "\"%1$s\" is now an answer, with %2$s votes."
 msgstr[0] "\"%1$s\" is nu een antwoord, met %2$s stem."
 msgstr[1] "\"%1$s\" is nu een antwoord, met %2$s stemmen."
 
-#: build/dashboard.js:5
-#: build/dashboard.js:15
-#: build/dashboard.js:34
+#: build/dashboard.js:5 build/dashboard.js:15 build/dashboard.js:35
 msgid "Written answers"
 msgstr "Eigen antwoorden"
 
 #. translators: %s: a number of answers
 #: build/dashboard.js:6
-#, js-format
 msgid "%s answer in \"Other\""
 msgid_plural "%s answers in \"Other\""
 msgstr[0] "%s antwoord bij \"Anders\""
@@ -1385,7 +1464,6 @@ msgstr "Vaakst geschreven"
 
 #. translators: %s: a number of people
 #: build/dashboard.js:7
-#, js-format
 msgid "%s person"
 msgid_plural "%s people"
 msgstr[0] "%s persoon"
@@ -1403,8 +1481,7 @@ msgstr "Nog niemand heeft een antwoord geschreven."
 msgid "Delete this answer? The vote stays counted."
 msgstr "Dit antwoord verwijderen? De stem blijft geteld."
 
-#: build/dashboard.js:7
-#: build/dashboard.js:12
+#: build/dashboard.js:7 build/dashboard.js:12
 msgid "Delete"
 msgstr "Verwijderen"
 
@@ -1412,48 +1489,43 @@ msgstr "Verwijderen"
 msgid "Pages of written answers"
 msgstr "Pagina's met eigen antwoorden"
 
-#: build/dashboard.js:7
-#: build/dashboard.js:12
+#: build/dashboard.js:7 build/dashboard.js:12
 msgid "Newer"
 msgstr "Nieuwer"
 
 #. translators: 1: the page shown, 2: the number of pages
-#: build/dashboard.js:8
-#: build/dashboard.js:13
-#, js-format
+#: build/dashboard.js:8 build/dashboard.js:13
 msgid "Page %1$d of %2$d"
 msgstr "Pagina %1$d van %2$d"
 
-#: build/dashboard.js:8
-#: build/dashboard.js:13
+#: build/dashboard.js:8 build/dashboard.js:13
 msgid "Older"
 msgstr "Ouder"
 
-#: build/dashboard.js:8
-#: build/index.js:4
-#, js-format
+#: build/dashboard.js:8 build/index.js:4
 msgid "Watch how it works (%s)"
 msgstr "Bekijk hoe het werkt (%s)"
 
 #. translators: %s: the name of the admin who added the vote
 #: build/dashboard.js:9
-#, js-format
 msgid "Added by %s"
 msgstr "Toegevoegd door %s"
 
 #: build/dashboard.js:9
-msgid "A visitor who was not logged in. The IP address is never saved; the same code means the same visitor."
-msgstr "Een bezoeker die niet was ingelogd. Het IP-adres wordt nooit opgeslagen; dezelfde code betekent dezelfde bezoeker."
+msgid ""
+"A visitor who was not logged in. The IP address is never saved; the same "
+"code means the same visitor."
+msgstr ""
+"Een bezoeker die niet was ingelogd. Het IP-adres wordt nooit opgeslagen; "
+"dezelfde code betekent dezelfde bezoeker."
 
 #. translators: %s: a short code for a visitor
 #: build/dashboard.js:10
-#, js-format
 msgid "Visitor %s"
 msgstr "Bezoeker %s"
 
 #. translators: %s: a number of votes
 #: build/dashboard.js:11
-#, js-format
 msgid "%s vote added."
 msgid_plural "%s votes added."
 msgstr[0] "%s stem toegevoegd."
@@ -1465,7 +1537,8 @@ msgstr "Stemmen met de hand toevoegen"
 
 #: build/dashboard.js:11
 msgid "Votes counted somewhere else, such as on paper or by a show of hands."
-msgstr "Stemmen die ergens anders zijn geteld, zoals op papier of met handopsteken."
+msgstr ""
+"Stemmen die ergens anders zijn geteld, zoals op papier of met handopsteken."
 
 #: build/dashboard.js:11
 msgid "Number of votes"
@@ -1481,15 +1554,18 @@ msgstr "Toevoegen"
 
 #. translators: %s: a number of people
 #: build/dashboard.js:12
-#, js-format
 msgid "%s person voted"
 msgid_plural "%s people voted"
 msgstr[0] "%s persoon heeft gestemd"
 msgstr[1] "%s mensen hebben gestemd"
 
 #: build/dashboard.js:12
-msgid "A fake or test vote? Delete just that one. Votes counted on paper? Add them below."
-msgstr "Een nep- of teststem? Verwijder alleen die. Stemmen op papier geteld? Voeg ze hieronder toe."
+msgid ""
+"A fake or test vote? Delete just that one. Votes counted on paper? Add them "
+"below."
+msgstr ""
+"Een nep- of teststem? Verwijder alleen die. Stemmen op papier geteld? Voeg "
+"ze hieronder toe."
 
 #: build/dashboard.js:12
 msgid "Nobody has voted yet."
@@ -1508,8 +1584,12 @@ msgid "Actions"
 msgstr "Acties"
 
 #: build/dashboard.js:12
-msgid "Delete this vote? It is taken out of the results, with its written answer and details. This cannot be undone."
-msgstr "Deze stem verwijderen? Hij wordt uit de resultaten gehaald, met zijn eigen antwoord en gegevens. Dit kan niet ongedaan worden gemaakt."
+msgid ""
+"Delete this vote? It is taken out of the results, with its written answer "
+"and details. This cannot be undone."
+msgstr ""
+"Deze stem verwijderen? Hij wordt uit de resultaten gehaald, met zijn eigen "
+"antwoord en gegevens. Dit kan niet ongedaan worden gemaakt."
 
 #: build/dashboard.js:12
 msgid "Pages of votes"
@@ -1520,8 +1600,13 @@ msgid "No polls yet"
 msgstr "Nog geen polls"
 
 #: build/dashboard.js:13
-msgid "Add the Poll block to any page or post, or make a poll under Poll → All Polls and use its shortcode. Every poll shows up here once it is saved."
-msgstr "Voeg het Poll-blok toe aan een pagina of bericht, of maak een poll onder Poll → Alle polls en gebruik de shortcode. Elke poll verschijnt hier zodra hij is opgeslagen."
+msgid ""
+"Add the Poll block to any page or post, or make a poll under Poll → All "
+"Polls and use its shortcode. Every poll shows up here once it is saved."
+msgstr ""
+"Voeg het Poll-blok toe aan een pagina of bericht, of maak een poll onder "
+"Poll → Alle polls en gebruik de shortcode. Elke poll verschijnt hier zodra "
+"hij is opgeslagen."
 
 #: build/dashboard.js:13
 msgid "Scheduled"
@@ -1529,13 +1614,11 @@ msgstr "Gepland"
 
 #. translators: %s: the date and time the poll opens
 #: build/dashboard.js:14
-#, js-format
 msgid "Opens %s"
 msgstr "Opent %s"
 
 #. translators: %s: the date and time the poll closes
 #: build/dashboard.js:15
-#, js-format
 msgid "Ends %s"
 msgstr "Eindigt %s"
 
@@ -1548,8 +1631,12 @@ msgid "Hide votes"
 msgstr "Stemmen verbergen"
 
 #: build/dashboard.js:15
-msgid "Every vote, one row per voter, as a CSV file for Excel, Numbers or Google Sheets"
-msgstr "Alle stemmen, één rij per stemmer, als CSV-bestand voor Excel, Numbers of Google Sheets"
+msgid ""
+"Every vote, one row per voter, as a CSV file for Excel, Numbers or Google "
+"Sheets"
+msgstr ""
+"Alle stemmen, één rij per stemmer, als CSV-bestand voor Excel, Numbers of "
+"Google Sheets"
 
 #: build/dashboard.js:15
 msgid "Votes CSV"
@@ -1568,8 +1655,12 @@ msgid "Hide written answers"
 msgstr "Eigen antwoorden verbergen"
 
 #: build/dashboard.js:15
-msgid "A new poll under All Polls with the same question, answers and settings, without the votes"
-msgstr "Een nieuwe poll onder Alle polls met dezelfde vraag, antwoorden en instellingen, zonder de stemmen"
+msgid ""
+"A new poll under All Polls with the same question, answers and settings, "
+"without the votes"
+msgstr ""
+"Een nieuwe poll onder Alle polls met dezelfde vraag, antwoorden en "
+"instellingen, zonder de stemmen"
 
 #: build/dashboard.js:15
 msgid "View"
@@ -1577,21 +1668,28 @@ msgstr "Bekijken"
 
 #: build/dashboard.js:16
 msgid "Only polls made under Poll → All Polls have a shortcode."
-msgstr "Alleen polls die onder Poll → Alle polls zijn gemaakt, hebben een shortcode."
+msgstr ""
+"Alleen polls die onder Poll → Alle polls zijn gemaakt, hebben een shortcode."
 
 #. translators: %d: the number of polls shown
 #: build/dashboard.js:17
-#, js-format
 msgid "The newest %d polls on this site."
 msgstr "De nieuwste %d polls op deze site."
 
 #. translators: %d: the number of polls
 #: build/dashboard.js:18
-#, js-format
-msgid "%d poll on this site, in pages, posts, patterns, templates and under All Polls."
-msgid_plural "%d polls on this site, in pages, posts, patterns, templates and under All Polls."
-msgstr[0] "%d poll op deze site, in pagina's, berichten, patronen, templates en onder Alle polls."
-msgstr[1] "%d polls op deze site, in pagina's, berichten, patronen, templates en onder Alle polls."
+msgid ""
+"%d poll on this site, in pages, posts, patterns, templates and under All "
+"Polls."
+msgid_plural ""
+"%d polls on this site, in pages, posts, patterns, templates and under All "
+"Polls."
+msgstr[0] ""
+"%d poll op deze site, in pagina's, berichten, patronen, templates en onder "
+"Alle polls."
+msgstr[1] ""
+"%d polls op deze site, in pagina's, berichten, patronen, templates en onder "
+"Alle polls."
 
 #: build/dashboard.js:18
 msgid "Export all (CSV)"
@@ -1618,104 +1716,200 @@ msgid "Do I need an account or an outside service?"
 msgstr "Heb ik een account of een externe dienst nodig?"
 
 #: build/dashboard.js:18
-msgid "No. Everything runs on your own site, and the votes are saved in your own database, in a table named wp_alpl_votes (with your table prefix). The only outside service is an optional opt-in for you, the site admin."
-msgstr "Nee. Alles draait op je eigen site, en de stemmen worden opgeslagen in je eigen database, in een tabel met de naam wp_alpl_votes (met je tabelvoorvoegsel). De enige externe dienst is een optionele opt-in voor jou, de sitebeheerder."
+msgid ""
+"No. Everything runs on your own site, and the votes are saved in your own "
+"database, in a table named wp_alpl_votes (with your table prefix). The only "
+"outside service is an optional opt-in for you, the site admin."
+msgstr ""
+"Nee. Alles draait op je eigen site, en de stemmen worden opgeslagen in je "
+"eigen database, in een tabel met de naam wp_alpl_votes (met je "
+"tabelvoorvoegsel). De enige externe dienst is een optionele opt-in voor jou, "
+"de sitebeheerder."
 
 #: build/dashboard.js:18
 msgid "How does \"one vote per person\" work?"
 msgstr "Hoe werkt \"één stem per persoon\"?"
 
 #: build/dashboard.js:18
-msgid "A logged-in visitor votes once per account. Other visitors are recognised by a browser cookie and by a scrambled code made from the IP address, so clearing cookies does not allow a second vote. People who share one connection, like a family or an office, share one IP address: turn on \"Only logged-in users\" in the Voting panel if every account should vote once."
-msgstr "Een ingelogde bezoeker stemt één keer per account. Andere bezoekers worden herkend aan een browsercookie en aan een versleutelde code van het IP-adres, dus cookies wissen geeft geen tweede stem. Mensen die één verbinding delen, zoals een gezin of een kantoor, delen één IP-adres: zet \"Alleen ingelogde gebruikers\" aan in het paneel Stemmen als elk account één keer moet stemmen."
+msgid ""
+"A logged-in visitor votes once per account. Other visitors are recognised by "
+"a browser cookie and by a scrambled code made from the IP address, so "
+"clearing cookies does not allow a second vote. People who share one "
+"connection, like a family or an office, share one IP address: turn on \"Only "
+"logged-in users\" in the Voting panel if every account should vote once."
+msgstr ""
+"Een ingelogde bezoeker stemt één keer per account. Andere bezoekers worden "
+"herkend aan een browsercookie en aan een versleutelde code van het IP-adres, "
+"dus cookies wissen geeft geen tweede stem. Mensen die één verbinding delen, "
+"zoals een gezin of een kantoor, delen één IP-adres: zet \"Alleen ingelogde "
+"gebruikers\" aan in het paneel Stemmen als elk account één keer moet stemmen."
 
 #: build/dashboard.js:18
 msgid "Does it work with the Classic Editor or page builders?"
 msgstr "Werkt het met de klassieke editor of pagebuilders?"
 
 #: build/dashboard.js:18
-msgid "Yes. Go to Poll → All Polls, click Add a poll, write the question and the answers and publish. The list shows its shortcode, such as [softicon_poll id=\"123\"]; paste it in the Classic Editor, a widget, Elementor's Shortcode widget, a Code module in Divi, an HTML module in Beaver Builder, a Text Block in WPBakery or the Shortcode element in Bricks and Oxygen."
-msgstr "Ja. Ga naar Poll → Alle polls, klik op Poll toevoegen, schrijf de vraag en de antwoorden en publiceer. De lijst toont de shortcode, zoals [softicon_poll id=\"123\"]; plak die in de klassieke editor, een widget, de Shortcode-widget van Elementor, een Code-module in Divi, een HTML-module in Beaver Builder, een Text Block in WPBakery of het Shortcode-element in Bricks en Oxygen."
+msgid ""
+"Yes. Go to Poll → All Polls, click Add a poll, write the question and the "
+"answers and publish. The list shows its shortcode, such as [softicon_poll "
+"id=\"123\"]; paste it in the Classic Editor, a widget, Elementor's Shortcode "
+"widget, a Code module in Divi, an HTML module in Beaver Builder, a Text "
+"Block in WPBakery or the Shortcode element in Bricks and Oxygen."
+msgstr ""
+"Ja. Ga naar Poll → Alle polls, klik op Poll toevoegen, schrijf de vraag en "
+"de antwoorden en publiceer. De lijst toont de shortcode, zoals "
+"[softicon_poll id=\"123\"]; plak die in de klassieke editor, een widget, de "
+"Shortcode-widget van Elementor, een Code-module in Divi, een HTML-module in "
+"Beaver Builder, een Text Block in WPBakery of het Shortcode-element in "
+"Bricks en Oxygen."
 
 #: build/dashboard.js:18
 msgid "Does it work with caching plugins?"
 msgstr "Werkt het met cachingplugins?"
 
 #: build/dashboard.js:18
-msgid "Yes. The page holds only the question and the answers. Whether the visitor has voted, and the results, are loaded from your site when the poll comes into view, so a cached page still shows the current results and a poll you have closed."
-msgstr "Ja. De pagina bevat alleen de vraag en de antwoorden. Of de bezoeker heeft gestemd, en de resultaten, worden van je site geladen als de poll in beeld komt, dus een gecachte pagina toont toch de actuele resultaten en een poll die je hebt gesloten."
+msgid ""
+"Yes. The page holds only the question and the answers. Whether the visitor "
+"has voted, and the results, are loaded from your site when the poll comes "
+"into view, so a cached page still shows the current results and a poll you "
+"have closed."
+msgstr ""
+"Ja. De pagina bevat alleen de vraag en de antwoorden. Of de bezoeker heeft "
+"gestemd, en de resultaten, worden van je site geladen als de poll in beeld "
+"komt, dus een gecachte pagina toont toch de actuele resultaten en een poll "
+"die je hebt gesloten."
 
 #: build/dashboard.js:18
 msgid "My site is behind Cloudflare or another proxy. Does that matter?"
 msgstr "Mijn site zit achter Cloudflare of een andere proxy. Maakt dat uit?"
 
 #: build/dashboard.js:18
-msgid "Behind Cloudflare the plugin reads the visitor's real address from Cloudflare's header, but only when the request really comes from Cloudflare. Behind another proxy every visitor may seem to have the same address; return the real one with the alpl_voter_ip filter."
-msgstr "Achter Cloudflare leest de plugin het echte adres van de bezoeker uit de header van Cloudflare, maar alleen als de aanvraag echt van Cloudflare komt. Achter een andere proxy lijken alle bezoekers misschien hetzelfde adres te hebben; geef het echte terug met het filter alpl_voter_ip."
+msgid ""
+"Behind Cloudflare the plugin reads the visitor's real address from "
+"Cloudflare's header, but only when the request really comes from Cloudflare. "
+"Behind another proxy every visitor may seem to have the same address; return "
+"the real one with the alpl_voter_ip filter."
+msgstr ""
+"Achter Cloudflare leest de plugin het echte adres van de bezoeker uit de "
+"header van Cloudflare, maar alleen als de aanvraag echt van Cloudflare komt. "
+"Achter een andere proxy lijken alle bezoekers misschien hetzelfde adres te "
+"hebben; geef het echte terug met het filter alpl_voter_ip."
 
 #: build/dashboard.js:18
 msgid "Why do the percentages add up to more than 100%?"
 msgstr "Waarom tellen de percentages op tot meer dan 100%?"
 
 #: build/dashboard.js:18
-msgid "Only in polls that allow several answers. The percent is the share of people who voted that picked that answer, so if every voter picks two answers the shares add up to 200%."
-msgstr "Alleen bij polls die meerdere antwoorden toestaan. Het percentage is het deel van de stemmers dat dat antwoord koos, dus als elke stemmer twee antwoorden kiest, tellen de delen op tot 200%."
+msgid ""
+"Only in polls that allow several answers. The percent is the share of people "
+"who voted that picked that answer, so if every voter picks two answers the "
+"shares add up to 200%."
+msgstr ""
+"Alleen bij polls die meerdere antwoorden toestaan. Het percentage is het "
+"deel van de stemmers dat dat antwoord koos, dus als elke stemmer twee "
+"antwoorden kiest, tellen de delen op tot 200%."
 
 #: build/dashboard.js:18
 msgid "Can I put a poll in the sidebar or footer?"
 msgstr "Kan ik een poll in de zijbalk of footer zetten?"
 
 #: build/dashboard.js:18
-msgid "Yes. With a block theme, add it to a template or template part, such as the footer, in the Site Editor. With a classic theme, put the poll's shortcode in a Shortcode or Text widget, or put the poll in a synced pattern and add that pattern to the widget area."
-msgstr "Ja. Voeg hem bij een blokthema in de site-editor toe aan een template of templateonderdeel, zoals de footer. Zet bij een klassiek thema de shortcode van de poll in een Shortcode- of Tekst-widget, of zet de poll in een gesynchroniseerd patroon en voeg dat patroon toe aan het widgetgebied."
+msgid ""
+"Yes. With a block theme, add it to a template or template part, such as the "
+"footer, in the Site Editor. With a classic theme, put the poll's shortcode "
+"in a Shortcode or Text widget, or put the poll in a synced pattern and add "
+"that pattern to the widget area."
+msgstr ""
+"Ja. Voeg hem bij een blokthema in de site-editor toe aan een template of "
+"templateonderdeel, zoals de footer. Zet bij een klassiek thema de shortcode "
+"van de poll in een Shortcode- of Tekst-widget, of zet de poll in een "
+"gesynchroniseerd patroon en voeg dat patroon toe aan het widgetgebied."
 
 #: build/dashboard.js:18
 msgid "What happens if I copy a poll to another post?"
 msgstr "Wat gebeurt er als ik een poll naar een ander bericht kopieer?"
 
 #: build/dashboard.js:18
-msgid "The copy gets its own new id when you open it in the editor, so the two polls keep separate votes. A poll inside a synced pattern keeps one set of votes wherever the pattern is used."
-msgstr "De kopie krijgt een eigen nieuwe ID als je hem in de editor opent, dus de twee polls houden aparte stemmen. Een poll in een gesynchroniseerd patroon houdt één set stemmen, waar het patroon ook wordt gebruikt."
+msgid ""
+"The copy gets its own new id when you open it in the editor, so the two "
+"polls keep separate votes. A poll inside a synced pattern keeps one set of "
+"votes wherever the pattern is used."
+msgstr ""
+"De kopie krijgt een eigen nieuwe ID als je hem in de editor opent, dus de "
+"twee polls houden aparte stemmen. Een poll in een gesynchroniseerd patroon "
+"houdt één set stemmen, waar het patroon ook wordt gebruikt."
 
 #: build/dashboard.js:18
 msgid "How do I reset the votes?"
 msgstr "Hoe zet ik de stemmen terug?"
 
 #: build/dashboard.js:18
-msgid "Select the poll, open the Votes panel in the block settings and click \"Reset votes\". You are asked to confirm first."
-msgstr "Selecteer de poll, open het paneel Stemmen in de blokinstellingen en klik op \"Stemmen resetten\". Je moet eerst bevestigen."
+msgid ""
+"Select the poll, open the Votes panel in the block settings and click "
+"\"Reset votes\". You are asked to confirm first."
+msgstr ""
+"Selecteer de poll, open het paneel Stemmen in de blokinstellingen en klik op "
+"\"Stemmen resetten\". Je moet eerst bevestigen."
 
 #: build/dashboard.js:18
 msgid "Is it GDPR friendly?"
 msgstr "Is het AVG-vriendelijk?"
 
 #: build/dashboard.js:18
-msgid "The plugin saves the chosen answers and a scrambled code made from the user account or the IP address, which can't be turned back into the address. Visitors who are not logged in get a cookie for one year. Suggested text for your privacy policy is under Settings → Privacy → Policy Guide."
-msgstr "De plugin slaat de gekozen antwoorden op en een versleutelde code van het gebruikersaccount of het IP-adres, die niet naar het adres kan worden teruggezet. Bezoekers die niet zijn ingelogd, krijgen een cookie voor een jaar. Een voorgestelde tekst voor je privacybeleid staat onder Instellingen → Privacy → Beleidsgids."
+msgid ""
+"The plugin saves the chosen answers and a scrambled code made from the user "
+"account or the IP address, which can't be turned back into the address. "
+"Visitors who are not logged in get a cookie for one year. Suggested text for "
+"your privacy policy is under Settings → Privacy → Policy Guide."
+msgstr ""
+"De plugin slaat de gekozen antwoorden op en een versleutelde code van het "
+"gebruikersaccount of het IP-adres, die niet naar het adres kan worden "
+"teruggezet. Bezoekers die niet zijn ingelogd, krijgen een cookie voor een "
+"jaar. Een voorgestelde tekst voor je privacybeleid staat onder Instellingen "
+"→ Privacy → Beleidsgids."
 
 #: build/dashboard.js:18
 msgid "Does the plugin collect any data?"
 msgstr "Verzamelt de plugin gegevens?"
 
 #: build/dashboard.js:18
-msgid "Nothing from your visitors. From you, only if you click \"Allow & Continue\" on the opt-in: your name and email, your site address, title and language, and the WordPress, PHP and plugin versions, through Freemius. You can opt out from the Plugins page at any time."
-msgstr "Niets van je bezoekers. Van jou alleen als je bij de opt-in op \"Toestaan & doorgaan\" klikt: je naam en e-mailadres, het adres, de titel en de taal van je site, en de versies van WordPress, PHP en de plugin, via Freemius. Je kunt je op elk moment afmelden op de pagina Plugins."
+msgid ""
+"Nothing from your visitors. From you, only if you click \"Allow & Continue\" "
+"on the opt-in: your name and email, your site address, title and language, "
+"and the WordPress, PHP and plugin versions, through Freemius. You can opt "
+"out from the Plugins page at any time."
+msgstr ""
+"Niets van je bezoekers. Van jou alleen als je bij de opt-in op \"Toestaan & "
+"doorgaan\" klikt: je naam en e-mailadres, het adres, de titel en de taal van "
+"je site, en de versies van WordPress, PHP en de plugin, via Freemius. Je "
+"kunt je op elk moment afmelden op de pagina Plugins."
 
 #: build/dashboard.js:18
 msgid "What is removed when I delete the plugin?"
 msgstr "Wat wordt verwijderd als ik de plugin verwijder?"
 
 #: build/dashboard.js:18
-msgid "The votes table, its settings, the opt-in choice and the note of which post each poll belongs to. The polls in your posts stay as blocks. Deleting a post for good also deletes the votes of the polls made in it."
-msgstr "De stemmentabel, de instellingen, de opt-in-keuze en de notitie bij welk bericht elke poll hoort. De polls in je berichten blijven als blokken staan. Een bericht definitief verwijderen verwijdert ook de stemmen van de polls die erin zijn gemaakt."
+msgid ""
+"The votes table, its settings, the opt-in choice and the note of which post "
+"each poll belongs to. The polls in your posts stay as blocks. Deleting a "
+"post for good also deletes the votes of the polls made in it."
+msgstr ""
+"De stemmentabel, de instellingen, de opt-in-keuze en de notitie bij welk "
+"bericht elke poll hoort. De polls in je berichten blijven als blokken staan. "
+"Een bericht definitief verwijderen verwijdert ook de stemmen van de polls "
+"die erin zijn gemaakt."
 
 #: build/dashboard.js:18
 msgid "Support forum"
 msgstr "Supportforum"
 
 #: build/dashboard.js:18
-msgid "Ask on WordPress.org; the people who build the plugin answer, and you can search past answers."
-msgstr "Vraag het op WordPress.org; de mensen die de plugin bouwen antwoorden, en je kunt eerdere antwoorden doorzoeken."
+msgid ""
+"Ask on WordPress.org; the people who build the plugin answer, and you can "
+"search past answers."
+msgstr ""
+"Vraag het op WordPress.org; de mensen die de plugin bouwen antwoorden, en je "
+"kunt eerdere antwoorden doorzoeken."
 
 #: build/dashboard.js:18
 msgid "Visit the forum"
@@ -1754,8 +1948,10 @@ msgid "How can we help?"
 msgstr "Hoe kunnen we helpen?"
 
 #: build/dashboard.js:18
-msgid "A real person reads every message: the developers who build SoftIcon Poll."
-msgstr "Een echt mens leest elk bericht: de ontwikkelaars die SoftIcon Poll bouwen."
+msgid ""
+"A real person reads every message: the developers who build SoftIcon Poll."
+msgstr ""
+"Een echt mens leest elk bericht: de ontwikkelaars die SoftIcon Poll bouwen."
 
 #: build/dashboard.js:18
 msgid "Search the answers"
@@ -1767,7 +1963,6 @@ msgstr "Snelle antwoorden"
 
 #. translators: %d: the number of answers that match the search
 #: build/dashboard.js:19
-#, js-format
 msgid "%d found"
 msgstr "%d gevonden"
 
@@ -1792,15 +1987,18 @@ msgid "Your site details"
 msgstr "Gegevens van je site"
 
 #: build/dashboard.js:19
-msgid "Paste these into your forum topic or email, with the address of the page and what you see. They are only copied, never sent."
-msgstr "Plak deze gegevens in je forumonderwerp of e-mail, met het adres van de pagina en wat je ziet. Ze worden alleen gekopieerd, nooit verstuurd."
+msgid ""
+"Paste these into your forum topic or email, with the address of the page and "
+"what you see. They are only copied, never sent."
+msgstr ""
+"Plak deze gegevens in je forumonderwerp of e-mail, met het adres van de "
+"pagina en wat je ziet. Ze worden alleen gekopieerd, nooit verstuurd."
 
 #: build/dashboard.js:19
 msgid "A review helps other people find it and keeps it free."
 msgstr "Een beoordeling helpt anderen de plugin te vinden en houdt hem gratis."
 
-#: build/dashboard.js:19
-#: build/index.js:2
+#: build/dashboard.js:19 build/index.js:2
 msgid "More plugins"
 msgstr "Meer plugins"
 
@@ -1813,16 +2011,25 @@ msgid "Import polls"
 msgstr "Polls importeren"
 
 #: build/dashboard.js:19
-msgid "Moving from another poll plugin? Its polls become polls under Poll → All Polls, with their answers, multiple choice, closed state, end date and vote counts. Its tables are only read, nothing there changes."
-msgstr "Kom je van een andere poll-plugin? De polls daarvan worden polls onder Poll → Alle polls, met hun antwoorden, meerkeuze, gesloten status, einddatum en aantal stemmen. De tabellen worden alleen gelezen, daar verandert niets."
+msgid ""
+"Moving from another poll plugin? Its polls become polls under Poll → All "
+"Polls, with their answers, multiple choice, closed state, end date and vote "
+"counts. Its tables are only read, nothing there changes."
+msgstr ""
+"Kom je van een andere poll-plugin? De polls daarvan worden polls onder Poll "
+"→ Alle polls, met hun antwoorden, meerkeuze, gesloten status, einddatum en "
+"aantal stemmen. De tabellen worden alleen gelezen, daar verandert niets."
 
 #: build/dashboard.js:19
-msgid "Then turn the old plugin off: its shortcodes in your posts, such as [poll id=\"3\"], show the new polls by themselves."
-msgstr "Zet daarna de oude plugin uit: de shortcodes daarvan in je berichten, zoals [poll id=\"3\"], tonen vanzelf de nieuwe polls."
+msgid ""
+"Then turn the old plugin off: its shortcodes in your posts, such as [poll "
+"id=\"3\"], show the new polls by themselves."
+msgstr ""
+"Zet daarna de oude plugin uit: de shortcodes daarvan in je berichten, zoals "
+"[poll id=\"3\"], tonen vanzelf de nieuwe polls."
 
 #. translators: 1: a number of polls, 2: how many of them are imported
 #: build/dashboard.js:20
-#, js-format
 msgid "%1$s poll, %2$s imported"
 msgid_plural "%1$s polls, %2$s imported"
 msgstr[0] "%1$s poll, %2$s geïmporteerd"
@@ -1830,7 +2037,6 @@ msgstr[1] "%1$s polls, %2$s geïmporteerd"
 
 #. translators: 1: a number of polls, 2: a number of votes, 3: the other plugin's name
 #: build/dashboard.js:21
-#, js-format
 msgid "%1$s poll with %2$s votes imported from %3$s."
 msgid_plural "%1$s polls with %2$s votes imported from %3$s."
 msgstr[0] "%1$s poll met %2$s stemmen geïmporteerd uit %3$s."
@@ -1845,8 +2051,14 @@ msgid "Import"
 msgstr "Importeren"
 
 #: build/dashboard.js:21
-msgid "Bring the vote counts too. They show as votes added by hand, dated the day the poll was made; people who voted before can vote again, because the old plugin keeps IP addresses and this one never does."
-msgstr "Neem ook het aantal stemmen mee. Ze verschijnen als met de hand toegevoegde stemmen, gedateerd op de dag dat de poll is gemaakt; wie eerder stemde, kan opnieuw stemmen, omdat de oude plugin IP-adressen bewaart en deze nooit."
+msgid ""
+"Bring the vote counts too. They show as votes added by hand, dated the day "
+"the poll was made; people who voted before can vote again, because the old "
+"plugin keeps IP addresses and this one never does."
+msgstr ""
+"Neem ook het aantal stemmen mee. Ze verschijnen als met de hand toegevoegde "
+"stemmen, gedateerd op de dag dat de poll is gemaakt; wie eerder stemde, kan "
+"opnieuw stemmen, omdat de oude plugin IP-adressen bewaart en deze nooit."
 
 #: build/dashboard.js:21
 msgid "None"
@@ -1861,21 +2073,30 @@ msgid "Free plan; visitors may get a picture puzzle."
 msgstr "Gratis abonnement; bezoekers krijgen soms een afbeeldingspuzzel."
 
 #: build/dashboard.js:21
-msgid "No box to tick; Google scores each vote. Choose \"Score based (v3)\" when you make the keys."
-msgstr "Geen vakje om aan te vinken; Google geeft elke stem een score. Kies \"Score based (v3)\" als je de sleutels maakt."
+msgid ""
+"No box to tick; Google scores each vote. Choose \"Score based (v3)\" when "
+"you make the keys."
+msgstr ""
+"Geen vakje om aan te vinken; Google geeft elke stem een score. Kies \"Score "
+"based (v3)\" als je de sleutels maakt."
 
 #: build/dashboard.js:21
 msgid "Settings saved."
 msgstr "Instellingen opgeslagen."
 
-#: build/dashboard.js:21
-#: build/index.js:8
+#: build/dashboard.js:21 build/index.js:8
 msgid "CAPTCHA"
 msgstr "CAPTCHA"
 
 #: build/dashboard.js:21
-msgid "Stops robots from voting. Pick a service and paste its two keys here once; then turn on CAPTCHA in a poll's Voting panel. Its script loads only on pages with such a poll."
-msgstr "Houdt robots tegen bij het stemmen. Kies een dienst en plak de twee sleutels hier één keer; zet daarna CAPTCHA aan in het paneel Stemmen van een poll. Het script laadt alleen op pagina's met zo'n poll."
+msgid ""
+"Stops robots from voting. Pick a service and paste its two keys here once; "
+"then turn on CAPTCHA in a poll's Voting panel. Its script loads only on "
+"pages with such a poll."
+msgstr ""
+"Houdt robots tegen bij het stemmen. Kies een dienst en plak de twee sleutels "
+"hier één keer; zet daarna CAPTCHA aan in het paneel Stemmen van een poll. "
+"Het script laadt alleen op pagina's met zo'n poll."
 
 #: build/dashboard.js:21
 msgid "Service"
@@ -1893,18 +2114,15 @@ msgstr "Sitesleutel"
 msgid "Secret key"
 msgstr "Geheime sleutel"
 
-#: build/dashboard.js:21
-#: build/dashboard.js:22
+#: build/dashboard.js:21 build/dashboard.js:22
 msgid "Saved. Type a new one to change it."
 msgstr "Opgeslagen. Typ een nieuwe om hem te wijzigen."
 
-#: build/dashboard.js:21
-#: build/dashboard.js:22
+#: build/dashboard.js:21 build/dashboard.js:22 build/dashboard.js:25
 msgid "Saving…"
 msgstr "Opslaan…"
 
-#: build/dashboard.js:21
-#: build/dashboard.js:22
+#: build/dashboard.js:21 build/dashboard.js:22 build/dashboard.js:25
 msgid "Save settings"
 msgstr "Instellingen opslaan"
 
@@ -1917,8 +2135,14 @@ msgid "CAPTCHA off"
 msgstr "CAPTCHA uit"
 
 #: build/dashboard.js:21
-msgid "Where poll emails go, such as \"Email me each vote\" (turn it on in a poll's After voting settings). Your site sends them with WordPress; if they don't arrive, an SMTP plugin helps."
-msgstr "Waar poll-e-mails heen gaan, zoals \"E-mail me bij elke stem\" (zet het aan in de instellingen Na het stemmen van een poll). Je site verstuurt ze met WordPress; als ze niet aankomen, helpt een SMTP-plugin."
+msgid ""
+"Where poll emails go, such as \"Email me each vote\" (turn it on in a poll's "
+"After voting settings). Your site sends them with WordPress; if they don't "
+"arrive, an SMTP plugin helps."
+msgstr ""
+"Waar poll-e-mails heen gaan, zoals \"E-mail me bij elke stem\" (zet het aan "
+"in de instellingen Na het stemmen van een poll). Je site verstuurt ze met "
+"WordPress; als ze niet aankomen, helpt een SMTP-plugin."
 
 #: build/dashboard.js:21
 msgid "Send to"
@@ -1926,16 +2150,22 @@ msgstr "Versturen naar"
 
 #. translators: %s: the site's admin email address
 #: build/dashboard.js:22
-#, js-format
-msgid "One or more addresses, separated by commas. Empty: %s, the site's admin email."
-msgstr "Een of meer adressen, gescheiden door komma's. Leeg: %s, het beheerdersadres van de site."
+msgid ""
+"One or more addresses, separated by commas. Empty: %s, the site's admin "
+"email."
+msgstr ""
+"Een of meer adressen, gescheiden door komma's. Leeg: %s, het beheerdersadres "
+"van de site."
 
 #: build/dashboard.js:22
-msgid "An email at 10, 100 or 1,000 votes, a weekly summary of every poll and the final results when a poll closes."
-msgstr "Een e-mail bij 10, 100 of 1.000 stemmen, een wekelijks overzicht van elke poll en de eindresultaten als een poll sluit."
+msgid ""
+"An email at 10, 100 or 1,000 votes, a weekly summary of every poll and the "
+"final results when a poll closes."
+msgstr ""
+"Een e-mail bij 10, 100 of 1.000 stemmen, een wekelijks overzicht van elke "
+"poll en de eindresultaten als een poll sluit."
 
-#: build/dashboard.js:22
-#: build/dashboard.js:24
+#: build/dashboard.js:22 build/dashboard.js:25
 msgid "See Pro"
 msgstr "Bekijk Pro"
 
@@ -1944,8 +2174,15 @@ msgid "Mailchimp"
 msgstr "Mailchimp"
 
 #: build/dashboard.js:22
-msgid "Polls that ask for the voter's email can add it to a Mailchimp audience (turn on \"Add to Mailchimp\" in a poll's Voter details). The email and name are sent to Mailchimp only for those polls."
-msgstr "Polls die om het e-mailadres van de stemmer vragen, kunnen het toevoegen aan een Mailchimp-doelgroep (zet \"Toevoegen aan Mailchimp\" aan bij Stemmerdetails van een poll). Het e-mailadres en de naam worden alleen voor die polls naar Mailchimp gestuurd."
+msgid ""
+"Polls that ask for the voter's email can add it to a Mailchimp audience "
+"(turn on \"Add to Mailchimp\" in a poll's Voter details). The email and name "
+"are sent to Mailchimp only for those polls."
+msgstr ""
+"Polls die om het e-mailadres van de stemmer vragen, kunnen het toevoegen aan "
+"een Mailchimp-doelgroep (zet \"Toevoegen aan Mailchimp\" aan bij "
+"Stemmerdetails van een poll). Het e-mailadres en de naam worden alleen voor "
+"die polls naar Mailchimp gestuurd."
 
 #: build/dashboard.js:22
 msgid "Get an API key"
@@ -1960,12 +2197,18 @@ msgid "Audience ID"
 msgstr "Doelgroep-ID"
 
 #: build/dashboard.js:22
-msgid "In Mailchimp: Audience → All contacts → Settings → Audience name and defaults. Leave empty and save to turn Mailchimp off."
-msgstr "In Mailchimp: Audience → All contacts → Settings → Audience name and defaults. Laat leeg en sla op om Mailchimp uit te zetten."
+msgid ""
+"In Mailchimp: Audience → All contacts → Settings → Audience name and "
+"defaults. Leave empty and save to turn Mailchimp off."
+msgstr ""
+"In Mailchimp: Audience → All contacts → Settings → Audience name and "
+"defaults. Laat leeg en sla op om Mailchimp uit te zetten."
 
 #: build/dashboard.js:22
 msgid "Double opt-in: Mailchimp asks new people to confirm first (recommended)"
-msgstr "Dubbele opt-in: Mailchimp vraagt nieuwe mensen eerst te bevestigen (aanbevolen)"
+msgstr ""
+"Dubbele opt-in: Mailchimp vraagt nieuwe mensen eerst te bevestigen "
+"(aanbevolen)"
 
 #: build/dashboard.js:22
 msgid "Checking…"
@@ -1973,7 +2216,6 @@ msgstr "Controleren…"
 
 #. translators: %s: the name of a Mailchimp audience
 #: build/dashboard.js:23
-#, js-format
 msgid "Connected: %s"
 msgstr "Verbonden: %s"
 
@@ -1983,309 +2225,367 @@ msgstr "Mailchimp uit"
 
 #. translators: %s: an error message from Mailchimp
 #: build/dashboard.js:24
-#, js-format
 msgid "The last contact could not be added: %s"
 msgstr "Het laatste contact kon niet worden toegevoegd: %s"
 
 #: build/dashboard.js:24
+msgid "Blocked voters"
+msgstr "Geblokkeerde stemmers"
+
+#: build/dashboard.js:24
+msgid ""
+"People on this list see your polls but cannot vote in any of them, such as "
+"spammers or someone who votes again and again."
+msgstr ""
+"Mensen op deze lijst zien je polls, maar kunnen in geen enkele stemmen, "
+"zoals spammers of iemand die steeds opnieuw stemt."
+
+#: build/dashboard.js:24
+msgid "One per line"
+msgstr "Eén per regel"
+
+#: build/dashboard.js:24
+msgid ""
+"An email address, a whole email domain (@example.com), a username, or an IP "
+"address or range. Emails match the voter's account and the email typed in "
+"the poll."
+msgstr ""
+"Een e-mailadres, een heel e-maildomein (@example.com), een gebruikersnaam, "
+"of een IP-adres of -bereik. E-mails worden vergeleken met het account van de "
+"stemmer en het e-mailadres dat in de poll is ingevuld."
+
+#. translators: %s: the IP address of the admin who is looking at the page
+#: build/dashboard.js:25
+msgid "Your own IP address is %s."
+msgstr "Je eigen IP-adres is %s."
+
+#: build/dashboard.js:25
 msgid "More apps"
 msgstr "Meer apps"
 
-#: build/dashboard.js:24
-msgid "Send each vote, with the voter's name and email, to Zapier, Make, Slack, Google Sheets or any app with a webhook, and add voters to FluentCRM or MailPoet."
-msgstr "Stuur elke stem, met de naam en het e-mailadres van de stemmer, naar Zapier, Make, Slack, Google Sheets of een andere app met een webhook, en voeg stemmers toe aan FluentCRM of MailPoet."
+#: build/dashboard.js:25
+msgid ""
+"Send each vote, with the voter's name and email, to Zapier, Make, Slack, "
+"Google Sheets or any app with a webhook, and add voters to FluentCRM or "
+"MailPoet."
+msgstr ""
+"Stuur elke stem, met de naam en het e-mailadres van de stemmer, naar Zapier, "
+"Make, Slack, Google Sheets of een andere app met een webhook, en voeg "
+"stemmers toe aan FluentCRM of MailPoet."
 
-#: build/dashboard.js:24
+#: build/dashboard.js:25
 msgid "Try Pro without risk"
 msgstr "Probeer Pro zonder risico"
 
 #. translators: %d: number of days
-#: build/dashboard.js:25
-#, js-format
-msgid "If Pro is not right for you, tell us within %d days and you get all your money back, no questions asked."
-msgstr "Als Pro niet bij je past, laat het ons binnen %d dagen weten en je krijgt al je geld terug, zonder vragen."
+#: build/dashboard.js:26
+msgid ""
+"If Pro is not right for you, tell us within %d days and you get all your "
+"money back, no questions asked."
+msgstr ""
+"Als Pro niet bij je past, laat het ons binnen %d dagen weten en je krijgt al "
+"je geld terug, zonder vragen."
 
-#: build/dashboard.js:25
+#: build/dashboard.js:26
 msgid "If Pro is not right for you, tell us and we will make it right."
 msgstr "Als Pro niet bij je past, laat het ons weten en we lossen het op."
 
 #. translators: %s: email address
-#: build/dashboard.js:26
-#, js-format
-msgid "Any problem or question? Email us at %s, a real person from our team will help you."
-msgstr "Een probleem of vraag? Mail ons op %s, een echt persoon uit ons team helpt je."
+#: build/dashboard.js:27
+msgid ""
+"Any problem or question? Email us at %s, a real person from our team will "
+"help you."
+msgstr ""
+"Een probleem of vraag? Mail ons op %s, een echt persoon uit ons team helpt "
+"je."
 
-#: build/dashboard.js:26
-msgid "We build SoftIcon Poll for the people who use it, and your satisfaction comes first."
-msgstr "We bouwen SoftIcon Poll voor de mensen die het gebruiken, en je tevredenheid komt op de eerste plaats."
+#: build/dashboard.js:27
+msgid ""
+"We build SoftIcon Poll for the people who use it, and your satisfaction "
+"comes first."
+msgstr ""
+"We bouwen SoftIcon Poll voor de mensen die het gebruiken, en je tevredenheid "
+"komt op de eerste plaats."
 
 #. translators: %d: number of days
-#: build/dashboard.js:27
-#, js-format
+#: build/dashboard.js:28
 msgid "%d-day money-back guarantee"
 msgstr "%d dagen geld-terug-garantie"
 
 #. translators: %s: email address
-#: build/dashboard.js:28
-#, js-format
+#: build/dashboard.js:29
 msgid "Questions? %s"
 msgstr "Vragen? %s"
 
 #. translators: %d: percent off, e.g. 40
-#: build/dashboard.js:29
-#, js-format
+#: build/dashboard.js:30
 msgid "Black Friday: %d%% off"
 msgstr "Black Friday: %d%% korting"
 
-#: build/dashboard.js:29
+#: build/dashboard.js:30
 msgid "one-time"
 msgstr "eenmalig"
 
-#: build/dashboard.js:29
+#: build/dashboard.js:30
 msgid "per year"
 msgstr "per jaar"
 
-#: build/dashboard.js:29
+#: build/dashboard.js:30
 msgid "per month"
 msgstr "per maand"
 
 #. translators: %s: coupon code
-#: build/dashboard.js:30
-#, js-format
+#: build/dashboard.js:31
 msgid "Code %s is applied at checkout. The sale ends on 5 December."
-msgstr "Code %s wordt bij het afrekenen toegepast. De sale eindigt op 5 december."
+msgstr ""
+"Code %s wordt bij het afrekenen toegepast. De sale eindigt op 5 december."
 
-#: build/dashboard.js:30
+#: build/dashboard.js:31
 msgid "Unlimited websites"
 msgstr "Onbeperkt websites"
 
 #. translators: %d: number of websites
-#: build/dashboard.js:31
-#, js-format
+#: build/dashboard.js:32
 msgid "%d website"
 msgid_plural "%d websites"
 msgstr[0] "%d website"
 msgstr[1] "%d websites"
 
-#: build/dashboard.js:31
+#: build/dashboard.js:32
 msgid "Get Pro"
 msgstr "Pro kopen"
 
 #. translators: %d: number of days
-#: build/dashboard.js:32
-#, js-format
+#: build/dashboard.js:33
 msgid "Start %d-day free trial"
 msgid_plural "Start %d-day free trial"
 msgstr[0] "Gratis proefperiode van %d dag starten"
 msgstr[1] "Gratis proefperiode van %d dagen starten"
 
 #. translators: %d: number of days
-#: build/dashboard.js:33
-#, js-format
+#: build/dashboard.js:34
 msgid "Try Pro free for %d day"
 msgid_plural "Try Pro free for %d days"
 msgstr[0] "Probeer Pro %d dag gratis"
 msgstr[1] "Probeer Pro %d dagen gratis"
 
-#: build/dashboard.js:33
-msgid "Every Pro feature on one website. Cancel before the trial ends and you pay nothing."
-msgstr "Elke Pro-functie op één website. Zeg op voordat de proefperiode eindigt en je betaalt niets."
+#: build/dashboard.js:34
+msgid ""
+"Every Pro feature on one website. Cancel before the trial ends and you pay "
+"nothing."
+msgstr ""
+"Elke Pro-functie op één website. Zeg op voordat de proefperiode eindigt en "
+"je betaalt niets."
 
-#: build/dashboard.js:33
-msgid "Every Pro feature on one website, no card needed. When the trial ends, pick a plan or keep using the free plugin."
-msgstr "Elke Pro-functie op één website, geen kaart nodig. Als de proefperiode eindigt, kies je een abonnement of blijf je de gratis plugin gebruiken."
+#: build/dashboard.js:34
+msgid ""
+"Every Pro feature on one website, no card needed. When the trial ends, pick "
+"a plan or keep using the free plugin."
+msgstr ""
+"Elke Pro-functie op één website, geen kaart nodig. Als de proefperiode "
+"eindigt, kies je een abonnement of blijf je de gratis plugin gebruiken."
 
-#: build/dashboard.js:33
+#: build/dashboard.js:34
 msgid "The Pro plans could not be loaded right now. Please try again later."
-msgstr "De Pro-abonnementen konden nu niet worden geladen. Probeer het later opnieuw."
+msgstr ""
+"De Pro-abonnementen konden nu niet worden geladen. Probeer het later opnieuw."
 
-#: build/dashboard.js:33
+#: build/dashboard.js:34
 msgid "SoftIcon Poll Pro is coming soon."
 msgstr "SoftIcon Poll Pro komt binnenkort."
 
-#: build/dashboard.js:33
+#: build/dashboard.js:34
 msgid "Pay once, use it for life"
 msgstr "Eén keer betalen, levenslang gebruiken"
 
-#: build/dashboard.js:33
+#: build/dashboard.js:34
 msgid "Pick your plan"
 msgstr "Kies je abonnement"
 
-#: build/dashboard.js:33
+#: build/dashboard.js:34
 msgid "Every plan has all Pro features; pick how many websites you need."
-msgstr "Elk abonnement heeft alle Pro-functies; kies hoeveel websites je nodig hebt."
+msgstr ""
+"Elk abonnement heeft alle Pro-functies; kies hoeveel websites je nodig hebt."
 
-#: build/dashboard.js:33
+#: build/dashboard.js:34
 msgid "Every free feature"
 msgstr "Elke gratis functie"
 
-#: build/dashboard.js:33
-msgid "Secure checkout by Freemius. Pro replaces the free plugin and keeps every poll and vote."
-msgstr "Veilig afrekenen via Freemius. Pro vervangt de gratis plugin en behoudt elke poll en stem."
+#: build/dashboard.js:34
+msgid ""
+"Secure checkout by Freemius. Pro replaces the free plugin and keeps every "
+"poll and vote."
+msgstr ""
+"Veilig afrekenen via Freemius. Pro vervangt de gratis plugin en behoudt elke "
+"poll en stem."
 
-#: build/dashboard.js:33
-#: build/dashboard.js:35
+#: build/dashboard.js:34 build/dashboard.js:36
 msgid "Compare Free and Pro"
 msgstr "Gratis en Pro vergelijken"
 
-#: build/dashboard.js:33
+#: build/dashboard.js:34
 msgid "Included"
 msgstr "Inbegrepen"
 
-#: build/dashboard.js:33
+#: build/dashboard.js:34
 msgid "Not included"
 msgstr "Niet inbegrepen"
 
-#: build/dashboard.js:33
+#: build/dashboard.js:34
 msgid "In Free and Pro"
 msgstr "In Gratis en Pro"
 
-#: build/dashboard.js:33
+#: build/dashboard.js:34
 msgid "Only in Pro"
 msgstr "Alleen in Pro"
 
-#: build/dashboard.js:33
+#: build/dashboard.js:34
 msgid "Compare"
 msgstr "Vergelijken"
 
-#: build/dashboard.js:33
+#: build/dashboard.js:34
 msgid "Free vs Pro at a glance"
 msgstr "Gratis vs. Pro in één oogopslag"
 
 #. translators: %s: number of features
-#: build/dashboard.js:34
-#, js-format
+#: build/dashboard.js:35
 msgid "See what you get when you upgrade. %s features are only in Pro."
 msgstr "Zie wat je krijgt als je upgradet. %s functies zijn alleen in Pro."
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "Free"
 msgstr "Gratis"
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "Free forever, everything you need to run polls on your site."
-msgstr "Voor altijd gratis, alles wat je nodig hebt om polls op je site te houden."
+msgstr ""
+"Voor altijd gratis, alles wat je nodig hebt om polls op je site te houden."
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "forever"
 msgstr "voor altijd"
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "You already have it"
 msgstr "Je hebt het al"
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "Plans for more websites"
 msgstr "Abonnementen voor meer websites"
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "Feature breakdown"
 msgstr "Functies in detail"
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "Filter features"
 msgstr "Functies filteren"
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "Filter features…"
 msgstr "Functies filteren…"
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "Feature"
 msgstr "Functie"
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "No features match."
 msgstr "Geen functies gevonden."
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "Saturday morning"
 msgstr "Zaterdagochtend"
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "Friday evening"
 msgstr "Vrijdagavond"
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "Sunday afternoon"
 msgstr "Zondagmiddag"
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "7 days"
 msgstr "7 dagen"
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "30 days"
 msgstr "30 dagen"
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "90 days"
 msgstr "90 dagen"
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "Download CSV"
 msgstr "CSV downloaden"
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "Votes per day"
 msgstr "Stemmen per dag"
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "Which day suits the workshop?"
 msgstr "Welke dag past voor de workshop?"
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "Share"
 msgstr "Delen"
 
-#: build/dashboard.js:34
+#: build/dashboard.js:35
 msgid "Try it"
 msgstr "Probeer het"
 
 #. translators: %s: the Pro feature, such as Poll analytics
-#: build/dashboard.js:35
-#, js-format
+#: build/dashboard.js:36
 msgid "A working demo of %s with sample data. Click around; nothing is saved."
-msgstr "Een werkende demo van %s met voorbeeldgegevens. Klik rond; er wordt niets opgeslagen."
+msgstr ""
+"Een werkende demo van %s met voorbeeldgegevens. Klik rond; er wordt niets "
+"opgeslagen."
 
-#: build/dashboard.js:35
+#: build/dashboard.js:36
 msgid "Insights"
 msgstr "Inzichten"
 
-#: build/dashboard.js:35
+#: build/dashboard.js:36
 msgid "Poll analytics"
 msgstr "Poll-statistieken"
 
-#: build/dashboard.js:35
-msgid "See when people vote, how each answer does, and share a poll with a QR code."
-msgstr "Zie wanneer mensen stemmen, hoe elk antwoord het doet, en deel een poll met een QR-code."
+#: build/dashboard.js:36
+msgid ""
+"See when people vote, how each answer does, and share a poll with a QR code."
+msgstr ""
+"Zie wanneer mensen stemmen, hoe elk antwoord het doet, en deel een poll met "
+"een QR-code."
 
-#: build/dashboard.js:35
+#: build/dashboard.js:36
 msgid "Votes over time, by hour, day or month"
 msgstr "Stemmen in de tijd, per uur, dag of maand"
 
-#: build/dashboard.js:35
+#: build/dashboard.js:36
 msgid "Today, 7, 30 or 90 days, all time, or your own dates"
 msgstr "Vandaag, 7, 30 of 90 dagen, alle tijd of je eigen data"
 
-#: build/dashboard.js:35
+#: build/dashboard.js:36
 msgid "Every vote or a summary of any period as a CSV file"
 msgstr "Elke stem of een overzicht van elke periode als CSV-bestand"
 
-#: build/dashboard.js:35
+#: build/dashboard.js:36
 msgid "A QR code, a vote page and a full-screen presentation for each poll"
-msgstr "Een QR-code, een stempagina en een presentatie op volledig scherm voor elke poll"
+msgstr ""
+"Een QR-code, een stempagina en een presentatie op volledig scherm voor elke "
+"poll"
 
-#: build/dashboard.js:35
+#: build/dashboard.js:36
 msgid "See Pro plans"
 msgstr "Bekijk de Pro-abonnementen"
 
-#: build/dashboard.js:35
+#: build/dashboard.js:36
 msgid "Watch it in action"
 msgstr "Bekijk het in actie"
 
 #: build/index.js:2
-#, js-format
 msgid "%s color"
 msgstr "Kleur: %s"
 
@@ -2301,8 +2601,7 @@ msgstr "Algemeen"
 msgid "Style"
 msgstr "Stijl"
 
-#: build/index.js:2
-#: build/index.js:7
+#: build/index.js:2 build/index.js:7
 msgid "After voting"
 msgstr "Na het stemmen"
 
@@ -2330,8 +2629,7 @@ msgstr "Beide"
 msgid "Percent"
 msgstr "Percentage"
 
-#: build/index.js:2
-#: build/poll-list/index.js:1
+#: build/index.js:2 build/poll-list/index.js:1
 msgid "List"
 msgstr "Lijst"
 
@@ -2428,12 +2726,17 @@ msgid "More fields"
 msgstr "Meer velden"
 
 #: build/index.js:3
-msgid "Ask for more, such as the city, a phone number, a choice from a list or a checkbox. They are saved with the vote and shown in the vote log and the votes CSV."
-msgstr "Vraag om meer, zoals de woonplaats, een telefoonnummer, een keuze uit een lijst of een selectievakje. Ze worden met de stem opgeslagen en getoond in het log met stemmen en de stemmen-CSV."
+msgid ""
+"Ask for more, such as the city, a phone number, a choice from a list or a "
+"checkbox. They are saved with the vote and shown in the vote log and the "
+"votes CSV."
+msgstr ""
+"Vraag om meer, zoals de woonplaats, een telefoonnummer, een keuze uit een "
+"lijst of een selectievakje. Ze worden met de stem opgeslagen en getoond in "
+"het log met stemmen en de stemmen-CSV."
 
 #. translators: %d: the field's position, like 1
 #: build/index.js:4
-#, js-format
 msgid "Field %d"
 msgstr "Veld %d"
 
@@ -2449,8 +2752,7 @@ msgstr "Keuzes, één per regel"
 msgid "Required"
 msgstr "Vereist"
 
-#: build/index.js:4
-#: build/index.js:11
+#: build/index.js:4 build/index.js:11
 msgid "Remove"
 msgstr "Verwijderen"
 
@@ -2475,8 +2777,12 @@ msgid "Reset votes?"
 msgstr "Stemmen resetten?"
 
 #: build/index.js:6
-msgid "Every vote of this poll is deleted and everyone can vote again. This cannot be undone."
-msgstr "Alle stemmen van deze poll worden verwijderd en iedereen kan opnieuw stemmen. Dit kan niet ongedaan worden gemaakt."
+msgid ""
+"Every vote of this poll is deleted and everyone can vote again. This cannot "
+"be undone."
+msgstr ""
+"Alle stemmen van deze poll worden verwijderd en iedereen kan opnieuw "
+"stemmen. Dit kan niet ongedaan worden gemaakt."
 
 #: build/index.js:6
 msgid "The votes show here once the post is saved."
@@ -2487,23 +2793,32 @@ msgid "A message for each answer"
 msgstr "Een bericht voor elk antwoord"
 
 #: build/index.js:6
-msgid "Voters see the message of the answer they picked instead of the thank-you message, such as a tip, a fact or a next step. Leave one empty for the thank-you message."
-msgstr "Stemmers zien het bericht van het antwoord dat ze kozen in plaats van het bedankbericht, zoals een tip, een feit of een volgende stap. Laat er een leeg voor het bedankbericht."
+msgid ""
+"Voters see the message of the answer they picked instead of the thank-you "
+"message, such as a tip, a fact or a next step. Leave one empty for the thank-"
+"you message."
+msgstr ""
+"Stemmers zien het bericht van het antwoord dat ze kozen in plaats van het "
+"bedankbericht, zoals een tip, een feit of een volgende stap. Laat er een "
+"leeg voor het bedankbericht."
 
 #: build/index.js:7
 msgid "Link after voting"
 msgstr "Link na het stemmen"
 
 #: build/index.js:7
-msgid "A button under the poll for people who voted, such as your newsletter, a product or the full report. Leave empty for none."
-msgstr "Een knop onder de poll voor mensen die hebben gestemd, zoals je nieuwsbrief, een product of het volledige rapport. Laat leeg voor geen."
+msgid ""
+"A button under the poll for people who voted, such as your newsletter, a "
+"product or the full report. Leave empty for none."
+msgstr ""
+"Een knop onder de poll voor mensen die hebben gestemd, zoals je nieuwsbrief, "
+"een product of het volledige rapport. Laat leeg voor geen."
 
 #: build/index.js:7
 msgid "Start the link with https:// or with / for a page of this site."
 msgstr "Begin de link met https:// of met / voor een pagina van deze site."
 
-#: build/index.js:7
-#: build/index.js:8
+#: build/index.js:7 build/index.js:8
 msgid "Button text"
 msgstr "Knoptekst"
 
@@ -2511,8 +2826,7 @@ msgstr "Knoptekst"
 msgid "Leave empty for \"Continue\" in the visitor's language."
 msgstr "Laat leeg voor \"Doorgaan\" in de taal van de bezoeker."
 
-#: build/index.js:7
-#: build/view.js:6
+#: build/index.js:7 build/view.js:6
 msgid "Continue"
 msgstr "Doorgaan"
 
@@ -2521,24 +2835,42 @@ msgid "Go there right after voting"
 msgstr "Direct na het stemmen daarheen gaan"
 
 #: build/index.js:7
-msgid "Voters are taken to the link a moment after the thank-you, instead of clicking the button. Only for pages of this site; a link to another site stays a button. People who come back still see the button."
-msgstr "Stemmers gaan even na het bedankje naar de link, in plaats van op de knop te klikken. Alleen voor pagina's van deze site; een link naar een andere site blijft een knop. Wie terugkomt, ziet nog steeds de knop."
+msgid ""
+"Voters are taken to the link a moment after the thank-you, instead of "
+"clicking the button. Only for pages of this site; a link to another site "
+"stays a button. People who come back still see the button."
+msgstr ""
+"Stemmers gaan even na het bedankje naar de link, in plaats van op de knop te "
+"klikken. Alleen voor pagina's van deze site; een link naar een andere site "
+"blijft een knop. Wie terugkomt, ziet nog steeds de knop."
 
 #: build/index.js:7
 msgid "Email:"
 msgstr "E-mail:"
 
 #: build/index.js:7
-msgid "This poll was set up with SoftIcon Poll Pro (a password or written answers), so it stays closed on the page while Pro is not active."
-msgstr "Deze poll is ingesteld met SoftIcon Poll Pro (een wachtwoord of eigen antwoorden), dus hij blijft gesloten op de pagina zolang Pro niet actief is."
+msgid ""
+"This poll was set up with SoftIcon Poll Pro (a password, written answers or "
+"a slider). While Pro is not active, the page shows it closed or not at all."
+msgstr ""
+"Deze poll is ingesteld met SoftIcon Poll Pro (een wachtwoord, geschreven "
+"antwoorden of een schuifregelaar). Zolang Pro niet actief is, toont de "
+"pagina hem gesloten of helemaal niet."
 
 #: build/index.js:7
 msgid "Poll type"
 msgstr "Type poll"
 
 #: build/index.js:7
-msgid "Answers: you write them. Rating: stars or faces, with the average in the results. Like / Dislike: two thumbs. A rating and Like / Dislike vote with one click. Your written answers are kept if you switch back."
-msgstr "Antwoorden: jij schrijft ze. Waardering: sterren of gezichtjes, met het gemiddelde in de resultaten. Leuk / Niet leuk: twee duimen. Bij een waardering en Leuk / Niet leuk stem je met één klik. Je geschreven antwoorden blijven bewaard als je terugschakelt."
+msgid ""
+"Answers: you write them. Rating: stars or faces, with the average in the "
+"results. Like / Dislike: two thumbs. A rating and Like / Dislike vote with "
+"one click. Your written answers are kept if you switch back."
+msgstr ""
+"Antwoorden: jij schrijft ze. Waardering: sterren of gezichtjes, met het "
+"gemiddelde in de resultaten. Leuk / Niet leuk: twee duimen. Bij een "
+"waardering en Leuk / Niet leuk stem je met één klik. Je geschreven "
+"antwoorden blijven bewaard als je terugschakelt."
 
 #: build/index.js:7
 msgid "Rate with"
@@ -2573,16 +2905,26 @@ msgid "Shuffle the answers"
 msgstr "Antwoorden schudden"
 
 #: build/index.js:7
-msgid "Each visitor sees the answers in a new order, so the first one gets no extra votes. The editor and the results keep your order."
-msgstr "Elke bezoeker ziet de antwoorden in een nieuwe volgorde, zodat de eerste geen extra stemmen krijgt. De editor en de resultaten houden je volgorde."
+msgid ""
+"Each visitor sees the answers in a new order, so the first one gets no extra "
+"votes. The editor and the results keep your order."
+msgstr ""
+"Elke bezoeker ziet de antwoorden in een nieuwe volgorde, zodat de eerste "
+"geen extra stemmen krijgt. De editor en de resultaten houden je volgorde."
 
 #: build/index.js:7
 msgid "\"Other\" with a text box"
 msgstr "\"Anders\" met een tekstvak"
 
 #: build/index.js:7
-msgid "A last answer where visitors write their own. It is counted like the others; what they write is listed under Poll → Dashboard → Polls and in the votes CSV."
-msgstr "Een laatste antwoord waar bezoekers hun eigen antwoord schrijven. Het telt mee zoals de andere; wat ze schrijven, staat onder Poll → Dashboard → Polls en in de stemmen-CSV."
+msgid ""
+"A last answer where visitors write their own. It is counted like the others; "
+"what they write is listed under Poll → Dashboard → Polls and in the votes "
+"CSV."
+msgstr ""
+"Een laatste antwoord waar bezoekers hun eigen antwoord schrijven. Het telt "
+"mee zoals de andere; wat ze schrijven, staat onder Poll → Dashboard → Polls "
+"en in de stemmen-CSV."
 
 #: build/index.js:7
 msgid "Answer text"
@@ -2594,15 +2936,21 @@ msgstr "Laat leeg voor \"Anders\" in de taal van de bezoeker."
 
 #: build/index.js:7
 msgid "It shows on the page as the last answer, after the ones you wrote."
-msgstr "Het verschijnt op de pagina als laatste antwoord, na de antwoorden die jij schreef."
+msgstr ""
+"Het verschijnt op de pagina als laatste antwoord, na de antwoorden die jij "
+"schreef."
 
 #: build/index.js:7
 msgid "Layout"
 msgstr "Lay-out"
 
 #: build/index.js:7
-msgid "Columns show the answers as cards, best with an image on each answer. Phones show two columns at most."
-msgstr "Kolommen tonen de antwoorden als kaarten, het mooist met een afbeelding bij elk antwoord. Telefoons tonen maximaal twee kolommen."
+msgid ""
+"Columns show the answers as cards, best with an image on each answer. Phones "
+"show two columns at most."
+msgstr ""
+"Kolommen tonen de antwoorden als kaarten, het mooist met een afbeelding bij "
+"elk antwoord. Telefoons tonen maximaal twee kolommen."
 
 #: build/index.js:7
 msgid "Write the answers in the block. Press Enter for the next one."
@@ -2617,16 +2965,28 @@ msgid "Show results"
 msgstr "Resultaten tonen"
 
 #: build/index.js:7
-msgid "When visitors see the votes. Always adds a \"View results\" link before voting. With Never, visitors never see them; people who can edit this post see them here and on the page. On a date keeps them hidden until the day you announce them."
-msgstr "Wanneer bezoekers de stemmen zien. Altijd voegt vóór het stemmen een link \"Resultaten bekijken\" toe. Met Nooit zien bezoekers ze nooit; wie dit bericht mag bewerken, ziet ze hier en op de pagina. Op een datum houdt ze verborgen tot de dag dat je ze bekendmaakt."
+msgid ""
+"When visitors see the votes. Always adds a \"View results\" link before "
+"voting. With Never, visitors never see them; people who can edit this post "
+"see them here and on the page. On a date keeps them hidden until the day you "
+"announce them."
+msgstr ""
+"Wanneer bezoekers de stemmen zien. Altijd voegt vóór het stemmen een link "
+"\"Resultaten bekijken\" toe. Met Nooit zien bezoekers ze nooit; wie dit "
+"bericht mag bewerken, ziet ze hier en op de pagina. Op een datum houdt ze "
+"verborgen tot de dag dat je ze bekendmaakt."
 
 #: build/index.js:7
 msgid "Results date"
 msgstr "Datum van de resultaten"
 
 #: build/index.js:7
-msgid "From this time on, everyone sees the results, in your site's time zone. If the poll closes first, they show then."
-msgstr "Vanaf dit moment ziet iedereen de resultaten, in de tijdzone van je site. Als de poll eerder sluit, verschijnen ze dan."
+msgid ""
+"From this time on, everyone sees the results, in your site's time zone. If "
+"the poll closes first, they show then."
+msgstr ""
+"Vanaf dit moment ziet iedereen de resultaten, in de tijdzone van je site. "
+"Als de poll eerder sluit, verschijnen ze dan."
 
 #: build/index.js:7
 msgid "Pick a date"
@@ -2634,7 +2994,8 @@ msgstr "Kies een datum"
 
 #: build/index.js:7
 msgid "Pick a date, or the results show only when the poll closes."
-msgstr "Kies een datum, anders verschijnen de resultaten pas als de poll sluit."
+msgstr ""
+"Kies een datum, anders verschijnen de resultaten pas als de poll sluit."
 
 #: build/index.js:7
 msgid "Show as"
@@ -2653,12 +3014,22 @@ msgid "Most votes first"
 msgstr "Meeste stemmen eerst"
 
 #: build/index.js:7
-msgid "The results are sorted by votes. Answers with the same number keep their order."
-msgstr "De resultaten worden op stemmen gesorteerd. Antwoorden met hetzelfde aantal houden hun volgorde."
+msgid ""
+"The results are sorted by votes. Answers with the same number keep their "
+"order."
+msgstr ""
+"De resultaten worden op stemmen gesorteerd. Antwoorden met hetzelfde aantal "
+"houden hun volgorde."
 
 #: build/index.js:7
-msgid "Results that update by themselves while people watch, pie, donut and column charts, and results shown only after enough votes or to some roles are available in Pro."
-msgstr "Resultaten die zichzelf bijwerken terwijl mensen kijken, taart-, donut- en kolomgrafieken, en resultaten die pas na genoeg stemmen of alleen voor bepaalde rollen zichtbaar zijn, zijn beschikbaar in Pro."
+msgid ""
+"Results that update by themselves while people watch, pie, donut and column "
+"charts, and results shown only after enough votes or to some roles are "
+"available in Pro."
+msgstr ""
+"Resultaten die zichzelf bijwerken terwijl mensen kijken, taart-, donut- en "
+"kolomgrafieken, en resultaten die pas na genoeg stemmen of alleen voor "
+"bepaalde rollen zichtbaar zijn, zijn beschikbaar in Pro."
 
 #: build/index.js:7
 msgid "Texts"
@@ -2672,25 +3043,38 @@ msgstr "Stemknop"
 msgid "Leave empty for \"Vote\" in the visitor's language."
 msgstr "Laat leeg voor \"Stem\" in de taal van de bezoeker."
 
-#: build/index.js:7
+#: build/index.js:7 build/survey/index.js:1
 msgid "Thank-you message"
 msgstr "Bedankbericht"
 
 #: build/index.js:7
-msgid "Shown after voting. Leave empty for \"Thanks for voting!\" in the visitor's language."
-msgstr "Getoond na het stemmen. Laat leeg voor \"Bedankt voor je stem!\" in de taal van de bezoeker."
+msgid ""
+"Shown after voting. Leave empty for \"Thanks for voting!\" in the visitor's "
+"language."
+msgstr ""
+"Getoond na het stemmen. Laat leeg voor \"Bedankt voor je stem!\" in de taal "
+"van de bezoeker."
 
 #: build/index.js:7
-msgid "Voters often vote and leave. Show each answer its own message, and send them on to your next page."
-msgstr "Stemmers stemmen vaak en vertrekken. Geef elk antwoord een eigen bericht en stuur ze door naar je volgende pagina."
+msgid ""
+"Voters often vote and leave. Show each answer its own message, and send them "
+"on to your next page."
+msgstr ""
+"Stemmers stemmen vaak en vertrekken. Geef elk antwoord een eigen bericht en "
+"stuur ze door naar je volgende pagina."
 
 #: build/index.js:7
 msgid "Share buttons"
 msgstr "Deelknoppen"
 
 #: build/index.js:7
-msgid "After voting, people see buttons to share the poll on Facebook, X, LinkedIn, WhatsApp and by email, and to copy its link. More visitors, more votes."
-msgstr "Na het stemmen zien mensen knoppen om de poll te delen op Facebook, X, LinkedIn, WhatsApp en per e-mail, en om de link te kopiëren. Meer bezoekers, meer stemmen."
+msgid ""
+"After voting, people see buttons to share the poll on Facebook, X, LinkedIn, "
+"WhatsApp and by email, and to copy its link. More visitors, more votes."
+msgstr ""
+"Na het stemmen zien mensen knoppen om de poll te delen op Facebook, X, "
+"LinkedIn, WhatsApp en per e-mail, en om de link te kopiëren. Meer bezoekers, "
+"meer stemmen."
 
 #: build/index.js:7
 msgid "Email me each vote"
@@ -2698,25 +3082,36 @@ msgstr "E-mail me bij elke stem"
 
 #. translators: %s: email addresses
 #: build/index.js:8
-#, js-format
-msgid "A short email with the answer and the results so far, to %s. Change the address under Poll → Dashboard → Manage → Settings."
-msgstr "Een korte e-mail met het antwoord en de resultaten tot nu toe, naar %s. Wijzig het adres onder Poll → Dashboard → Beheren → Instellingen."
+msgid ""
+"A short email with the answer and the results so far, to %s. Change the "
+"address under Poll → Dashboard → Manage → Settings."
+msgstr ""
+"Een korte e-mail met het antwoord en de resultaten tot nu toe, naar %s. "
+"Wijzig het adres onder Poll → Dashboard → Beheren → Instellingen."
 
 #: build/index.js:8
 msgid "the site's admin email"
 msgstr "het beheerdersadres van de site"
 
 #: build/index.js:8
-msgid "An email at 10, 100 or 1,000 votes, a weekly summary and the final results when the poll closes are available in Pro."
-msgstr "Een e-mail bij 10, 100 of 1.000 stemmen, een wekelijks overzicht en de eindresultaten als de poll sluit, zijn beschikbaar in Pro."
+msgid ""
+"An email at 10, 100 or 1,000 votes, a weekly summary and the final results "
+"when the poll closes are available in Pro."
+msgstr ""
+"Een e-mail bij 10, 100 of 1.000 stemmen, een wekelijks overzicht en de "
+"eindresultaten als de poll sluit, zijn beschikbaar in Pro."
 
 #: build/index.js:8
 msgid "Voter details"
 msgstr "Stemmerdetails"
 
 #: build/index.js:8
-msgid "Turn votes into leads: ask for the name and email, and add voters to Mailchimp."
-msgstr "Maak van stemmen leads: vraag om naam en e-mailadres, en voeg stemmers toe aan Mailchimp."
+msgid ""
+"Turn votes into leads: ask for the name and email, and add voters to "
+"Mailchimp."
+msgstr ""
+"Maak van stemmen leads: vraag om naam en e-mailadres, en voeg stemmers toe "
+"aan Mailchimp."
 
 #: build/index.js:8
 msgid "Ask for the name"
@@ -2731,24 +3126,37 @@ msgid "Ask for the email"
 msgstr "E-mailadres vragen"
 
 #: build/index.js:8
-msgid "An Email field above the Vote button. Good for giveaways, follow-ups and growing your list."
-msgstr "Een veld E-mail boven de knop Stem. Handig voor winacties, opvolging en het laten groeien van je lijst."
+msgid ""
+"An Email field above the Vote button. Good for giveaways, follow-ups and "
+"growing your list."
+msgstr ""
+"Een veld E-mail boven de knop Stem. Handig voor winacties, opvolging en het "
+"laten groeien van je lijst."
 
 #: build/index.js:8
 msgid "Name and email required"
 msgstr "Naam en e-mailadres vereist"
 
 #: build/index.js:8
-msgid "Off: visitors may leave the name and email empty and still vote. Your own fields have their own Required box."
-msgstr "Uit: bezoekers mogen naam en e-mailadres leeg laten en toch stemmen. Je eigen velden hebben hun eigen vakje Vereist."
+msgid ""
+"Off: visitors may leave the name and email empty and still vote. Your own "
+"fields have their own Required box."
+msgstr ""
+"Uit: bezoekers mogen naam en e-mailadres leeg laten en toch stemmen. Je "
+"eigen velden hebben hun eigen vakje Vereist."
 
 #: build/index.js:8
 msgid "Consent checkbox"
 msgstr "Toestemmingsvak"
 
 #: build/index.js:8
-msgid "A box visitors tick to agree, such as to get your newsletter. Leave empty for none. With a box, the details are kept only when it is ticked."
-msgstr "Een vakje dat bezoekers aanvinken om akkoord te gaan, zoals voor je nieuwsbrief. Laat leeg voor geen. Met een vakje worden de gegevens alleen bewaard als het is aangevinkt."
+msgid ""
+"A box visitors tick to agree, such as to get your newsletter. Leave empty "
+"for none. With a box, the details are kept only when it is ticked."
+msgstr ""
+"Een vakje dat bezoekers aanvinken om akkoord te gaan, zoals voor je "
+"nieuwsbrief. Laat leeg voor geen. Met een vakje worden de gegevens alleen "
+"bewaard als het is aangevinkt."
 
 #: build/index.js:8
 msgid "I agree to get emails from this site."
@@ -2759,8 +3167,14 @@ msgid "Add to Mailchimp"
 msgstr "Toevoegen aan Mailchimp"
 
 #: build/index.js:8
-msgid "The email (and name) goes to your Mailchimp audience a moment after the vote. Set the API key and audience once under Poll → Dashboard → Manage → Settings."
-msgstr "Het e-mailadres (en de naam) gaat even na de stem naar je Mailchimp-doelgroep. Stel de API-sleutel en doelgroep één keer in onder Poll → Dashboard → Beheren → Instellingen."
+msgid ""
+"The email (and name) goes to your Mailchimp audience a moment after the "
+"vote. Set the API key and audience once under Poll → Dashboard → Manage → "
+"Settings."
+msgstr ""
+"Het e-mailadres (en de naam) gaat even na de stem naar je Mailchimp-"
+"doelgroep. Stel de API-sleutel en doelgroep één keer in onder Poll → "
+"Dashboard → Beheren → Instellingen."
 
 #: build/index.js:8
 msgid "No Mailchimp audience is set up yet."
@@ -2771,12 +3185,20 @@ msgid "Set it up"
 msgstr "Instellen"
 
 #: build/index.js:8
-msgid "The details are listed with each vote under Poll → Dashboard → Polls → Votes, and in the votes CSV. Mention them in your privacy policy."
-msgstr "De gegevens staan bij elke stem onder Poll → Dashboard → Polls → Stemmen, en in de stemmen-CSV. Vermeld ze in je privacybeleid."
+msgid ""
+"The details are listed with each vote under Poll → Dashboard → Polls → "
+"Votes, and in the votes CSV. Mention them in your privacy policy."
+msgstr ""
+"De gegevens staan bij elke stem onder Poll → Dashboard → Polls → Stemmen, en "
+"in de stemmen-CSV. Vermeld ze in je privacybeleid."
 
 #: build/index.js:8
-msgid "Sending the details to FluentCRM, Zapier or any app with a webhook is available in Pro."
-msgstr "De gegevens naar FluentCRM, Zapier of een app met een webhook sturen, is beschikbaar in Pro."
+msgid ""
+"Sending the details to FluentCRM, Zapier or any app with a webhook is "
+"available in Pro."
+msgstr ""
+"De gegevens naar FluentCRM, Zapier of een app met een webhook sturen, is "
+"beschikbaar in Pro."
 
 #: build/index.js:8
 msgid "Voting"
@@ -2787,56 +3209,91 @@ msgid "Only logged-in users"
 msgstr "Alleen ingelogde gebruikers"
 
 #: build/index.js:8
-msgid "Visitors who are not logged in see a link to log in. Each account votes once."
-msgstr "Bezoekers die niet zijn ingelogd, zien een link om in te loggen. Elk account stemt één keer."
+msgid ""
+"Visitors who are not logged in see a link to log in. Each account votes once."
+msgstr ""
+"Bezoekers die niet zijn ingelogd, zien een link om in te loggen. Elk account "
+"stemt één keer."
 
 #: build/index.js:8
-msgid "Each visitor votes once, checked by browser and by a scrambled form of the IP address. The address itself is never saved."
-msgstr "Elke bezoeker stemt één keer, gecontroleerd via de browser en een versleutelde vorm van het IP-adres. Het adres zelf wordt nooit opgeslagen."
+msgid ""
+"Each visitor votes once, checked by browser and by a scrambled form of the "
+"IP address. The address itself is never saved."
+msgstr ""
+"Elke bezoeker stemt één keer, gecontroleerd via de browser en een "
+"versleutelde vorm van het IP-adres. Het adres zelf wordt nooit opgeslagen."
 
 #: build/index.js:8
 msgid "Each visitor votes"
 msgstr "Elke bezoeker stemt"
 
 #: build/index.js:8
-msgid "Daily lets the same person vote again every day, as in a contest. The day, hour and week follow the site's time zone."
-msgstr "Dagelijks laat dezelfde persoon elke dag opnieuw stemmen, zoals bij een wedstrijd. De dag, het uur en de week volgen de tijdzone van de site."
+msgid ""
+"Daily lets the same person vote again every day, as in a contest. The day, "
+"hour and week follow the site's time zone."
+msgstr ""
+"Dagelijks laat dezelfde persoon elke dag opnieuw stemmen, zoals bij een "
+"wedstrijd. De dag, het uur en de week volgen de tijdzone van de site."
 
 #: build/index.js:8
 msgid "Start over"
 msgstr "Opnieuw beginnen"
 
 #: build/index.js:8
-msgid "A fresh poll every day, week (from Monday) or month, such as \"Question of the week\": the results count from the start of the period and everyone votes again. Earlier votes are kept in the vote log and the votes CSV."
-msgstr "Een nieuwe poll elke dag, week (vanaf maandag) of maand, zoals \"Vraag van de week\": de resultaten tellen vanaf het begin van de periode en iedereen stemt opnieuw. Eerdere stemmen blijven in het log met stemmen en de stemmen-CSV."
+msgid ""
+"A fresh poll every day, week (from Monday) or month, such as \"Question of "
+"the week\": the results count from the start of the period and everyone "
+"votes again. Earlier votes are kept in the vote log and the votes CSV."
+msgstr ""
+"Een nieuwe poll elke dag, week (vanaf maandag) of maand, zoals \"Vraag van "
+"de week\": de resultaten tellen vanaf het begin van de periode en iedereen "
+"stemt opnieuw. Eerdere stemmen blijven in het log met stemmen en de stemmen-"
+"CSV."
 
 #: build/index.js:8
 msgid "Allow changing the vote"
 msgstr "Stem wijzigen toestaan"
 
 #: build/index.js:8
-msgid "Voters see a \"Change your vote\" link under the results while the poll is open. Only when the vote is surely theirs: by account, or by the same browser."
-msgstr "Stemmers zien een link \"Je stem wijzigen\" onder de resultaten zolang de poll open is. Alleen als de stem zeker van hen is: via het account of dezelfde browser."
+msgid ""
+"Voters see a \"Change your vote\" link under the results while the poll is "
+"open. Only when the vote is surely theirs: by account, or by the same "
+"browser."
+msgstr ""
+"Stemmers zien een link \"Je stem wijzigen\" onder de resultaten zolang de "
+"poll open is. Alleen als de stem zeker van hen is: via het account of "
+"dezelfde browser."
 
 #: build/index.js:8
 msgid "Only these roles vote"
 msgstr "Alleen deze rollen stemmen"
 
 #: build/index.js:8
-msgid "None ticked: everyone can vote. Ticked: visitors log in, and only accounts with one of these roles vote."
-msgstr "Niets aangevinkt: iedereen kan stemmen. Aangevinkt: bezoekers loggen in, en alleen accounts met een van deze rollen stemmen."
+msgid ""
+"None ticked: everyone can vote. Ticked: visitors log in, and only accounts "
+"with one of these roles vote."
+msgstr ""
+"Niets aangevinkt: iedereen kan stemmen. Aangevinkt: bezoekers loggen in, en "
+"alleen accounts met een van deze rollen stemmen."
 
 #: build/index.js:8
 msgid "With roles ticked, visitors must log in to vote."
 msgstr "Met aangevinkte rollen moeten bezoekers inloggen om te stemmen."
 
 #: build/index.js:8
-msgid "Visitors prove they are not a robot before the vote counts. Set the service and its keys once under Poll → Dashboard → Manage → Settings."
-msgstr "Bezoekers bewijzen dat ze geen robot zijn voordat de stem telt. Stel de dienst en de sleutels één keer in onder Poll → Dashboard → Beheren → Instellingen."
+msgid ""
+"Visitors prove they are not a robot before the vote counts. Set the service "
+"and its keys once under Poll → Dashboard → Manage → Settings."
+msgstr ""
+"Bezoekers bewijzen dat ze geen robot zijn voordat de stem telt. Stel de "
+"dienst en de sleutels één keer in onder Poll → Dashboard → Beheren → "
+"Instellingen."
 
 #: build/index.js:8
 msgid "No CAPTCHA service is set up yet, so votes are not checked."
-msgstr "Er is nog geen CAPTCHA-dienst ingesteld, dus stemmen worden niet gecontroleerd."
+msgstr ""
+"Er is nog geen CAPTCHA-dienst ingesteld, dus stemmen worden niet "
+"gecontroleerd."
 
 #: build/index.js:8
 msgid "Poll closed"
@@ -2844,15 +3301,20 @@ msgstr "Poll gesloten"
 
 #: build/index.js:8
 msgid "No more votes. Visitors see the results unless they are set to Never."
-msgstr "Geen stemmen meer. Bezoekers zien de resultaten, tenzij die op Nooit staan."
+msgstr ""
+"Geen stemmen meer. Bezoekers zien de resultaten, tenzij die op Nooit staan."
 
 #: build/index.js:8
 msgid "Start date"
 msgstr "Startdatum"
 
 #: build/index.js:8
-msgid "The poll opens by itself at this time, in your site's time zone. Until then visitors see the question and when voting opens."
-msgstr "De poll opent vanzelf op dit tijdstip, in de tijdzone van je site. Tot dan zien bezoekers de vraag en wanneer het stemmen begint."
+msgid ""
+"The poll opens by itself at this time, in your site's time zone. Until then "
+"visitors see the question and when voting opens."
+msgstr ""
+"De poll opent vanzelf op dit tijdstip, in de tijdzone van je site. Tot dan "
+"zien bezoekers de vraag en wanneer het stemmen begint."
 
 #: build/index.js:8
 msgid "Open now"
@@ -2879,36 +3341,57 @@ msgid "Countdown"
 msgstr "Aftellen"
 
 #: build/index.js:8
-msgid "Shows the time left, like \"Voting opens in 2 days\" or \"Voting ends in 3 hours\", instead of the date."
-msgstr "Toont de resterende tijd, zoals \"Stemmen begint over 2 dagen\" of \"Stemmen eindigt over 3 uur\", in plaats van de datum."
+msgid ""
+"Shows the time left, like \"Voting opens in 2 days\" or \"Voting ends in 3 "
+"hours\", instead of the date."
+msgstr ""
+"Toont de resterende tijd, zoals \"Stemmen begint over 2 dagen\" of \"Stemmen "
+"eindigt over 3 uur\", in plaats van de datum."
 
 #: build/index.js:8
 msgid "The end date has passed, the poll is closed."
 msgstr "De einddatum is voorbij, de poll is gesloten."
 
 #: build/index.js:8
-msgid "A vote limit that closes the poll by itself after a number of votes is available in Pro."
-msgstr "Een stemlimiet die de poll vanzelf sluit na een aantal stemmen, is beschikbaar in Pro."
+msgid ""
+"A vote limit that closes the poll by itself after a number of votes is "
+"available in Pro."
+msgstr ""
+"Een stemlimiet die de poll vanzelf sluit na een aantal stemmen, is "
+"beschikbaar in Pro."
 
 #: build/index.js:8
-msgid "Every single vote, to delete a fake one or add votes counted on paper, is under Poll → Dashboard → Polls → Votes."
-msgstr "Elke stem afzonderlijk, om een nepstem te verwijderen of op papier getelde stemmen toe te voegen, staat onder Poll → Dashboard → Polls → Stemmen."
+msgid ""
+"Every single vote, to delete a fake one or add votes counted on paper, is "
+"under Poll → Dashboard → Polls → Votes."
+msgstr ""
+"Elke stem afzonderlijk, om een nepstem te verwijderen of op papier getelde "
+"stemmen toe te voegen, staat onder Poll → Dashboard → Polls → Stemmen."
 
 #: build/index.js:8
 msgid "Live results & sharing"
 msgstr "Live resultaten & delen"
 
 #: build/index.js:8
-msgid "Results that update by themselves, a share link, a QR code and a full-screen presentation for events and classes are available in Pro."
-msgstr "Resultaten die zichzelf bijwerken, een deellink, een QR-code en een presentatie op volledig scherm voor evenementen en lessen zijn beschikbaar in Pro."
+msgid ""
+"Results that update by themselves, a share link, a QR code and a full-screen "
+"presentation for events and classes are available in Pro."
+msgstr ""
+"Resultaten die zichzelf bijwerken, een deellink, een QR-code en een "
+"presentatie op volledig scherm voor evenementen en lessen zijn beschikbaar "
+"in Pro."
 
 #: build/index.js:8
 msgid "Who sees the results"
 msgstr "Wie de resultaten ziet"
 
 #: build/index.js:8
-msgid "Showing the results only after a number of votes, or only to the user roles you choose, is available in Pro."
-msgstr "De resultaten pas tonen na een aantal stemmen, of alleen aan de gebruikersrollen die je kiest, is beschikbaar in Pro."
+msgid ""
+"Showing the results only after a number of votes, or only to the user roles "
+"you choose, is available in Pro."
+msgstr ""
+"De resultaten pas tonen na een aantal stemmen, of alleen aan de "
+"gebruikersrollen die je kiest, is beschikbaar in Pro."
 
 #: build/index.js:8
 msgid "Colors"
@@ -2939,8 +3422,16 @@ msgid "Button"
 msgstr "Knop"
 
 #: build/index.js:8
-msgid "Accent colors the bars, the chosen answer and the Vote button. Button colors win over the accent. Without either the button follows your theme. Font size and corner radius are in the Typography and Border panels. The toolbar's chart button previews the results."
-msgstr "Het accent kleurt de balken, het gekozen antwoord en de knop Stem. Knopkleuren gaan voor het accent. Zonder beide volgt de knop je thema. Lettertypegrootte en hoekradius staan in de panelen Typografie en Rand. De grafiekknop in de werkbalk toont een voorbeeld van de resultaten."
+msgid ""
+"Accent colors the bars, the chosen answer and the Vote button. Button colors "
+"win over the accent. Without either the button follows your theme. Font size "
+"and corner radius are in the Typography and Border panels. The toolbar's "
+"chart button previews the results."
+msgstr ""
+"Het accent kleurt de balken, het gekozen antwoord en de knop Stem. "
+"Knopkleuren gaan voor het accent. Zonder beide volgt de knop je thema. "
+"Lettertypegrootte en hoekradius staan in de panelen Typografie en Rand. De "
+"grafiekknop in de werkbalk toont een voorbeeld van de resultaten."
 
 #: build/index.js:8
 msgid "Result bars"
@@ -2951,36 +3442,47 @@ msgid "Animate the bars"
 msgstr "Balken animeren"
 
 #: build/index.js:8
-msgid "The bars grow when the results appear. Visitors who prefer less motion see them without it."
-msgstr "De balken groeien als de resultaten verschijnen. Bezoekers die minder beweging willen, zien ze zonder animatie."
+msgid ""
+"The bars grow when the results appear. Visitors who prefer less motion see "
+"them without it."
+msgstr ""
+"De balken groeien als de resultaten verschijnen. Bezoekers die minder "
+"beweging willen, zien ze zonder animatie."
 
 #: build/index.js:8
 msgid "Results chart"
 msgstr "Resultaatgrafiek"
 
 #: build/index.js:8
-msgid "Showing the results as columns, a pie or a donut, each answer in its own color, is available in Pro."
-msgstr "De resultaten tonen als kolommen, taart of donut, elk antwoord in een eigen kleur, is beschikbaar in Pro."
+msgid ""
+"Showing the results as columns, a pie or a donut, each answer in its own "
+"color, is available in Pro."
+msgstr ""
+"De resultaten tonen als kolommen, taart of donut, elk antwoord in een eigen "
+"kleur, is beschikbaar in Pro."
 
 #: build/index.js:8
 msgid "Publish the poll first, the shortcode shows only published polls."
-msgstr "Publiceer eerst de poll, de shortcode toont alleen gepubliceerde polls."
+msgstr ""
+"Publiceer eerst de poll, de shortcode toont alleen gepubliceerde polls."
 
 #: build/index.js:8
-msgid "Paste it in the Classic Editor, a widget, or a page builder: the Shortcode widget in Elementor, a Code module in Divi, an HTML module in Beaver Builder, a Text Block in WPBakery, or the Shortcode element in Bricks and Oxygen."
-msgstr "Plak hem in de klassieke editor, een widget of een pagebuilder: de Shortcode-widget in Elementor, een Code-module in Divi, een HTML-module in Beaver Builder, een Text Block in WPBakery of het Shortcode-element in Bricks en Oxygen."
+msgid ""
+"Paste it in the Classic Editor, a widget, or a page builder: the Shortcode "
+"widget in Elementor, a Code module in Divi, an HTML module in Beaver "
+"Builder, a Text Block in WPBakery, or the Shortcode element in Bricks and "
+"Oxygen."
+msgstr ""
+"Plak hem in de klassieke editor, een widget of een pagebuilder: de Shortcode-"
+"widget in Elementor, een Code-module in Divi, een HTML-module in Beaver "
+"Builder, een Text Block in WPBakery of het Shortcode-element in Bricks en "
+"Oxygen."
 
-#: build/index.js:8
-#: build/view.js:1
-#, js-format
+#: build/index.js:8 build/view.js:1
 msgid "%1$d%%"
 msgstr "%1$d%%"
 
-#: build/index.js:8
-#: build/index.js:10
-#: build/view.js:1
-#: build/view.js:9
-#, js-format
+#: build/index.js:8 build/index.js:10 build/view.js:1 build/view.js:9
 msgid "%s vote"
 msgid_plural "%s votes"
 msgstr[0] "%s stem"
@@ -2992,15 +3494,11 @@ msgid "Sample results, this poll has no votes yet."
 msgstr "Voorbeeldresultaten, deze poll heeft nog geen stemmen."
 
 #. translators: 1: the average rating, like 4.2, 2: the highest rating, like 5
-#: build/index.js:10
-#: build/view.js:3
-#, js-format
+#: build/index.js:10 build/view.js:3
 msgid "%1$s out of %2$s"
 msgstr "%1$s van %2$s"
 
-#: build/index.js:10
-#: build/view.js:9
-#, js-format
+#: build/index.js:10 build/view.js:9
 msgid "%s voter"
 msgid_plural "%s voters"
 msgstr[0] "%s stemmer"
@@ -3035,8 +3533,12 @@ msgid "Or paste a link"
 msgstr "Of plak een link"
 
 #: build/index.js:11
-msgid "YouTube, Vimeo, or an MP4 or MP3 file. YouTube and Vimeo load only when the visitor clicks play."
-msgstr "YouTube, Vimeo, of een MP4- of MP3-bestand. YouTube en Vimeo laden pas als de bezoeker op afspelen klikt."
+msgid ""
+"YouTube, Vimeo, or an MP4 or MP3 file. YouTube and Vimeo load only when the "
+"visitor clicks play."
+msgstr ""
+"YouTube, Vimeo, of een MP4- of MP3-bestand. YouTube en Vimeo laden pas als "
+"de bezoeker op afspelen klikt."
 
 #: build/index.js:11
 msgid "Change link"
@@ -3055,16 +3557,24 @@ msgid "A page about this answer"
 msgstr "Een pagina over dit antwoord"
 
 #: build/index.js:11
-msgid "A small link icon beside the answer opens it in a new tab, such as the product or the person."
-msgstr "Een klein linkpictogram naast het antwoord opent het in een nieuwe tab, zoals het product of de persoon."
+msgid ""
+"A small link icon beside the answer opens it in a new tab, such as the "
+"product or the person."
+msgstr ""
+"Een klein linkpictogram naast het antwoord opent het in een nieuwe tab, "
+"zoals het product of de persoon."
 
 #: build/index.js:11
 msgid "Bar color"
 msgstr "Balkkleur"
 
 #: build/index.js:11
-msgid "The color of this answer in the results, such as a team or brand color. Empty: the accent color."
-msgstr "De kleur van dit antwoord in de resultaten, zoals een team- of merkkleur. Leeg: de accentkleur."
+msgid ""
+"The color of this answer in the results, such as a team or brand color. "
+"Empty: the accent color."
+msgstr ""
+"De kleur van dit antwoord in de resultaten, zoals een team- of merkkleur. "
+"Leeg: de accentkleur."
 
 #: build/index.js:11
 msgid "Write your question and at least two answers, right here in the block."
@@ -3075,12 +3585,21 @@ msgid "Give the poll a title, then click Publish."
 msgstr "Geef de poll een titel en klik dan op Publiceren."
 
 #: build/index.js:11
-msgid "Copy its shortcode from the Shortcode panel in the sidebar and paste it in your page: the Classic Editor, an Elementor Shortcode widget or any page builder."
-msgstr "Kopieer de shortcode uit het Shortcode-paneel in de zijbalk en plak hem in je pagina: de klassieke editor, een Elementor Shortcode-widget of een andere pagebuilder."
+msgid ""
+"Copy its shortcode from the Shortcode panel in the sidebar and paste it in "
+"your page: the Classic Editor, an Elementor Shortcode widget or any page "
+"builder."
+msgstr ""
+"Kopieer de shortcode uit het Shortcode-paneel in de zijbalk en plak hem in "
+"je pagina: de klassieke editor, een Elementor Shortcode-widget of een andere "
+"pagebuilder."
 
 #: build/index.js:11
-msgid "Choose when the results show, and the colors, in the sidebar on the right."
-msgstr "Kies in de zijbalk rechts wanneer de resultaten zichtbaar zijn, en de kleuren."
+msgid ""
+"Choose when the results show, and the colors, in the sidebar on the right."
+msgstr ""
+"Kies in de zijbalk rechts wanneer de resultaten zichtbaar zijn, en de "
+"kleuren."
 
 #: build/index.js:11
 msgid "Click Publish: the poll shows on the page."
@@ -3215,12 +3734,20 @@ msgid "Which of these do you use?"
 msgstr "Welke hiervan gebruik je?"
 
 #: build/index.js:11
-msgid "Your poll is ready. Give it a title and click Publish, then copy its shortcode from the Shortcode panel in the sidebar."
-msgstr "Je poll is klaar. Geef hem een titel en klik op Publiceren, kopieer daarna de shortcode uit het Shortcode-paneel in de zijbalk."
+msgid ""
+"Your poll is ready. Give it a title and click Publish, then copy its "
+"shortcode from the Shortcode panel in the sidebar."
+msgstr ""
+"Je poll is klaar. Geef hem een titel en klik op Publiceren, kopieer daarna "
+"de shortcode uit het Shortcode-paneel in de zijbalk."
 
 #: build/index.js:11
-msgid "Your poll is ready. Choose when the results show in the sidebar, then click Publish."
-msgstr "Je poll is klaar. Kies in de zijbalk wanneer de resultaten zichtbaar zijn en klik dan op Publiceren."
+msgid ""
+"Your poll is ready. Choose when the results show in the sidebar, then click "
+"Publish."
+msgstr ""
+"Je poll is klaar. Kies in de zijbalk wanneer de resultaten zichtbaar zijn en "
+"klik dan op Publiceren."
 
 #: build/index.js:13
 msgid "Add answer"
@@ -3234,14 +3761,16 @@ msgstr "Voorbeeld resultaten"
 msgid "Ask a question…"
 msgstr "Stel een vraag…"
 
-#: build/index.js:13
-#: build/view.js:2
+#: build/index.js:13 build/view.js:2
 msgid "Write your answer"
 msgstr "Schrijf je antwoord"
 
 #: build/index.js:13
-msgid "Visitors vote with one click. Change the type under Answers in the sidebar."
-msgstr "Bezoekers stemmen met één klik. Wijzig het type onder Antwoorden in de zijbalk."
+msgid ""
+"Visitors vote with one click. Change the type under Answers in the sidebar."
+msgstr ""
+"Bezoekers stemmen met één klik. Wijzig het type onder Antwoorden in de "
+"zijbalk."
 
 #: build/index.js:13
 msgid "YouTube video"
@@ -3276,8 +3805,16 @@ msgid "Remove answer"
 msgstr "Antwoord verwijderen"
 
 #: build/index.js:13
+msgid ""
+"Versus: two answers face to face, voted with one click. Add an image to each."
+msgstr ""
+"Versus: twee antwoorden tegenover elkaar, gestemd met één klik. Voeg aan elk "
+"een afbeelding toe."
+
+#: build/index.js:13
 msgid "Write at least two answers, the poll shows on the page only then."
-msgstr "Schrijf minstens twee antwoorden, pas dan verschijnt de poll op de pagina."
+msgstr ""
+"Schrijf minstens twee antwoorden, pas dan verschijnt de poll op de pagina."
 
 #: build/poll-list/index.js:1
 msgid "Newest"
@@ -3293,19 +3830,43 @@ msgstr "De nieuwste polls, onder elkaar."
 
 #: build/poll-list/index.js:1
 msgid "Only the newest poll. Publish a new one and it takes its place."
-msgstr "Alleen de nieuwste poll. Publiceer een nieuwe en die neemt zijn plaats in."
+msgstr ""
+"Alleen de nieuwste poll. Publiceer een nieuwe en die neemt zijn plaats in."
 
 #: build/poll-list/index.js:1
-msgid "Each visitor gets one of the newest polls at random, also on a cached page."
-msgstr "Elke bezoeker krijgt willekeurig een van de nieuwste polls, ook op een gecachte pagina."
+msgid ""
+"Each visitor gets one of the newest polls at random, also on a cached page."
+msgstr ""
+"Elke bezoeker krijgt willekeurig een van de nieuwste polls, ook op een "
+"gecachte pagina."
 
 #: build/poll-list/index.js:1
 msgid "Poll List"
 msgstr "Poll-lijst"
 
 #: build/poll-list/index.js:1
-msgid "No published polls yet. Make one under Poll → All Polls; this block shows them here."
-msgstr "Nog geen gepubliceerde polls. Maak er een onder Poll → Alle polls; dit blok toont ze hier."
+msgid ""
+"No published polls yet. Make one under Poll → All Polls; this block shows "
+"them here."
+msgstr ""
+"Nog geen gepubliceerde polls. Maak er een onder Poll → Alle polls; dit blok "
+"toont ze hier."
+
+#: build/poll-list/index.js:1
+msgid ""
+"Sort polls into categories under Poll → Categories to show only some of them "
+"here."
+msgstr ""
+"Deel polls in categorieën in onder Poll → Categorieën om hier alleen sommige "
+"te tonen."
+
+#: build/poll-list/index.js:1
+msgid "Only these categories"
+msgstr "Alleen deze categorieën"
+
+#: build/poll-list/index.js:1
+msgid "None ticked: polls of every category."
+msgstr "Niets aangevinkt: polls van elke categorie."
 
 #: build/poll-list/index.js:1
 msgid "Show"
@@ -3332,8 +3893,75 @@ msgid "The title each poll has under All Polls, above it."
 msgstr "De titel die elke poll heeft onder Alle polls, erboven."
 
 #: build/poll-list/index.js:1
-msgid "Only polls made under Poll → All Polls show here, not polls inside pages and posts."
-msgstr "Alleen polls die onder Poll → Alle polls zijn gemaakt, verschijnen hier, niet polls in pagina's en berichten."
+msgid ""
+"Only polls made under Poll → All Polls show here, not polls inside pages and "
+"posts."
+msgstr ""
+"Alleen polls die onder Poll → Alle polls zijn gemaakt, verschijnen hier, "
+"niet polls in pagina's en berichten."
+
+#: build/survey/index.js:1
+msgid "Survey"
+msgstr "Enquête"
+
+#: build/survey/index.js:1
+msgid "One question at a time"
+msgstr "Eén vraag tegelijk"
+
+#: build/survey/index.js:1
+msgid "Next and Back buttons, the answers are sent after the last question."
+msgstr ""
+"Knoppen Volgende en Terug, de antwoorden worden na de laatste vraag "
+"verzonden."
+
+#: build/survey/index.js:1
+msgid "Every question on one form, with one button under them."
+msgstr "Alle vragen op één formulier, met één knop eronder."
+
+#: build/survey/index.js:1
+msgid "Show progress"
+msgstr "Voortgang tonen"
+
+#: build/survey/index.js:1
+msgid "\"Question 2 of 5\" and a bar above the buttons."
+msgstr "‘Vraag 2 van 5’ en een balk boven de knoppen."
+
+#: build/survey/index.js:1
+msgid "Send button text"
+msgstr "Tekst van de verzendknop"
+
+#: build/survey/index.js:1 build/survey/view.js:1
+msgid "Send answers"
+msgstr "Antwoorden verzenden"
+
+#: build/survey/index.js:1 build/survey/view.js:2
+msgid "Thanks! Your answers were saved."
+msgstr "Bedankt! Je antwoorden zijn opgeslagen."
+
+#: build/survey/index.js:1
+msgid ""
+"Shown once every answer is sent. Each question shows its results by its own "
+"settings."
+msgstr ""
+"Getoond zodra alle antwoorden zijn verzonden. Elke vraag toont de resultaten "
+"volgens zijn eigen instellingen."
+
+#: build/survey/view.js:1
+msgid "Back"
+msgstr "Terug"
+
+#: build/survey/view.js:1
+msgid "Next"
+msgstr "Volgende"
+
+#. translators: 1: the number of the question shown, 2: how many questions there are
+#: build/survey/view.js:2
+msgid "Question %1$d of %2$d"
+msgstr "Vraag %1$d van %2$d"
+
+#: build/survey/view.js:2
+msgid "Please check this question, then send again."
+msgstr "Controleer deze vraag en verzend opnieuw."
 
 #. translators: %1$d: a share of the votes, like 40
 #: build/view.js:2
@@ -3370,13 +3998,11 @@ msgstr "Nog geen waarderingen."
 
 #. translators: %s: how long until the poll opens, like "in 3 hours"
 #: build/view.js:4
-#, js-format
 msgid "Voting opens %s."
 msgstr "Stemmen begint %s."
 
 #. translators: %s: how long until the poll closes, like "in 3 hours"
 #: build/view.js:5
-#, js-format
 msgid "Voting ends %s."
 msgstr "Stemmen eindigt %s."
 
@@ -3390,7 +4016,6 @@ msgstr "Je stem"
 
 #. translators: %s: the date and time the results are shown
 #: build/view.js:9
-#, js-format
 msgid "The results will be shown on %s."
 msgstr "De resultaten worden getoond op %s."
 
@@ -3410,10 +4035,11 @@ msgstr "Poll"
 #: build/block.json
 msgctxt "block description"
 msgid "Ask a question and let visitors vote. Votes are saved on your own site."
-msgstr "Stel een vraag en laat bezoekers stemmen. Stemmen worden op je eigen site opgeslagen."
+msgstr ""
+"Stel een vraag en laat bezoekers stemmen. Stemmen worden op je eigen site "
+"opgeslagen."
 
-#: build/block.json
-#: build/poll-list/block.json
+#: build/block.json build/poll-list/block.json build/survey/block.json
 msgctxt "block keyword"
 msgid "poll"
 msgstr "poll"
@@ -3428,7 +4054,7 @@ msgctxt "block keyword"
 msgid "voting"
 msgstr "stemming"
 
-#: build/block.json
+#: build/block.json build/survey/block.json
 msgctxt "block keyword"
 msgid "survey"
 msgstr "enquête"
@@ -3465,8 +4091,12 @@ msgstr "Poll-lijst"
 
 #: build/poll-list/block.json
 msgctxt "block description"
-msgid "Show the polls made under Poll → All Polls: a list of them, the newest one, or a random one."
-msgstr "Toon de polls die onder Poll → Alle polls zijn gemaakt: een lijst, de nieuwste of een willekeurige."
+msgid ""
+"Show the polls made under Poll → All Polls: a list of them, the newest one, "
+"or a random one."
+msgstr ""
+"Toon de polls die onder Poll → Alle polls zijn gemaakt: een lijst, de "
+"nieuwste of een willekeurige."
 
 #: build/poll-list/block.json
 msgctxt "block keyword"
@@ -3487,3 +4117,32 @@ msgstr "willekeurige poll"
 msgctxt "block keyword"
 msgid "latest poll"
 msgstr "nieuwste poll"
+
+#: build/survey/block.json
+msgctxt "block title"
+msgid "Poll Survey"
+msgstr "Poll-enquête"
+
+#: build/survey/block.json
+msgctxt "block description"
+msgid ""
+"Several poll questions in one form, one at a time or all together, sent with "
+"one button."
+msgstr ""
+"Meerdere pollvragen in één formulier, één tegelijk of allemaal samen, "
+"verzonden met één knop."
+
+#: build/survey/block.json
+msgctxt "block keyword"
+msgid "questions"
+msgstr "vragen"
+
+#: build/survey/block.json
+msgctxt "block keyword"
+msgid "quiz"
+msgstr "quiz"
+
+#: build/survey/block.json
+msgctxt "block keyword"
+msgid "form"
+msgstr "formulier"
