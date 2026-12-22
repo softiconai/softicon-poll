@@ -4,7 +4,7 @@ Tags: poll, survey, voting, block, poll block
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -273,6 +273,9 @@ Ask in the [support forum](https://wordpress.org/support/plugin/softicon-poll/) 
 12. The After voting panel: a message for each answer, a link after voting and "Email me each vote".
 
 == Changelog ==
+
+= 1.5.1 =
+* The new texts of 1.5.0 (the Poll Survey block, poll categories and blocked voters) are now translated in all 11 bundled languages.
 
 = 1.5.0 =
 * New: the Poll Survey block: several Poll blocks in one form. Visitors answer one question at a time, with Next, Back and "Question 2 of 5", or all on one form, and send every answer with one button. Each question keeps its own settings and results.
