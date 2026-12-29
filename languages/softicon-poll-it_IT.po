@@ -2907,8 +2907,8 @@ msgid "From 3 to 10."
 msgstr "Da 3 a 10."
 
 #: build/index.js:7
-msgid "Allow more than one answer"
-msgstr "Consenti più di una risposta"
+msgid "Multiple answers"
+msgstr "Più risposte"
 
 #: build/index.js:7
 msgid "Visitors tick boxes instead of picking one answer."

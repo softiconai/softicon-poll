@@ -2888,8 +2888,8 @@ msgid "From 3 to 10."
 msgstr "3 ile 10 arası."
 
 #: build/index.js:7
-msgid "Allow more than one answer"
-msgstr "Birden fazla cevaba izin ver"
+msgid "Multiple answers"
+msgstr "Birden fazla cevap"
 
 #: build/index.js:7
 msgid "Visitors tick boxes instead of picking one answer."

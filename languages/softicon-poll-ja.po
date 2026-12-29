@@ -2863,8 +2863,8 @@ msgid "From 3 to 10."
 msgstr "3〜10。"
 
 #: build/index.js:7
-msgid "Allow more than one answer"
-msgstr "複数回答を許可"
+msgid "Multiple answers"
+msgstr "複数回答"
 
 #: build/index.js:7
 msgid "Visitors tick boxes instead of picking one answer."

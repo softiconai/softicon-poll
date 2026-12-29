@@ -156,7 +156,7 @@ const General = ( { attributes, setAttributes, votes } ) => {
 				</div> }
 			</> }
 			{ ! typedOptions( attributes ) && <>
-				<ToggleRow label={ __( 'Allow more than one answer', 'softicon-poll' ) } tip={ __( 'Visitors tick boxes instead of picking one answer.', 'softicon-poll' ) } checked={ multiple } onChange={ set( 'multiple' ) } />
+				<ToggleRow label={ __( 'Multiple answers', 'softicon-poll' ) } tip={ __( 'Visitors tick boxes instead of picking one answer.', 'softicon-poll' ) } checked={ multiple } onChange={ set( 'multiple' ) } />
 
 				{ multiple && <div>
 					<FieldHead label={ __( 'Most answers per visitor', 'softicon-poll' ) } tip={ __( '0 means any number of answers.', 'softicon-poll' ) } />
