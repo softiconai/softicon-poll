@@ -13,6 +13,9 @@ class Shortcode {
 	const TAG      = 'softicon_poll';
 	const CATEGORY = 'alpl_poll_category';
 
+	// 'results' while a poll is drawn to show only its results (view="results"), read by the block's render.php
+	public static $view = '';
+
 	public function __construct() {
 		add_action( 'init', array( $this, 'post_type' ) );
 		add_action( 'admin_menu', array( $this, 'categories_menu' ), 12 ); // after Add a poll
@@ -130,22 +133,26 @@ class Shortcode {
 		if ( ! $poll || self::TYPE !== $poll->post_type || 'publish' !== $poll->post_status ) {
 			return '';
 		}
-		return self::render_poll( $poll );
+		// [softicon_poll id="123" view="results"]: only the results, such as in a news post or after the poll closed
+		return self::render_poll( $poll, isset( $atts['view'] ) && 'results' === $atts['view'] ? 'results' : '' );
 	}
 
-	// the Poll block of a published poll of All Polls
-	public static function render_poll( $poll ) {
+	// the Poll block of a published poll of All Polls; $view 'results' shows only its results
+	public static function render_poll( $poll, $view = '' ) {
 		// the block is drawn as part of the poll's own post
 		global $post;
-		$page = $post;
-		$post = $poll; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- put back below
-		$html = '';
+		$page       = $post;
+		$post       = $poll; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- put back below
+		$before     = self::$view;
+		self::$view = 'results' === $view ? 'results' : '';
+		$html       = '';
 		foreach ( parse_blocks( $poll->post_content ) as $block ) {
 			if ( Block::NAME === $block['blockName'] ) {
 				$html .= render_block( $block );
 			}
 		}
-		$post = $page; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- the page's own post again
+		self::$view = $before;
+		$post       = $page; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- the page's own post again
 		return $html;
 	}
 

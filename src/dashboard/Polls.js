@@ -75,6 +75,11 @@ const Row = ( { poll, config, play } ) => {
 						<span className="dashicons dashicons-admin-page" aria-hidden="true" />
 						{ __( 'Duplicate', 'softicon-poll' ) }
 					</a> }
+					{ poll.embed && <button type="button" className="alpl-poll-link" aria-expanded={ 'embed' === open } onClick={ () => toggle( 'embed' ) }
+						title={ __( 'Code to show this poll on another website', 'softicon-poll' ) }>
+						<span className="dashicons dashicons-editor-code" aria-hidden="true" />
+						{ __( 'Embed', 'softicon-poll' ) }
+					</button> }
 					{ /* links added by an add-on such as SoftIcon Poll Pro (its Analytics) */ }
 					{ applyFilters( 'alpl.dashboard.pollLinks', null, poll ) }
 				</span>
@@ -98,6 +103,10 @@ const Row = ( { poll, config, play } ) => {
 			</td>
 		</tr>
 		{ 'written' === open && <tr className="alpl-polls-written"><td colSpan="5"><Written pollId={ poll.id } /></td></tr> }
+		{ 'embed' === open && <tr className="alpl-polls-written alpl-polls-embed"><td colSpan="5">
+			<p className="alpl-card-note">{ __( 'Paste this code on another website, such as a partner\'s site or a landing page. The poll shows there and the votes come to this site.', 'softicon-poll' ) }</p>
+			<Code text={ poll.embed } label={ __( 'Copy the embed code', 'softicon-poll' ) } />
+		</td></tr> }
 		{ 'votes' === open && <tr className="alpl-polls-written"><td colSpan="5"><VoteLog pollId={ poll.id } play={ play } /></td></tr> }
 	</>;
 };

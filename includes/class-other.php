@@ -155,7 +155,7 @@ class Other {
 
 	public static function routes() {
 		$admin = function () {
-			return current_user_can( 'manage_options' );
+			return current_user_can( Dashboard::cap() );
 		};
 		register_rest_route(
 			Rest::NS,

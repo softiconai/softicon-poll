@@ -31,7 +31,7 @@ class Votes {
 			return;
 		}
 		$text = '<p>' . __( 'When you vote in a poll on this site, we save which answers you chose. To allow one vote per person, we also save a scrambled code made from your user account if you are logged in, or else from your IP address. Your IP address itself is not saved, and the code cannot be turned back into it.', 'softicon-poll' ) . '</p>'
-			. '<p>' . __( 'If you are not logged in, your browser also gets a cookie named alpl_voted_ followed by the poll\'s id, for one year, so the site remembers that you voted. The votes stay on this site and are not sent to anyone else.', 'softicon-poll' ) . '</p>'
+			. '<p>' . __( 'If you are not logged in, your browser also gets a cookie named alpl_voted_ followed by the poll\'s id, for one year, so the site remembers that you voted. Polls that count each browser, so that people on one Wi-Fi can each vote, also set a cookie named alpl_browser with a random code, for one year. The votes stay on this site and are not sent to anyone else.', 'softicon-poll' ) . '</p>'
 			. '<p>' . __( 'If a poll has an "Other" answer and you write your own, the text you write is saved on this site with your vote. If you are logged in, the site also saves which account voted, so its administrators can see it in the list of votes.', 'softicon-poll' ) . '</p>'
 			. '<p>' . __( 'Some polls ask for your name and email address. What you enter is saved on this site with your vote. If the poll says so, your email address and name are also added to the site\'s mailing list at Mailchimp, which sends its own emails under its own privacy policy.', 'softicon-poll' ) . '</p>';
 		// only while a CAPTCHA service is set up (includes/class-captcha.php)
@@ -154,11 +154,52 @@ class Votes {
 		return $ip;
 	}
 
-	// logged-in visitors are counted by account, others by address; the poll id in the hash
-	// keeps the same visitor from being linked across polls
+	// polls that tell visitors apart by browser, not by network ("By browser"), filled in while their settings are read
+	private static $browser = array();
+
+	const BROWSER = 'alpl_browser';
+
+	public static function by_browser( $poll_id ) {
+		self::$browser[ (string) $poll_id ] = true;
+	}
+
+	// a random id for this browser, kept in a cookie for a year; made on the first request that needs it
+	public static function browser_id() {
+		$id = isset( $_COOKIE[ self::BROWSER ] ) ? sanitize_text_field( wp_unslash( $_COOKIE[ self::BROWSER ] ) ) : '';
+		if ( preg_match( '/^[A-Za-z0-9]{32}$/', $id ) ) {
+			return $id;
+		}
+		$id = wp_generate_password( 32, false );
+		if ( ! headers_sent() ) {
+			setcookie(
+				self::BROWSER,
+				$id,
+				array(
+					'expires'  => time() + YEAR_IN_SECONDS,
+					'path'     => COOKIEPATH ? COOKIEPATH : '/',
+					'domain'   => COOKIE_DOMAIN ? COOKIE_DOMAIN : '',
+					'secure'   => is_ssl(),
+					'httponly' => true,
+					'samesite' => 'Lax',
+				)
+			);
+		}
+		$_COOKIE[ self::BROWSER ] = $id;
+		return $id;
+	}
+
+	// logged-in visitors are counted by account, others by address (or by browser, when the poll says so, so that
+	// people on one Wi-Fi each get a vote); the poll id in the hash keeps the same visitor from being linked across polls
 	public static function voter( $poll_id ) {
 		$user = get_current_user_id();
-		$who  = $user ? 'user:' . $user : 'ip:' . self::network();
+		if ( $user ) {
+			$who = 'user:' . $user;
+			// in a frame on another site the browser may not keep this site's cookies, so there the network counts
+		} elseif ( isset( self::$browser[ (string) $poll_id ] ) && ! Embed::embedded() ) {
+			$who = 'browser:' . self::browser_id();
+		} else {
+			$who = 'ip:' . self::network();
+		}
 		// an add-on may count the same visitor again later, such as once a day (alpl_voter)
 		return apply_filters( 'alpl_voter', wp_hash( $who . '|' . $poll_id ), $poll_id, $who );
 	}
@@ -194,8 +235,9 @@ class Votes {
 		global $wpdb;
 		self::$choices = array();
 		$now           = current_time( 'mysql', true );
-		// the account of a logged-in voter, for the vote log (a visitor's address is never saved)
-		$user  = get_current_user_id();
+		// the account of a logged-in voter, for the vote log (a visitor's address is never saved); an anonymous poll
+		// keeps none (alpl_vote_user)
+		$user  = (int) apply_filters( 'alpl_vote_user', get_current_user_id(), $poll_id );
 		$first = $wpdb->query( $wpdb->prepare( 'INSERT IGNORE INTO %i (poll_id, option_id, voter_hash, user_id, created) VALUES (%s, %s, %s, %d, %s)', self::table(), $poll_id, self::BALLOT, $voter, $user, $now ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- this plugin's own table
 		if ( 1 !== $first ) {
 			return false;

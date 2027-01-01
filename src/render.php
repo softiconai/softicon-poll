@@ -44,7 +44,9 @@ $alpl_config = array(
 	'format'      => $alpl['format'],
 	'showTotal'   => $alpl['showTotal'],
 	// view.js puts these in with textContent, never as HTML
-	'sort'        => ! empty( $attributes['sortResults'] ),
+	// the order of the results: as written (''), most or fewest votes first, or A–Z (answers you write);
+	// polls saved before 1.6.0 have only "Most votes first" (sortResults)
+	'order'       => ALPL_Poll\Block::results_order( $attributes, $alpl['type'] ),
 	'vote'        => (string) ( $attributes['voteText'] ?? '' ),
 	'thanks'      => (string) ( $attributes['thanksText'] ?? '' ),
 	'shuffle'     => ! empty( $attributes['shuffle'] ) && 'choice' === $alpl['type'],
@@ -87,6 +89,10 @@ if ( ! empty( $attributes['shareButtons'] ) ) {
 }
 
 // add-ons such as SoftIcon Poll Pro add their own settings for view.js
+// [softicon_poll id="…" view="results"] and the Poll List's "Results only": the results without the form
+if ( 'results' === ALPL_Poll\Shortcode::$view ) {
+	$alpl_config['view'] = 'results';
+}
 $alpl_config = apply_filters( 'alpl_view_config', $alpl_config, $alpl, $attributes );
 
 // answers with images as cards, 2 to 4 per row
@@ -95,7 +101,7 @@ if ( $alpl_columns > 1 ) {
 	$alpl_style .= '--alpl-columns:' . $alpl_columns . ';';
 }
 
-$alpl_class = 'alpl_poll alpl_type_' . $alpl['type'] . ( isset( $attributes['ratingIcon'] ) && 'emoji' === $attributes['ratingIcon'] ? ' alpl_faces' : '' ) . ( $alpl['animate'] ? ' alpl_animate' : '' ) . ( ALPL_Poll\Block::color( $attributes['accentColor'] ?? '' ) ? ' alpl_has_accent' : '' ) . ( $alpl_columns > 1 ? ' alpl_grid' : '' );
+$alpl_class = 'alpl_poll alpl_type_' . $alpl['type'] . ( isset( $attributes['ratingIcon'] ) && 'emoji' === $attributes['ratingIcon'] ? ' alpl_faces' : '' ) . ( empty( $alpl['hearts'] ) ? '' : ' alpl_hearts' ) . ( $alpl['animate'] ? ' alpl_animate' : '' ) . ( ALPL_Poll\Block::color( $attributes['accentColor'] ?? '' ) ? ' alpl_has_accent' : '' ) . ( $alpl_columns > 1 ? ' alpl_grid' : '' ) . ( 'results' === ALPL_Poll\Shortcode::$view ? ' alpl_results_view' : '' );
 $alpl_qid   = wp_unique_id( 'alpl_q_' );
 $alpl_hid   = wp_unique_id( 'alpl_h_' );
 $alpl_has_q = '' !== trim( wp_strip_all_tags( $alpl['question'] ) );
@@ -130,7 +136,7 @@ $alpl_wrapper = get_block_wrapper_attributes(
 // the answer's picture, text, video or sound (on the form only) and its link
 $alpl_label = function ( $option, $index, $form = true ) {
 	// a rating's star or face, a thumb: the icon, the words for screen readers (and in the results the number)
-	if ( ! empty( $option['icon'] ) ) {
+	if ( isset( $option['icon'] ) && '' !== (string) $option['icon'] ) {
 		echo '<span class="alpl_icon" aria-hidden="true">' . esc_html( $option['icon'] ) . '</span>';
 		if ( ! $form && ! empty( $option['short'] ) ) {
 			echo '<span class="alpl_short" aria-hidden="true">' . esc_html( $option['short'] ) . '</span>';

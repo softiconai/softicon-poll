@@ -52,6 +52,8 @@ class ALPL_Poll {
 		require_once ALPL_PLUGIN_PATH . 'includes/class-notify.php';
 		require_once ALPL_PLUGIN_PATH . 'includes/class-vote-log.php';
 		require_once ALPL_PLUGIN_PATH . 'includes/class-import.php';
+		require_once ALPL_PLUGIN_PATH . 'includes/class-elementor.php';
+		require_once ALPL_PLUGIN_PATH . 'includes/class-embed.php';
 
 		new ALPL_Poll\Block();
 		new ALPL_Poll\Votes();
@@ -71,6 +73,10 @@ class ALPL_Poll {
 		new ALPL_Poll\Vote_Log();
 		// polls from WP-Polls, YOP Poll and Democracy Poll, and their old shortcodes
 		new ALPL_Poll\Import();
+		// a Poll widget for Elementor
+		new ALPL_Poll\Elementor();
+		// a poll on another site, in an iframe
+		new ALPL_Poll\Embed();
 		add_action( 'rest_api_init', array( 'ALPL_Poll\Dashboard', 'routes' ) );
 		if ( is_admin() ) {
 			new ALPL_Poll\Dashboard();

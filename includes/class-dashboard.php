@@ -173,18 +173,24 @@ class Dashboard {
 		return admin_url( 'admin.php?page=' . self::PAGE ) . ( $tab ? '#/' . $tab : '' );
 	}
 
+	// who may open the dashboard, its Polls and Analytics: admins, and the poll managers of SoftIcon Poll Pro. Settings
+	// stay with admins.
+	public static function cap() {
+		return (string) apply_filters( 'alpl_manage_capability', 'manage_options' );
+	}
+
 	public function menu() {
 		add_menu_page(
 			__( 'SoftIcon Poll', 'softicon-poll' ),
 			__( 'Poll', 'softicon-poll' ),
-			'manage_options',
+			self::cap(),
 			self::PAGE,
 			array( $this, 'render' ),
 			'dashicons-chart-bar',
 			58
 		);
 		// with All Polls under it (includes/class-shortcode.php) the menu needs its own first item
-		add_submenu_page( self::PAGE, __( 'SoftIcon Poll', 'softicon-poll' ), __( 'Dashboard', 'softicon-poll' ), 'manage_options', self::PAGE, array( $this, 'render' ) );
+		add_submenu_page( self::PAGE, __( 'SoftIcon Poll', 'softicon-poll' ), __( 'Dashboard', 'softicon-poll' ), self::cap(), self::PAGE, array( $this, 'render' ) );
 	}
 
 	// a post type shown under another menu gets no Add New item of its own
@@ -250,7 +256,12 @@ class Dashboard {
 			$tabs['compare'] = __( 'Free vs Pro', 'softicon-poll' );
 		}
 		$tabs['help'] = __( 'Help', 'softicon-poll' );
-		return apply_filters( 'alpl_dashboard_tabs', $tabs );
+		$tabs         = apply_filters( 'alpl_dashboard_tabs', $tabs );
+		// a poll manager sees the polls and their numbers, not the site's settings, license or plans
+		if ( ! current_user_can( 'manage_options' ) ) {
+			unset( $tabs['settings'], $tabs['license'], $tabs['pricing'], $tabs['compare'] );
+		}
+		return $tabs;
 	}
 
 	// the Manage pages show as one tab with its own menu (src/dashboard/App.js), in the free plugin and in Pro
@@ -274,6 +285,22 @@ class Dashboard {
 				),
 			),
 		);
+	}
+
+	// the groups with only the pages this person may open
+	private static function visible_groups( $tabs ) {
+		$groups = self::groups();
+		foreach ( $groups as $i => $group ) {
+			$groups[ $i ]['items'] = array_values(
+				array_filter(
+					$group['items'],
+					function ( $item ) use ( $tabs ) {
+						return isset( $tabs[ $item['key'] ] );
+					}
+				)
+			);
+		}
+		return $groups;
 	}
 
 	// a tab placed just before Help
@@ -305,7 +332,7 @@ class Dashboard {
 			'pro'        => self::is_pro(),
 			// Pro without a license: these tabs open the "this is a Pro feature" popup instead
 			'locked'     => self::locked(),
-			'groups'     => self::groups(),
+			'groups'     => self::visible_groups( self::tabs() ),
 			'lockedTabs' => self::locked() ? array_values( (array) apply_filters( 'alpl_dashboard_locked_tabs', array() ) ) : array(),
 			'activate'   => self::locked() ? esc_url_raw( (string) apply_filters( 'alpl_activate_url', '' ) ) : '',
 			'version'    => ALPL_PLUGIN_VERSION,
@@ -377,7 +404,9 @@ class Dashboard {
 			array(
 				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => array( __CLASS__, 'polls' ),
-				'permission_callback' => $admin,
+				'permission_callback' => function () {
+					return current_user_can( self::cap() );
+				},
 			)
 		);
 		register_rest_route(
@@ -455,6 +484,8 @@ class Dashboard {
 				'other'     => $settings && ! empty( $settings['other'] ),
 				// a poll made under Poll → All Polls has a shortcode, a poll in a page or post does not
 				'shortcode' => Shortcode::TYPE === $post->post_type ? Shortcode::code( $post->ID ) : '',
+				// the iframe for another site, once anyone may vote on the poll
+				'embed'     => $settings && Embed::public_poll( $id ) ? Embed::code( $id ) : '',
 			);
 		}
 
@@ -546,7 +577,7 @@ class Dashboard {
 
 	// React draws the whole page into #alpl-dashboard
 	public function render() {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( self::cap() ) ) {
 			return;
 		}
 		?>

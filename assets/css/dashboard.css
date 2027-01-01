@@ -2899,3 +2899,10 @@ button.alpl-poll-link {
 	align-items: flex-start;
 	gap: 8px;
 }
+
+/* the embed code under a poll on the Polls tab: long, so it wraps instead of widening the table */
+.alpl-polls-embed .alpl-code code {
+	font-family: Menlo, Consolas, monospace;
+	white-space: normal;
+	word-break: break-all;
+}

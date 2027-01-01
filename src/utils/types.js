@@ -28,6 +28,16 @@ export const typedOptions = ( attributes ) => {
 		const [ min, max ] = rangeBounds( attributes );
 		return Array.from( { length: max - min + 1 }, ( _, i ) => ( { id: 'v' + ( min + i ), text: String( min + i ) } ) );
 	}
+	// SoftIcon Poll Pro's 0 to 10 score (NPS): each number is an answer (includes/pro/class-kinds.php)
+	if ( 'nps' === type ) {
+		return Array.from( { length: 11 }, ( _, i ) => ( {
+			id: 'n' + i,
+			/* translators: %d: a score from 0 to 10 */
+			text: sprintf( __( '%d out of 10', 'softicon-poll' ), i ),
+			icon: String( i ),
+			short: '',
+		} ) );
+	}
 	// SoftIcon Poll Pro's written-answer poll: one box, kept like the "Other" answer
 	if ( 'text' === type ) {
 		return [ { id: 'other', text: __( 'Written answer', 'softicon-poll' ) } ];
@@ -37,6 +47,8 @@ export const typedOptions = ( attributes ) => {
 	}
 	const scale = ratingScale( attributes );
 	const faces = 'emoji' === attributes.ratingIcon;
+	// SoftIcon Poll Pro rates with hearts too
+	const icon = 'hearts' === attributes.ratingIcon ? '♥' : '★';
 	const words = [ __( 'Very bad', 'softicon-poll' ), __( 'Bad', 'softicon-poll' ), __( 'Okay', 'softicon-poll' ), __( 'Good', 'softicon-poll' ), __( 'Excellent', 'softicon-poll' ) ];
 	return Array.from( { length: scale }, ( _, i ) => ( {
 		id: 'r' + ( i + 1 ),
@@ -46,7 +58,7 @@ export const typedOptions = ( attributes ) => {
 			i + 1,
 			scale
 		),
-		icon: faces ? FACES[ i ] : '★',
+		icon: faces ? FACES[ i ] : icon,
 		short: faces ? '' : String( i + 1 ),
 	} ) );
 };

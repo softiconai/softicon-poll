@@ -339,3 +339,16 @@
 .alplPollTypes .siTilesGrid {
 	grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)) !important;
 }
+
+// the Embed panel's code box
+.alplEmbedCode {
+	textarea {
+		font-family: Menlo, Consolas, monospace;
+		font-size: 11px;
+		line-height: 1.5;
+	}
+
+	.components-button {
+		margin-top: 8px;
+	}
+}

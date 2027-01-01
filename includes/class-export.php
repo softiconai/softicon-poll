@@ -136,7 +136,7 @@ class Export {
 	// admin-post.php?action=alpl_export&poll=<id>|all&type=votes|summary&range=…, from the Polls tab's links (all time) and
 	// SoftIcon Poll Pro's Analytics tab (a period)
 	public static function export() {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( Dashboard::cap() ) ) {
 			wp_die( esc_html__( 'Sorry, you are not allowed to export polls.', 'softicon-poll' ), 403 );
 		}
 		check_admin_referer( self::ACTION );

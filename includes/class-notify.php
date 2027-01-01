@@ -47,10 +47,10 @@ class Notify {
 		return sprintf( '[%1$s] %2$s: %3$s', wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ), $label, wp_html_excerpt( $question, 80, '…' ) );
 	}
 
-	// the results as lines, most votes first: "Blue: 12 (40%)"
-	public static function results_text( $poll_id, $info ) {
+	// the results as lines, most votes first: "Blue: 12 (40%)"; $results for one period (SoftIcon Poll Pro)
+	public static function results_text( $poll_id, $info, $results = null ) {
 		$texts   = Export::answer_texts( $info );
-		$results = Votes::results( $poll_id );
+		$results = is_array( $results ) ? $results : Votes::results( $poll_id );
 		$total   = array_sum( array_intersect_key( $results['counts'], $texts ) );
 		$lines   = array();
 		foreach ( $texts as $id => $text ) {

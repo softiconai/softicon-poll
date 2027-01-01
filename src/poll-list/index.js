@@ -41,7 +41,7 @@ const Categories = ( { value, onChange } ) => {
 };
 
 const Edit = ( { attributes, setAttributes } ) => {
-	const { show, count, hideClosed, showTitles, categories } = attributes;
+	const { show, count, hideClosed, showTitles, resultsOnly, categories } = attributes;
 	const blockProps = useBlockProps();
 	return <>
 		<InspectorControls>
@@ -54,6 +54,7 @@ const Edit = ( { attributes, setAttributes } ) => {
 					onChange={ ( value ) => setAttributes( { count: value || 1 } ) } __next40pxDefaultSize __nextHasNoMarginBottom /> }
 				<Categories value={ categories } onChange={ ( value ) => setAttributes( { categories: value } ) } />
 				<ToggleControl label={ __( 'Hide closed polls', 'softicon-poll' ) } checked={ hideClosed } onChange={ ( value ) => setAttributes( { hideClosed: value } ) } __nextHasNoMarginBottom />
+				<ToggleControl label={ __( 'Results only', 'softicon-poll' ) } help={ __( 'The results without the answers to vote, such as the winners of closed polls. Each poll\'s own rules still decide who sees its results.', 'softicon-poll' ) } checked={ resultsOnly } onChange={ ( value ) => setAttributes( { resultsOnly: value } ) } __nextHasNoMarginBottom />
 				<ToggleControl label={ __( 'Show poll titles', 'softicon-poll' ) } help={ __( 'The title each poll has under All Polls, above it.', 'softicon-poll' ) } checked={ showTitles } onChange={ ( value ) => setAttributes( { showTitles: value } ) } __nextHasNoMarginBottom />
 				<p className="components-base-control__help">{ __( 'Only polls made under Poll → All Polls show here, not polls inside pages and posts.', 'softicon-poll' ) }</p>
 			</PanelBody>

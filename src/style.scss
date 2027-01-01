@@ -44,6 +44,13 @@
 		opacity: 0.75;
 	}
 
+	// SoftIcon Poll Pro: an anonymous poll says so under the answers
+	.alpl_anonymous {
+		margin: 10px 0 0;
+		font-size: 0.875em;
+		opacity: 0.75;
+	}
+
 	.alpl_options {
 		display: grid;
 		gap: 10px;
@@ -743,5 +750,17 @@
 
 	.alpl_option .alpl_icon {
 		font-size: 1.25em;
+	}
+}
+
+// only the results ([softicon_poll view="results"], Poll List "Results only"): nothing to vote with, before and after the script
+.alpl_results_view {
+	.alpl_form,
+	.alpl_back,
+	.alpl_show,
+	.alpl_change,
+	.alpl_share,
+	.alpl_after {
+		display: none !important;
 	}
 }

@@ -11,7 +11,13 @@ class Rest {
 
 	const NS         = 'softicon-poll/v1';
 	const RATE_LIMIT = 20; // votes per address per minute
-	const BATCH      = 50; // polls per request to /results
+	// a poll that tells visitors apart by browser is for many people on one Wi-Fi, such as an event
+	const RATE_LIMIT_SHARED = 300;
+
+	// true while SoftIcon Poll Pro counts a vote confirmed by email: checks the vote already passed when it was sent
+	// (the CAPTCHA, the password) are not asked again. Set by code only, never by a request.
+	public static $confirmed = false;
+	const BATCH              = 50; // polls per request to /results
 	// posts shown on pages that are not their own: a poll in one of these can be voted on from any page
 	const SHARED = array( 'wp_template', 'wp_template_part', 'wp_block', Shortcode::TYPE );
 
@@ -197,8 +203,9 @@ class Rest {
 		$voted       = (bool) $rows || $cookie;
 		$open        = Block::is_open( $settings );
 		$needs_login = $settings['loginOnly'] && ! is_user_logged_in();
-		// a match by address alone may be someone else on the same network: they learn a vote was cast, not which
-		$own = is_user_logged_in() || $cookie;
+		// a match by address alone may be someone else on the same network: they learn a vote was cast, not which.
+		// A match by browser ("By browser") is this visitor's own.
+		$own = is_user_logged_in() || $cookie || ( isset( $settings['voteCheck'] ) && 'browser' === $settings['voteCheck'] );
 
 		$results = null;
 		if ( self::shows( $settings, $voted, $open ) ) {
@@ -293,10 +300,11 @@ class Rest {
 	}
 
 	// counts requests per address for a minute; the address is hashed for the key too
-	private static function rate_limited() {
+	private static function rate_limited( $settings ) {
 		$key   = 'alpl_rate_' . wp_hash( 'rate|' . Votes::network() );
 		$count = (int) get_transient( $key );
-		if ( $count >= (int) apply_filters( 'alpl_rate_limit', self::RATE_LIMIT ) ) {
+		$limit = isset( $settings['voteCheck'] ) && 'browser' === $settings['voteCheck'] ? self::RATE_LIMIT_SHARED : self::RATE_LIMIT;
+		if ( $count >= (int) apply_filters( 'alpl_rate_limit', $limit, $settings ) ) {
 			return true;
 		}
 		set_transient( $key, $count + 1, MINUTE_IN_SECONDS );
@@ -319,13 +327,12 @@ class Rest {
 		if ( self::cross_site( $request ) ) {
 			return self::other_site_error();
 		}
-		if ( self::rate_limited() ) {
-			return new \WP_Error( 'alpl_rate_limited', __( 'Too many votes from your network. Please try again in a minute.', 'softicon-poll' ), array( 'status' => 429 ) );
-		}
-
 		$settings = self::poll( $request['poll'] );
 		if ( is_wp_error( $settings ) ) {
 			return $settings;
+		}
+		if ( self::rate_limited( $settings ) ) {
+			return new \WP_Error( 'alpl_rate_limited', __( 'Too many votes from your network. Please try again in a minute.', 'softicon-poll' ), array( 'status' => 429 ) );
 		}
 
 		$state = self::state( $settings );
@@ -356,7 +363,8 @@ class Rest {
 		$check = apply_filters( 'alpl_vote_check', true, $settings, $choices, $request );
 		if ( is_wp_error( $check ) ) {
 			$data = (array) $check->get_error_data();
-			return self::refuse( $check->get_error_code(), $check->get_error_message(), isset( $data['status'] ) ? $data['status'] : 400, $state );
+			// read again: a check may have changed what this visitor sees, such as a vote waiting for its email
+			return self::refuse( $check->get_error_code(), $check->get_error_message(), isset( $data['status'] ) ? $data['status'] : 400, self::state( $settings ) );
 		}
 
 		$id    = $settings['id'];

@@ -2,7 +2,8 @@ import { __, sprintf } from '@wordpress/i18n';
 
 // The Poll Survey block: the Poll blocks inside are answered one by one (Next, Back) or all on one form, and one
 // button sends them, each with its own vote (el.alpl.vote() of src/view.js), so every poll keeps its own rules,
-// CAPTCHA and results. Questions the visitor can't vote in any more (answered before, closed) are left out.
+// CAPTCHA and results. Questions the visitor can't vote in any more (answered before, closed) are left out, and so
+// are questions shown only after some answers to an earlier one (config.showIf, set by SoftIcon Poll Pro) until then.
 class Survey {
 	constructor( el ) {
 		this.el = el;
@@ -36,6 +37,31 @@ class Survey {
 		return this.started && ! this.done;
 	}
 
+	// the answers chosen in a question of this survey: ticked now, or sent before
+	chosen( id ) {
+		const el = this.polls.find( ( poll ) => poll.alpl.config.id === id );
+		if ( ! el ) {
+			return [];
+		}
+		const ticked = ( el.alpl.inputs || [] ).filter( ( input ) => input.checked ).map( ( input ) => input.value );
+		return ticked.length ? ticked : el.alpl.state?.choices || [];
+	}
+
+	// a question with config.showIf is asked only after one of its answers to the earlier question
+	visible( el ) {
+		const rule = el.alpl.config.showIf;
+		if ( ! rule?.poll || ! rule.answers?.length ) {
+			return true;
+		}
+		const chosen = this.chosen( rule.poll );
+		return rule.answers.some( ( id ) => chosen.includes( id ) );
+	}
+
+	// the questions to answer now
+	active() {
+		return this.all.filter( ( el ) => this.visible( el ) );
+	}
+
 	ready() {
 		if ( this.started ) {
 			this.update();
@@ -45,13 +71,14 @@ class Survey {
 			return;
 		}
 		this.started = true;
-		this.steps = this.polls.filter( ( el ) => el.alpl.state.canVote && ! el.alpl.state.voted );
-		if ( ! this.steps.length ) {
+		this.all = this.polls.filter( ( el ) => el.alpl.state.canVote && ! el.alpl.state.voted );
+		this.steps = this.active();
+		if ( ! this.all.length ) {
 			this.done = true;
 			return;
 		}
 		// only the last question may send the visitor on to the author's page
-		this.steps.slice( 0, -1 ).forEach( ( el ) => {
+		this.all.slice( 0, -1 ).forEach( ( el ) => {
 			const { config } = el.alpl;
 			if ( config.after?.redirect ) {
 				config.after = { ...config.after, redirect: false };
@@ -62,7 +89,7 @@ class Survey {
 		this.build();
 		// a question's own Vote button turns on when it has an answer, also for the add-ons' kinds of question
 		const watch = new MutationObserver( () => this.update() );
-		this.steps.forEach( ( el ) => el.alpl.voteButton && watch.observe( el.alpl.voteButton, { attributes: true, attributeFilter: [ 'disabled' ] } ) );
+		this.all.forEach( ( el ) => el.alpl.voteButton && watch.observe( el.alpl.voteButton, { attributes: true, attributeFilter: [ 'disabled' ] } ) );
 		this.show( 0 );
 	}
 
@@ -77,11 +104,11 @@ class Survey {
 		};
 		this.nav = make( 'div', 'alpl_survey_nav' );
 		// the first question's color, for the bar and the buttons
-		const first = this.steps[ 0 ];
+		const first = this.all[ 0 ];
 		this.nav.style.setProperty( '--alpl-survey-accent', getComputedStyle( first ).getPropertyValue( '--alpl-accent-color' ).trim() || '#059669' );
 		this.nav.classList.toggle( 'alpl_has_accent', first.classList.contains( 'alpl_has_accent' ) );
 
-		if ( this.config.oneByOne && this.config.progress && this.steps.length > 1 ) {
+		if ( this.config.oneByOne && this.config.progress && this.all.length > 1 ) {
 			this.count = make( 'span', 'alpl_survey_count' );
 			this.bar = make( 'span', 'alpl_survey_bar' );
 			this.bar.append( make( 'span', 'alpl_survey_fill' ) );
@@ -106,6 +133,7 @@ class Survey {
 
 	// question i of the ones to answer; moved says the visitor moved, so the focus follows
 	show( index, moved = false ) {
+		this.steps = this.active();
 		this.step = Math.max( 0, Math.min( index, this.steps.length - 1 ) );
 		const current = this.steps[ this.step ];
 		const last = this.step === this.steps.length - 1;
@@ -117,7 +145,10 @@ class Survey {
 			this.forward.hidden = last;
 			this.sendButton.hidden = ! last;
 		} else {
-			// the ones answered before stay in view, with their results
+			// the ones answered before stay in view, with their results; the ones not asked now are hidden
+			this.all.forEach( ( el ) => {
+				el.hidden = ! this.steps.includes( el );
+			} );
 			this.back.hidden = true;
 			this.forward.hidden = true;
 		}
@@ -140,6 +171,14 @@ class Survey {
 
 	update() {
 		if ( ! this.running() || ! this.nav ) {
+			return;
+		}
+		// an answer may bring a question in or leave it out
+		const steps = this.active();
+		if ( steps.length !== this.steps.length || steps.some( ( el, i ) => el !== this.steps[ i ] ) ) {
+			const current = this.steps[ this.step ];
+			this.steps = steps;
+			this.show( Math.max( 0, steps.indexOf( current ) ) );
 			return;
 		}
 		this.forward.disabled = this.sending || ! this.answered( this.steps[ this.step ] );
@@ -191,8 +230,9 @@ class Survey {
 	finish() {
 		this.done = true;
 		this.el.classList.remove( 'is-survey', 'is-one-by-one' );
+		// a question that was not asked stays hidden
 		this.polls.forEach( ( el ) => {
-			el.hidden = false;
+			el.hidden = this.all.includes( el ) && ! this.steps.includes( el );
 		} );
 		this.nav.querySelector( '.alpl_survey_progress' )?.remove();
 		this.nav.querySelector( '.alpl_survey_buttons' )?.remove();

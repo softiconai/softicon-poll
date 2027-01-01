@@ -44,6 +44,8 @@ class Block {
 				// admins only: other editors see "the site's admin email"
 				'emailTo'   => $admin ? implode( ', ', Notify::recipients() ) : '',
 				'settings'  => $admin ? Dashboard::url( 'settings' ) : '',
+				// the iframe code for another site, ALPLID for the poll's id
+				'embed'     => Embed::code( 'ALPLID' ),
 			)
 		) . ';';
 		wp_add_inline_script( generate_block_asset_handle( self::NAME, 'editorScript' ), $editor, 'before' );
@@ -174,6 +176,16 @@ class Block {
 	}
 
 	// every setting with its default filled in and checked, the same for render.php and the REST routes
+	// '' (as written), 'votes', 'fewest' or 'az' (only for answers you write); polls saved before 1.6.0 have
+	// only "Most votes first" (sortResults)
+	public static function results_order( $attributes, $type = 'choice' ) {
+		$order = isset( $attributes['resultsOrder'] ) && in_array( $attributes['resultsOrder'], array( 'votes', 'fewest', 'az' ), true ) ? $attributes['resultsOrder'] : '';
+		if ( '' === $order && ! empty( $attributes['sortResults'] ) ) {
+			$order = 'votes';
+		}
+		return 'az' === $order && 'choice' !== $type ? '' : $order;
+	}
+
 	public static function settings( $attributes ) {
 		$attributes = is_array( $attributes ) ? $attributes : array();
 

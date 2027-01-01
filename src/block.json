@@ -2,7 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "softicon/poll",
-	"version": "1.5.0",
+	"version": "1.6.0",
 	"title": "Poll",
 	"category": "widgets",
 	"description": "Ask a question and let visitors vote. Votes are saved on your own site.",
@@ -32,6 +32,7 @@
 		"resultsFormat": { "type": "string", "default": "both" },
 		"showTotal": { "type": "boolean", "default": true },
 		"sortResults": { "type": "boolean", "default": false },
+		"resultsOrder": { "type": "string", "default": "" },
 		"closed": { "type": "boolean", "default": false },
 		"startDate": { "type": "string", "default": "" },
 		"endDate": { "type": "string", "default": "" },
@@ -63,6 +64,7 @@
 		"mailchimp": { "type": "boolean", "default": false },
 		"emailVotes": { "type": "boolean", "default": false },
 		"voteAgain": { "type": "string", "default": "never" },
+		"voteCheck": { "type": "string", "default": "network" },
 		"changeVote": { "type": "boolean", "default": false },
 		"voteRoles": { "type": "array", "default": [], "items": { "type": "string" } },
 		"voteLimit": { "type": "number", "default": 0 },
@@ -85,7 +87,12 @@
 		"reasonLabel": { "type": "string", "default": "" },
 		"pollPassword": { "type": "string", "default": "" },
 		"emailVoter": { "type": "boolean", "default": false },
-		"voterEmailText": { "type": "string", "default": "" }
+		"voterEmailText": { "type": "string", "default": "" },
+		"confirmEmail": { "type": "boolean", "default": false },
+		"anonymous": { "type": "boolean", "default": false },
+		"voteWeights": { "type": "object", "default": {} },
+		"emailResults": { "type": "boolean", "default": false },
+		"showIf": { "type": "object", "default": {} }
 	},
 	"supports": {
 		"html": false,

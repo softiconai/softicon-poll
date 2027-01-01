@@ -42,6 +42,7 @@ class Poll_List {
 		$count       = 'latest' === $show ? 1 : max( 1, min( self::MAX, absint( isset( $args['count'] ) ? $args['count'] : 5 ) ) );
 		$hide_closed = ! empty( $args['hide_closed'] );
 		$titles      = ! empty( $args['titles'] );
+		$view        = ! empty( $args['results'] ) ? 'results' : '';
 		// the editor's preview has no script to pick a random one: it shows the newest
 		$random = 'random' === $show && ! ( defined( 'REST_REQUEST' ) && REST_REQUEST );
 
@@ -81,7 +82,7 @@ class Poll_List {
 			if ( $hide_closed && ! Block::is_open( $settings ) && ! Block::upcoming( $settings ) ) {
 				continue;
 			}
-			$poll = Shortcode::render_poll( $post );
+			$poll = Shortcode::render_poll( $post, $view );
 			if ( '' === $poll ) {
 				continue;
 			}
@@ -131,6 +132,7 @@ class Poll_List {
 				'hide_closed' => isset( $atts['hide_closed'] ) && in_array( strtolower( (string) $atts['hide_closed'] ), array( '1', 'yes', 'true' ), true ),
 				'titles'      => isset( $atts['titles'] ) && in_array( strtolower( (string) $atts['titles'] ), array( '1', 'yes', 'true' ), true ),
 				'categories'  => isset( $atts['category'] ) ? self::category_ids( $atts['category'] ) : array(),
+				'results'     => isset( $atts['view'] ) && 'results' === $atts['view'],
 			)
 		);
 		if ( '' === $list['html'] ) {

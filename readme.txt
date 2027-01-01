@@ -4,7 +4,7 @@ Tags: poll, survey, voting, block, poll block
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.5.2
+Stable tag: 1.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,10 +40,12 @@ Video tutorials: [what's new in SoftIcon Poll 1.4](https://www.youtube.com/watch
 * A link and a bar color for each answer
 * Show the results after voting, always (with a "View results" link), only when the poll is closed, from a date you choose, or never
 * Results as percent, number of votes or both, with animated bars and the total number of votes
-* Results sorted with the most votes first (optional), and a "Your vote" tag beside the visitor's answer
+* Results in the order you wrote the answers, most votes first, fewest first or A–Z, with a "Your vote" tag beside the visitor's answer
+* Results only: a poll's results without the form, in the Poll List block or with `[softicon_poll id="…" view="results"]`
 * Four designs: Default, Card, Minimal and Pill
 * Your own text for the Vote button and the thank-you message
 * Start and end date and time, or close the poll by hand, with an optional countdown ("Voting opens in 2 days", "Voting ends in 3 hours")
+* One vote per network or per browser ("Visitors are told apart"), so a class or an office on one Wi-Fi can all vote
 * Only logged-in users can vote (optional); others get a link to log in and come back
 * Voting by role: only the user roles you choose can vote
 * Vote again once an hour, a day or a week, for contests and daily polls
@@ -68,6 +70,8 @@ Video tutorials: [what's new in SoftIcon Poll 1.4](https://www.youtube.com/watch
 * Current results and a "Reset votes" button in the block settings
 * Colors for the background, text, accent, bars, border and the Vote button; font size and corner radius; wide and full width alignment
 * Works in posts, pages, synced patterns, templates and template parts (for example a poll in the footer of every page)
+* An Elementor widget: pick a poll and place it on any Elementor page
+* Embed code for other websites: copy it from the block or the Polls tab and paste it into another site, a newsletter page or a no-code builder; the poll votes and shows its results there
 * A shortcode for the Classic Editor, widgets and page builders such as Elementor, Divi, Beaver Builder, WPBakery, Bricks and Oxygen, for example `[softicon_poll id="123"]`
 * 11 languages: Spanish, German, French, Portuguese (Brazil), Italian, Japanese, Dutch, Russian, Turkish, Polish and Arabic
 * Translation ready and right-to-left ready; WPML and Polylang can translate each poll's texts
@@ -155,7 +159,7 @@ No. Everything runs on your own site, and the votes are saved in your own databa
 
 A logged-in visitor votes once per account. A visitor who is not logged in is recognised by a browser cookie and by a scrambled code made from the IP address, so clearing cookies does not allow a second vote.
 
-People who share one internet connection, for example a family or an office, share one IP address, so only one of them can vote while not logged in. If that matters for your poll, turn on "Only logged-in users" in the Voting panel: then every account votes once. See how in this video: [Members-only polls](https://www.youtube.com/watch?v=xaLxre2veIs).
+People who share one internet connection, for example a family or an office, share one IP address, so only one of them can vote while not logged in. If that matters for your poll, set "Visitors are told apart" to "By browser" in the Voting panel: then everyone on the same Wi-Fi, such as a class, an office or an event, can vote (someone who clears the cookies can vote again, so add CAPTCHA for a contest). Or turn on "Only logged-in users": then every account votes once. See how in this video: [Members-only polls](https://www.youtube.com/watch?v=xaLxre2veIs).
 
 = My site is behind Cloudflare or another proxy. Does that matter? =
 
@@ -193,7 +197,7 @@ Select the poll, open the Votes panel in the block settings and click "Reset vot
 
 = Is it GDPR friendly? =
 
-The plugin saves the chosen answers and a scrambled code made from the user account or the IP address; the code can't be turned back into the address. Visitors who are not logged in get a cookie named `alpl_voted_` followed by the poll's id, for one year. What visitors write in an "Other" answer is saved with their vote, and for logged-in voters the account that voted. A poll can also ask its own questions (your own voter fields); the answers are saved with the name and email. A poll can ask for the voter's name and email, with a consent checkbox you write; they are saved with the vote and listed in the vote log, and Tools → Export Personal Data and Erase Personal Data include them. With the optional CAPTCHA or Mailchimp on, or a YouTube or Vimeo video played, that service gets what it needs (see "Which outside services does the plugin use?"). Suggested text for your privacy policy is added under Settings > Privacy > Policy Guide.
+The plugin saves the chosen answers and a scrambled code made from the user account or the IP address; the code can't be turned back into the address. Visitors who are not logged in get a cookie named `alpl_voted_` followed by the poll's id, for one year, and polls set to tell visitors apart "By browser" also set a cookie named `alpl_browser` with a random code, for one year. What visitors write in an "Other" answer is saved with their vote, and for logged-in voters the account that voted. A poll can also ask its own questions (your own voter fields); the answers are saved with the name and email. A poll can ask for the voter's name and email, with a consent checkbox you write; they are saved with the vote and listed in the vote log, and Tools → Export Personal Data and Erase Personal Data include them. With the optional CAPTCHA or Mailchimp on, or a YouTube or Vimeo video played, that service gets what it needs (see "Which outside services does the plugin use?"). Suggested text for your privacy policy is added under Settings > Privacy > Policy Guide.
 
 = Does the plugin collect any data? =
 
@@ -273,6 +277,15 @@ Ask in the [support forum](https://wordpress.org/support/plugin/softicon-poll/) 
 12. The After voting panel: a message for each answer, a link after voting and "Email me each vote".
 
 == Changelog ==
+
+= 1.6.0 =
+* New: "Visitors are told apart" in the Voting panel: By network (as before) or By browser, so everyone on one Wi-Fi, such as a class, an office or an event, can vote.
+* New: results only. A poll's results without the form, with the Poll List block's "Results only" or `[softicon_poll id="…" view="results"]`.
+* New: an Elementor widget, SoftIcon Poll: pick a poll and place it on any Elementor page.
+* New: embed code for other websites, in the block (Embed on another site) and on the Polls tab. The poll votes and shows its results inside the other site and grows to fit.
+* New: the order of the results: as written, most votes first, fewest first or A–Z. Polls set to "Most votes first" keep it.
+* "Allow more than one answer" in the Answers panel is now "Multiple answers".
+* The plugin download is smaller: the translation source files (.po) are no longer in it; the translations themselves are.
 
 = 1.5.2 =
 * New: the Christmas & New Year sale (23 December to 1 January): 30% off Pro, shown on the dashboard, in the menu and on the Pricing tab, with the code added at checkout. It goes away by itself after the sale and never shows when Pro is active.

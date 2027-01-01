@@ -16,7 +16,7 @@ class Captcha {
 	// the services' own check addresses, asked from the server when a vote comes in (readme: outside services);
 	// CAPTCHA services the site owner turns on, not offloaded files
 	// phpcs:disable PluginCheck.CodeAnalysis.Offloading.OffloadedContent
-	const VERIFY    = array(
+	const VERIFY = array(
 		'turnstile' => 'https://challenges.cloudflare.com/turnstile/v0/siteverify',
 		'hcaptcha'  => 'https://api.hcaptcha.com/siteverify',
 		'recaptcha' => 'https://www.google.com/recaptcha/api/siteverify',
@@ -67,7 +67,8 @@ class Captcha {
 
 	// first of the checks, before "Other" keeps its text
 	public function check( $result, $settings, $choices, $request ) {
-		if ( is_wp_error( $result ) || empty( $settings['captcha'] ) ) {
+		// a vote confirmed by email passed the CAPTCHA when it was sent
+		if ( is_wp_error( $result ) || empty( $settings['captcha'] ) || Rest::$confirmed ) {
 			return $result;
 		}
 		$token = (string) $request->get_param( 'captcha' );

@@ -38,6 +38,18 @@ export const voteAgainOptions = [
 ];
 
 // how often the poll starts over with no votes (the Voting panel)
+export const resultsOrders = [
+	{ label: __( 'As written', 'softicon-poll' ), value: 'written' },
+	{ label: __( 'Most votes', 'softicon-poll' ), value: 'votes' },
+	{ label: __( 'Fewest votes', 'softicon-poll' ), value: 'fewest' },
+	{ label: __( 'A–Z', 'softicon-poll' ), value: 'az' },
+];
+
+export const voteCheckOptions = [
+	{ label: __( 'By network', 'softicon-poll' ), value: 'network' },
+	{ label: __( 'By browser', 'softicon-poll' ), value: 'browser' },
+];
+
 export const startOverOptions = [
 	{ label: __( 'Never', 'softicon-poll' ), value: 'never' },
 	{ label: __( 'Daily', 'softicon-poll' ), value: 'day' },

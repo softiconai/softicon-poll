@@ -139,7 +139,7 @@ const Edit = ( props ) => {
 
 	const blockProps = useBlockProps( {
 		ref: assetsRef,
-		className: 'alpl_poll alpl_type_' + ( pollType || 'choice' ) + ( 'emoji' === ratingIcon ? ' alpl_faces' : '' ) + ( animateBars ? ' alpl_animate' : '' ) + ( safeColor( accentColor ) ? ' alpl_has_accent' : '' ) + ( columnCount( columns ) && ! typed ? ' alpl_grid' : '' ),
+		className: 'alpl_poll alpl_type_' + ( pollType || 'choice' ) + ( 'emoji' === ratingIcon ? ' alpl_faces' : '' ) + ( 'rating' === pollType && 'hearts' === ratingIcon ? ' alpl_hearts' : '' ) + ( animateBars ? ' alpl_animate' : '' ) + ( safeColor( accentColor ) ? ' alpl_has_accent' : '' ) + ( columnCount( columns ) && ! typed ? ' alpl_grid' : '' ),
 		style: cssVars( attributes ),
 	} );
 

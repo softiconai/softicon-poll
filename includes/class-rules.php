@@ -35,6 +35,11 @@ class Rules {
 		$settings['since']      = $start ? self::since( $start ) : '';
 		$settings['changeVote'] = ! empty( $attributes['changeVote'] );
 		$settings['voteRoles']  = self::roles( $attributes, 'voteRoles' );
+		$settings['voteCheck']  = isset( $attributes['voteCheck'] ) && 'browser' === $attributes['voteCheck'] ? 'browser' : 'network';
+
+		if ( '' !== $settings['id'] && 'browser' === $settings['voteCheck'] ) {
+			Votes::by_browser( $settings['id'] );
+		}
 
 		if ( '' !== $settings['id'] ) {
 			self::$again[ $settings['id'] ] = self::shorter( $again, $start );

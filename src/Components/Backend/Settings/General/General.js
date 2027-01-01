@@ -4,11 +4,12 @@ import { applyFilters } from '@wordpress/hooks';
 import { Button, CheckboxControl, DateTimePicker, Dropdown, ExternalLink, Modal, TextControl } from '@wordpress/components';
 import { dateI18n, getDate, getSettings, isInTheFuture } from '@wordpress/date';
 import { FieldHead, HelpCards, Panel, Tiles, ToggleRow } from '../../../../vendor/softicon-tools/components/Panels';
-import { formats, helpCards, layouts, showResultsOptions, startOverOptions, voteAgainOptions } from '../../../../utils/options';
+import { formats, helpCards, layouts, showResultsOptions, resultsOrders, startOverOptions, voteAgainOptions, voteCheckOptions } from '../../../../utils/options';
 import { columnCount, isFilled } from '../../../../utils/functions';
 import { pollTypes, ratingIcons, typedOptions } from '../../../../utils/types';
 import ProNotice, { editorInfo } from '../../ProNotice';
 import InfoFields from './InfoFields';
+import EmbedCode from './EmbedCode';
 import { videos, watchText } from '../../../../utils/videos';
 
 // a 12-hour clock when the site's time format has am/pm
@@ -127,7 +128,11 @@ const AfterVoting = ( { options, thanksText, answerMessages, afterUrl, afterText
 };
 
 const General = ( { attributes, setAttributes, votes } ) => {
-	const { pollType, ratingIcon, ratingScale, options, multiple, maxChoices, shuffle, columns, otherAnswer, otherLabel, showResults, resultsDate, startOver, shareButtons, resultsFormat, showTotal, sortResults, closed, startDate, endDate, countdown, loginOnly, voteAgain, changeVote, voteRoles, captcha, voteText, thanksText, answerMessages, afterUrl, afterText, afterRedirect, askName, askEmail, infoFields, infoRequired, consentText, mailchimp, emailVotes } = attributes;
+	const { pollType, ratingIcon, ratingScale, options, multiple, maxChoices, shuffle, columns, otherAnswer, otherLabel, showResults, resultsDate, startOver, shareButtons, resultsFormat, showTotal, sortResults, resultsOrder, closed, startDate, endDate, countdown, loginOnly, voteAgain, voteCheck, changeVote, voteRoles, captcha, voteText, thanksText, answerMessages, afterUrl, afterText, afterRedirect, askName, askEmail, infoFields, infoRequired, consentText, mailchimp, emailVotes } = attributes;
+	// how visitors who are not logged in are told apart, and what each choice means
+	const checkTip = 'browser' === voteCheck
+		? __( 'Everyone on a shared Wi-Fi, such as a class, an office or an event, can vote. Someone who clears the cookies or uses another browser can vote again, so for a contest add CAPTCHA or Only logged-in users.', 'softicon-poll' )
+		: __( 'One vote per internet connection, checked by a scrambled form of the IP address (never saved) and the browser. People on the same Wi-Fi share one vote: for a class, an office or an event, choose By browser.', 'softicon-poll' );
 	const set = ( key ) => ( val ) => setAttributes( { [ key ]: val } );
 	// the stored date has no zone, it is the site's time
 	const ended = endDate && ! isInTheFuture( endDate );
@@ -148,7 +153,7 @@ const General = ( { attributes, setAttributes, votes } ) => {
 			{ /* SoftIcon Poll Pro adds the settings of its own poll types here, such as the slider's numbers */ }
 			{ applyFilters( 'alpl.block.typeSettings', null, { attributes, setAttributes } ) }
 			{ 'rating' === pollType && <>
-				<Tiles label={ __( 'Rate with', 'softicon-poll' ) } value={ ratingIcon || 'stars' } options={ ratingIcons } onChange={ set( 'ratingIcon' ) } />
+				<Tiles label={ __( 'Rate with', 'softicon-poll' ) } value={ ratingIcon || 'stars' } options={ applyFilters( 'alpl.block.ratingIcons', ratingIcons ) } onChange={ set( 'ratingIcon' ) } />
 				{ 'emoji' !== ratingIcon && <div>
 					<FieldHead label={ __( 'Number of stars', 'softicon-poll' ) } tip={ __( 'From 3 to 10.', 'softicon-poll' ) } />
 					<TextControl type="number" min={ 3 } max={ 10 } label={ __( 'Number of stars', 'softicon-poll' ) } hideLabelFromVision value={ ratingScale }
@@ -189,7 +194,9 @@ const General = ( { attributes, setAttributes, votes } ) => {
 
 			<Tiles label={ __( 'Show as', 'softicon-poll' ) } value={ resultsFormat } options={ formats } onChange={ set( 'resultsFormat' ) } />
 			<ToggleRow label={ __( 'Total votes', 'softicon-poll' ) } tip={ __( 'The number of people who voted, under the results.', 'softicon-poll' ) } checked={ showTotal } onChange={ set( 'showTotal' ) } />
-			<ToggleRow label={ __( 'Most votes first', 'softicon-poll' ) } tip={ __( 'The results are sorted by votes. Answers with the same number keep their order.', 'softicon-poll' ) } checked={ sortResults } onChange={ set( 'sortResults' ) } />
+			<Tiles label={ __( 'Results order', 'softicon-poll' ) } tip={ __( 'The order of the answers in the results. A–Z helps with a long list, such as countries or products. Answers with the same number of votes keep their order.', 'softicon-poll' ) }
+				value={ resultsOrder || ( sortResults ? 'votes' : 'written' ) } options={ resultsOrders.filter( ( order ) => 'az' !== order.value || 'choice' === ( pollType || 'choice' ) ) }
+				onChange={ ( value ) => setAttributes( { resultsOrder: 'written' === value ? '' : value, sortResults: 'votes' === value } ) } />
 			{ ! editorInfo.pro && <ProNotice text={ __( 'Results that update by themselves while people watch, pie, donut and column charts, and results shown only after enough votes or to some roles are available in Pro.', 'softicon-poll' ) } /> }
 		</Panel>
 
@@ -244,7 +251,8 @@ const General = ( { attributes, setAttributes, votes } ) => {
 		<Panel id="voting" title={ __( 'Voting', 'softicon-poll' ) }>
 			<ToggleRow label={ __( 'Only logged-in users', 'softicon-poll' ) } tip={ __( 'Visitors who are not logged in see a link to log in. Each account votes once.', 'softicon-poll' ) } checked={ loginOnly } onChange={ set( 'loginOnly' ) } />
 
-			{ ! loginOnly && <p className="alplHelp">{ __( 'Each visitor votes once, checked by browser and by a scrambled form of the IP address. The address itself is never saved.', 'softicon-poll' ) }</p> }
+			{ ! loginOnly && <Tiles label={ __( 'Visitors are told apart', 'softicon-poll' ) } tip={ checkTip }
+				value={ voteCheck || 'network' } options={ voteCheckOptions } onChange={ set( 'voteCheck' ) } /> }
 
 			<Tiles label={ __( 'Each visitor votes', 'softicon-poll' ) } tip={ __( 'Daily lets the same person vote again every day, as in a contest. The day, hour and week follow the site\'s time zone.', 'softicon-poll' ) } value={ voteAgain || 'never' } options={ voteAgainOptions } onChange={ set( 'voteAgain' ) } />
 			<Tiles label={ __( 'Start over', 'softicon-poll' ) } tip={ __( 'A fresh poll every day, week (from Monday) or month, such as "Question of the week": the results count from the start of the period and everyone votes again. Earlier votes are kept in the vote log and the votes CSV.', 'softicon-poll' ) } value={ startOver || 'never' } options={ startOverOptions } onChange={ set( 'startOver' ) } />
@@ -268,6 +276,11 @@ const General = ( { attributes, setAttributes, votes } ) => {
 			{ ( later || ( endDate && ! ended ) ) && <ToggleRow label={ __( 'Countdown', 'softicon-poll' ) } tip={ __( 'Shows the time left, like "Voting opens in 2 days" or "Voting ends in 3 hours", instead of the date.', 'softicon-poll' ) } checked={ countdown } onChange={ set( 'countdown' ) } /> }
 			{ ended && <p className="alplHelp alplWarn">{ __( 'The end date has passed, the poll is closed.', 'softicon-poll' ) }</p> }
 			{ ! editorInfo.pro && <ProNotice text={ __( 'A vote limit that closes the poll by itself after a number of votes is available in Pro.', 'softicon-poll' ) } /> }
+		</Panel>
+
+		<Panel id="embed" title={ __( 'Embed on another site', 'softicon-poll' ) }>
+			<p className="alplHelp">{ __( 'Paste this code on another website, such as a partner\'s site or a landing page, to show the poll there. The votes come to this site. It works once this page is published.', 'softicon-poll' ) }</p>
+			<EmbedCode code={ ( editorInfo.embed || '' ).split( 'ALPLID' ).join( attributes.pollId || '' ) } />
 		</Panel>
 
 		<Panel id="votes" title={ __( 'Votes', 'softicon-poll' ) }>

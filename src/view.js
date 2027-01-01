@@ -275,6 +275,19 @@ class Poll {
 			input.checked = state.choices.includes( input.value );
 		} );
 
+		// only the results (view="results"): no form here, and a line when this visitor may not see them yet
+		if ( 'results' === this.config.view ) {
+			this.lock();
+			if ( state.results ) {
+				this.showResults( false );
+			} else {
+				this.form.hidden = true;
+				this.results.hidden = true;
+				this.say( this.hiddenText( state ) );
+			}
+			return;
+		}
+
 		if ( state.opens ) {
 			// the countdown to the start writes its own line
 			if ( ! this.config.countdown || ! this.timer ) {
@@ -311,6 +324,17 @@ class Poll {
 		}
 	}
 
+	// why a results-only view shows no results
+	hiddenText( state ) {
+		if ( 'never' === this.config.showResults ) {
+			return __( 'The results of this poll are not shown.', 'softicon-poll' );
+		}
+		if ( this.later( state ) ) {
+			return this.when();
+		}
+		return __( 'The results are shown to people who voted in this poll.', 'softicon-poll' );
+	}
+
 	// no more voting from this page
 	lock() {
 		this.inputs.forEach( ( input ) => {
@@ -340,11 +364,21 @@ class Poll {
 		const { results, choices } = this.state;
 		const rows = resultRows( results, this.config.format );
 
-		// most votes first; the list's order is what screen readers read too
-		if ( this.config.sort ) {
+		// most or fewest votes first, or A–Z; the list's order is what screen readers read too
+		const order = this.config.order || ( this.config.sort ? 'votes' : '' );
+		if ( order ) {
 			const count = ( row ) => results.counts?.[ row.dataset.option ] || 0;
-			this.rows = [ ...this.order ].sort( ( a, b ) => count( b ) - count( a ) );
-			this.rows[ 0 ]?.parentNode.append( ...this.rows );
+			const label = ( row ) => row.querySelector( '.alpl_row_label' )?.textContent.trim() || '';
+			const lang = this.el.ownerDocument.documentElement.lang || undefined;
+			const compare = {
+				votes: ( a, b ) => count( b ) - count( a ),
+				fewest: ( a, b ) => count( a ) - count( b ),
+				az: ( a, b ) => label( a ).localeCompare( label( b ), lang, { sensitivity: 'base', numeric: true } ),
+			}[ order ];
+			if ( compare ) {
+				this.rows = [ ...this.order ].sort( compare );
+				this.rows[ 0 ]?.parentNode.append( ...this.rows );
+			}
 		}
 
 		this.rows.forEach( ( row ) => {

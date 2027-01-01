@@ -23,7 +23,7 @@ const average = ( counts ) => {
 
 // the results as visitors see them; made-up numbers while the poll has no votes, so colors can be tried
 const ResultsPreview = ( { attributes, results } ) => {
-	const { multiple, resultsFormat, showTotal, sortResults } = attributes;
+	const { multiple, resultsFormat, showTotal, sortResults, resultsOrder } = attributes;
 	// blank answers are left out on the page too
 	const typed = typedOptions( attributes );
 	// a rating lists the highest first
@@ -39,9 +39,15 @@ const ResultsPreview = ( { attributes, results } ) => {
 	} );
 	const voters = real ? results.voters : Object.values( counts ).reduce( ( sum, count ) => sum + count, 0 );
 	const rows = resultRows( { counts, voters }, resultsFormat );
-	// most votes first, like on the page
-	if ( sortResults ) {
+	// in the order of the page: most or fewest votes first, or A–Z
+	const order = resultsOrder || ( sortResults ? 'votes' : '' );
+	if ( 'votes' === order ) {
 		options = [ ...options ].sort( ( a, b ) => counts[ b.id ] - counts[ a.id ] );
+	} else if ( 'fewest' === order ) {
+		options = [ ...options ].sort( ( a, b ) => counts[ a.id ] - counts[ b.id ] );
+	} else if ( 'az' === order && 'choice' === ( attributes.pollType || 'choice' ) ) {
+		const plain = ( option ) => ( option.text || '' ).replace( /<[^>]*>/g, '' ).trim();
+		options = [ ...options ].sort( ( a, b ) => plain( a ).localeCompare( plain( b ), undefined, { sensitivity: 'base', numeric: true } ) );
 	}
 
 	// the bars grow in once, like on the page
