@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SoftIcon Poll\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/softicon-poll\n"
-"POT-Creation-Date: 2026-12-22T17:24:02+00:00\n"
+"POT-Creation-Date: 2026-12-30T16:01:09+00:00\n"
 "PO-Revision-Date: 2026-12-23 10:00+0000\n"
 "Last-Translator: SoftIcon\n"
 "Language-Team: SoftIcon\n"
@@ -38,85 +38,87 @@ msgid "https://profiles.wordpress.org/softiconai/"
 msgstr "https://profiles.wordpress.org/softiconai/"
 
 #. translators: %d: how many answers a visitor may pick
-#: build/render.php:106 build/index.js:12
+#: build/render.php:112 build/index.js:14
 #, php-format
 msgid "Choose up to %d answer."
 msgid_plural "Choose up to %d answers."
 msgstr[0] "Escolha até %d resposta."
 msgstr[1] "Escolha até %d respostas."
 
-#: build/render.php:107 build/index.js:12
+#: build/render.php:113 build/index.js:14
 msgid "Choose one or more answers."
 msgstr "Escolha uma ou mais respostas."
 
 #. translators: %s: the date and time the poll opens
-#: build/render.php:113 build/view.js:8
+#: build/render.php:119 build/view.js:8
 #, php-format
 msgid "Voting opens on %s."
 msgstr "A votação abre em %s."
 
-#: build/render.php:115 includes/class-rest.php:336 build/view.js:8
+#: build/render.php:121 includes/class-rest.php:343 build/view.js:8
 msgid "This poll is closed."
 msgstr "Esta enquete está encerrada."
 
 #. translators: %s: the date and time the poll closes
-#: build/render.php:118 build/view.js:5
+#: build/render.php:124 build/view.js:5
 #, php-format
 msgid "Voting ends on %s."
 msgstr "A votação termina em %s."
 
 #. translators: %d: the answer's position, like 1
 #. translators: %d: the answer's number in the poll
-#: build/render.php:148 includes/class-export.php:180 build/index.js:5
-#: build/index.js:7 build/index.js:13
+#: build/render.php:154 includes/class-export.php:180 build/index.js:7
+#: build/index.js:9 build/index.js:15
 #, php-format
 msgid "Answer %d"
 msgstr "Resposta %d"
 
 #. translators: %s: the answer's text
-#: build/render.php:167
+#: build/render.php:173
 #, php-format
 msgid "More about %s (opens in a new tab)"
 msgstr "Mais sobre %s (abre em uma nova aba)"
 
-#: build/render.php:186 includes/class-contacts.php:480
-#: includes/class-dashboard.php:179 includes/class-duplicate.php:91
-#: includes/class-shortcode.php:39 build/dashboard.js:1
+#: build/render.php:192 includes/class-contacts.php:480
+#: includes/class-dashboard.php:185 includes/class-duplicate.php:91
+#: includes/class-elementor-widget.php:65
+#: includes/class-elementor-widget.php:69 includes/class-embed.php:38
+#: includes/class-shortcode.php:42 build/dashboard.js:1
 msgid "Poll"
 msgstr "Enquete"
 
-#: build/render.php:203 includes/class-contacts.php:484
+#: build/render.php:209 includes/class-contacts.php:484
 #: includes/class-export.php:205
 msgid "Name"
 msgstr "Nome"
 
-#: build/render.php:206 includes/class-contacts.php:488
+#: build/render.php:212 includes/class-contacts.php:488
 #: includes/class-export.php:206 build/dashboard.js:18 build/dashboard.js:21
 #: build/view.js:2
 msgid "Email"
 msgstr "E-mail"
 
-#: build/render.php:219
+#: build/render.php:225
 msgid "Choose…"
 msgstr "Escolha…"
 
-#: build/render.php:238 build/index.js:7 build/index.js:13
+#: build/render.php:244 build/index.js:9 build/index.js:15
 msgid "Vote"
 msgstr "Votar"
 
-#: build/render.php:240
+#: build/render.php:246
 msgid "View results"
 msgstr "Ver resultados"
 
-#: build/render.php:259
+#: build/render.php:265
 msgid "Back to vote"
 msgstr "Voltar para votar"
 
-#: build/render.php:267
+#: build/render.php:273
 msgid "Please turn on JavaScript to vote."
 msgstr "Ative o JavaScript para votar."
 
-#: includes/class-ban.php:119 includes/class-rest.php:346
+#: includes/class-ban.php:119 includes/class-rest.php:353
 msgid "You cannot vote in this poll."
 msgstr "Você não pode votar nesta enquete."
 
@@ -141,12 +143,12 @@ msgid "Christmas Sale"
 msgstr "Promoção de Natal"
 
 #: includes/class-black-friday.php:44 includes/class-contacts.php:446
-#: includes/class-contacts.php:454 includes/class-dashboard.php:178
-#: includes/class-dashboard.php:187 includes/class-dashboard.php:554
+#: includes/class-contacts.php:454 includes/class-dashboard.php:184
+#: includes/class-dashboard.php:193 includes/class-dashboard.php:585
 msgid "SoftIcon Poll"
 msgstr "SoftIcon Poll"
 
-#: includes/class-black-friday.php:48 includes/class-dashboard.php:272
+#: includes/class-black-friday.php:48 includes/class-dashboard.php:283
 msgid "Analytics"
 msgstr "Estatísticas"
 
@@ -201,11 +203,11 @@ msgstr "E muito mais →"
 msgid "Dismiss"
 msgstr "Dispensar"
 
-#: includes/class-block.php:245 includes/class-export.php:198 build/index.js:2
+#: includes/class-block.php:257 includes/class-export.php:198 build/index.js:4
 msgid "Written answer"
 msgstr "Resposta escrita"
 
-#: includes/class-captcha.php:74 build/view.js:2
+#: includes/class-captcha.php:75 build/view.js:2
 msgid "Please confirm that you are not a robot, then vote again."
 msgstr "Confirme que você não é um robô e vote de novo."
 
@@ -229,7 +231,7 @@ msgstr "Digite seu nome para votar."
 msgid "Please tick the box to agree before you vote."
 msgstr "Marque a caixa para concordar antes de votar."
 
-#: includes/class-contacts.php:173 build/index.js:11
+#: includes/class-contacts.php:173 build/index.js:13
 msgid "Yes"
 msgstr "Sim"
 
@@ -263,13 +265,13 @@ msgstr "O Mailchimp respondeu: %s"
 msgid "Please enter your Mailchimp API key."
 msgstr "Digite sua chave de API do Mailchimp."
 
-#: includes/class-contacts.php:475 includes/class-dashboard.php:239
-#: includes/class-shortcode.php:38 includes/class-shortcode.php:40
+#: includes/class-contacts.php:475 includes/class-dashboard.php:245
+#: includes/class-shortcode.php:41 includes/class-shortcode.php:43
 #: build/poll-list/index.js:1
 msgid "Polls"
 msgstr "Enquetes"
 
-#: includes/class-contacts.php:492 build/index.js:3
+#: includes/class-contacts.php:492 build/index.js:5
 msgid "Date"
 msgstr "Data"
 
@@ -353,56 +355,56 @@ msgstr "Enquetes só para membros: só usuários conectados votam"
 msgid "Only your members should vote?"
 msgstr "Só os seus membros devem votar?"
 
-#: includes/class-dashboard.php:187 includes/class-dashboard.php:199
+#: includes/class-dashboard.php:193 includes/class-dashboard.php:205
 msgid "Dashboard"
 msgstr "Painel"
 
-#: includes/class-dashboard.php:201 includes/class-dashboard.php:250
+#: includes/class-dashboard.php:207 includes/class-dashboard.php:256
 msgid "Free vs Pro"
 msgstr "Gratuito vs Pro"
 
-#: includes/class-dashboard.php:208 build/dashboard.js:3
+#: includes/class-dashboard.php:214 build/dashboard.js:3
 msgid "Video tutorials"
 msgstr "Tutoriais em vídeo"
 
-#: includes/class-dashboard.php:238
+#: includes/class-dashboard.php:244
 msgid "Welcome"
 msgstr "Boas-vindas"
 
-#: includes/class-dashboard.php:249 build/dashboard.js:34
+#: includes/class-dashboard.php:255 build/dashboard.js:34
 msgid "Pricing"
 msgstr "Preços"
 
-#: includes/class-dashboard.php:252 build/index.js:7
+#: includes/class-dashboard.php:258 build/index.js:9
 msgid "Help"
 msgstr "Ajuda"
 
-#: includes/class-dashboard.php:270
+#: includes/class-dashboard.php:281
 msgid "Manage"
 msgstr "Gerenciar"
 
-#: includes/class-dashboard.php:272
+#: includes/class-dashboard.php:283
 msgid "Votes over time, by period"
 msgstr "Votos ao longo do tempo, por período"
 
-#: includes/class-dashboard.php:273
+#: includes/class-dashboard.php:284
 msgid "Settings"
 msgstr "Configurações"
 
-#: includes/class-dashboard.php:273
+#: includes/class-dashboard.php:284
 msgid "CAPTCHA, email and Mailchimp"
 msgstr "CAPTCHA, e-mail e Mailchimp"
 
-#: includes/class-dashboard.php:354 includes/class-dashboard.php:448
+#: includes/class-dashboard.php:381 includes/class-dashboard.php:477
 #: includes/class-export.php:46
 msgid "(no title)"
 msgstr "(sem título)"
 
-#: includes/class-dashboard.php:554
+#: includes/class-dashboard.php:585
 msgid "SoftIcon Poll Pro"
 msgstr "SoftIcon Poll Pro"
 
-#: includes/class-dashboard.php:558
+#: includes/class-dashboard.php:589
 msgid "The Poll dashboard needs JavaScript."
 msgstr "O painel de enquetes precisa de JavaScript."
 
@@ -414,7 +416,7 @@ msgstr "Duplicar"
 msgid "You cannot duplicate this poll."
 msgstr "Você não pode duplicar esta enquete."
 
-#: includes/class-duplicate.php:82 includes/class-rest.php:156
+#: includes/class-duplicate.php:82 includes/class-rest.php:162
 #: includes/class-vote-log.php:149
 msgid "This poll could not be found."
 msgstr "Esta enquete não foi encontrada."
@@ -424,6 +426,46 @@ msgstr "Esta enquete não foi encontrada."
 #, php-format
 msgid "%s (copy)"
 msgstr "%s (cópia)"
+
+#. translators: %d: the poll's id
+#: includes/class-elementor-widget.php:59
+#, php-format
+msgid "Poll %d"
+msgstr "Enquete %d"
+
+#: includes/class-elementor-widget.php:73
+msgid "Choose a poll"
+msgstr "Escolha uma enquete"
+
+#. translators: %s: link to Poll → All Polls
+#: includes/class-elementor-widget.php:76
+#, php-format
+msgid ""
+"Polls are made under %s, in the block editor. Their settings and colors are "
+"set there."
+msgstr ""
+"As enquetes são criadas em %s, no editor de blocos. Lá você define as "
+"configurações e as cores delas."
+
+#: includes/class-elementor-widget.php:77
+msgid "Poll → All Polls"
+msgstr "Enquete → Todas as enquetes"
+
+#: includes/class-elementor-widget.php:84 build/poll-list/index.js:1
+msgid "Show"
+msgstr "Mostrar"
+
+#: includes/class-elementor-widget.php:87
+msgid "The poll"
+msgstr "A enquete"
+
+#: includes/class-elementor-widget.php:88
+msgid "Only the results"
+msgstr "Só os resultados"
+
+#: includes/class-elementor-widget.php:102
+msgid "Choose a poll in the widget settings."
+msgstr "Escolha uma enquete nas configurações do widget."
 
 #: includes/class-export.php:140
 msgid "Sorry, you are not allowed to export polls."
@@ -442,7 +484,7 @@ msgstr "(resposta removida)"
 msgid "Date and time"
 msgstr "Data e hora"
 
-#: includes/class-export.php:196 build/index.js:3 build/index.js:7
+#: includes/class-export.php:196 build/index.js:5 build/index.js:9
 msgid "Answers"
 msgstr "Respostas"
 
@@ -455,7 +497,7 @@ msgid "Added by hand"
 msgstr "Adicionado manualmente"
 
 #: includes/class-export.php:291 includes/class-export.php:322
-#: build/dashboard.js:18 build/index.js:13
+#: build/dashboard.js:18 build/index.js:15
 msgid "Question"
 msgstr "Pergunta"
 
@@ -464,12 +506,12 @@ msgid "Period"
 msgstr "Período"
 
 #: includes/class-export.php:294 build/dashboard.js:11 build/dashboard.js:12
-#: build/index.js:7
+#: build/index.js:9
 msgid "Answer"
 msgstr "Resposta"
 
 #: includes/class-export.php:294 build/dashboard.js:11 build/dashboard.js:15
-#: build/dashboard.js:35 build/index.js:2 build/index.js:8
+#: build/dashboard.js:35 build/index.js:2 build/index.js:10
 msgid "Votes"
 msgstr "Votos"
 
@@ -490,7 +532,7 @@ msgstr "Votantes"
 msgid "Where"
 msgstr "Onde"
 
-#: includes/class-export.php:322 build/index.js:4
+#: includes/class-export.php:322 build/index.js:6
 msgid "Type"
 msgstr "Tipo"
 
@@ -506,9 +548,9 @@ msgstr "Primeiro voto"
 msgid "Last vote"
 msgstr "Último voto"
 
-#: includes/class-export.php:322 includes/class-shortcode.php:160
-#: includes/class-shortcode.php:165 build/dashboard.js:3 build/dashboard.js:18
-#: build/index.js:8
+#: includes/class-export.php:322 includes/class-shortcode.php:167
+#: includes/class-shortcode.php:172 build/dashboard.js:3 build/dashboard.js:18
+#: build/index.js:10
 msgid "Shortcode"
 msgstr "Shortcode"
 
@@ -544,7 +586,7 @@ msgstr "Reproduzir vídeo: %s"
 
 #. translators: %s: a number of people
 #. translators: %s: number of people who voted
-#: includes/class-notify.php:67 build/index.js:6
+#: includes/class-notify.php:67 build/index.js:8
 #, php-format
 msgid "%s person voted."
 msgid_plural "%s people voted."
@@ -608,7 +650,7 @@ msgid "\"%s\" is not an email address."
 msgstr "\"%s\" não é um endereço de e-mail."
 
 #: includes/class-other.php:77 vendor/fs-lite/fs-lite.php:527
-#: build/dashboard.js:35 build/index.js:7
+#: build/dashboard.js:35 build/index.js:9
 msgid "Other"
 msgstr "Outro"
 
@@ -624,153 +666,153 @@ msgstr "Não foi possível adicionar esta resposta."
 msgid "The poll was not found in its post."
 msgstr "A enquete não foi encontrada no seu post."
 
-#: includes/class-rest.php:239
+#: includes/class-rest.php:246
 msgid "Please vote on the site itself."
 msgstr "Vote no próprio site."
 
-#: includes/class-rest.php:323
+#: includes/class-rest.php:335
 msgid "Too many votes from your network. Please try again in a minute."
 msgstr "Muitos votos da sua rede. Tente de novo em um minuto."
 
-#: includes/class-rest.php:333
+#: includes/class-rest.php:340
 msgid "Voting has not started yet."
 msgstr "A votação ainda não começou."
 
-#: includes/class-rest.php:339 build/view.js:8
+#: includes/class-rest.php:346 build/view.js:8
 msgid "Please log in to vote."
 msgstr "Faça login para votar."
 
-#: includes/class-rest.php:341
+#: includes/class-rest.php:348
 msgid "You have already voted."
 msgstr "Você já votou."
 
-#: includes/class-rest.php:352 includes/class-vote-log.php:152
+#: includes/class-rest.php:359 includes/class-vote-log.php:152
 msgid "Please choose a valid answer."
 msgstr "Escolha uma resposta válida."
 
-#: includes/class-rules.php:111
+#: includes/class-rules.php:116
 msgid "Your account cannot vote in this poll."
 msgstr "Sua conta não pode votar nesta enquete."
 
-#: includes/class-rules.php:127
+#: includes/class-rules.php:132
 msgid "You can vote again next hour."
 msgstr "Você pode votar de novo na próxima hora."
 
-#: includes/class-rules.php:128
+#: includes/class-rules.php:133
 msgid "You can vote again tomorrow."
 msgstr "Você pode votar de novo amanhã."
 
-#: includes/class-rules.php:129
+#: includes/class-rules.php:134
 msgid "You can vote again next week."
 msgstr "Você pode votar de novo na próxima semana."
 
-#: includes/class-rules.php:130
+#: includes/class-rules.php:135
 msgid "You can vote again next month."
 msgstr "Você pode votar de novo no próximo mês."
 
-#: includes/class-rules.php:132 build/index.js:7 build/view.js:9
+#: includes/class-rules.php:137 build/index.js:9 build/view.js:9
 msgid "Thanks for voting!"
 msgstr "Obrigado por votar!"
 
-#: includes/class-shortcode.php:41 includes/class-shortcode.php:42
+#: includes/class-shortcode.php:44 includes/class-shortcode.php:45
 #: build/dashboard.js:3 build/dashboard.js:13 build/dashboard.js:18
 msgid "Add a poll"
 msgstr "Adicionar uma enquete"
 
-#: includes/class-shortcode.php:43
+#: includes/class-shortcode.php:46
 msgid "Edit poll"
 msgstr "Editar enquete"
 
-#: includes/class-shortcode.php:44
+#: includes/class-shortcode.php:47
 msgid "All Polls"
 msgstr "Todas as enquetes"
 
-#: includes/class-shortcode.php:45
+#: includes/class-shortcode.php:48
 msgid "No polls yet."
 msgstr "Nenhuma enquete ainda."
 
-#: includes/class-shortcode.php:46
+#: includes/class-shortcode.php:49
 msgid "No polls in the trash."
 msgstr "Nenhuma enquete na lixeira."
 
-#: includes/class-shortcode.php:47 build/dashboard.js:18
+#: includes/class-shortcode.php:50 build/dashboard.js:18
 msgid "Search polls"
 msgstr "Pesquisar enquetes"
 
-#: includes/class-shortcode.php:71 includes/class-shortcode.php:98
+#: includes/class-shortcode.php:74 includes/class-shortcode.php:101
 msgid "Poll categories"
 msgstr "Categorias de enquetes"
 
-#: includes/class-shortcode.php:72
+#: includes/class-shortcode.php:75
 msgid "Poll category"
 msgstr "Categoria de enquete"
 
-#: includes/class-shortcode.php:73 includes/class-shortcode.php:98
+#: includes/class-shortcode.php:76 includes/class-shortcode.php:101
 msgid "Categories"
 msgstr "Categorias"
 
-#: includes/class-shortcode.php:74
+#: includes/class-shortcode.php:77
 msgid "All categories"
 msgstr "Todas as categorias"
 
-#: includes/class-shortcode.php:75
+#: includes/class-shortcode.php:78
 msgid "Edit category"
 msgstr "Editar categoria"
 
-#: includes/class-shortcode.php:76
+#: includes/class-shortcode.php:79
 msgid "Add a category"
 msgstr "Adicionar uma categoria"
 
-#: includes/class-shortcode.php:77
+#: includes/class-shortcode.php:80
 msgid "Search categories"
 msgstr "Pesquisar categorias"
 
-#: includes/class-shortcode.php:78
+#: includes/class-shortcode.php:81
 msgid "No categories yet."
 msgstr "Ainda não há categorias."
 
-#: includes/class-shortcode.php:165
+#: includes/class-shortcode.php:172
 msgid "Click to copy"
 msgstr "Clique para copiar"
 
-#: includes/class-shortcode.php:175 build/dashboard.js:1 build/dashboard.js:19
-#: build/index.js:8 build/view.js:2
+#: includes/class-shortcode.php:182 build/dashboard.js:1 build/dashboard.js:19
+#: build/index.js:6 build/index.js:10 build/view.js:2
 msgid "Copied"
 msgstr "Copiado"
 
-#: includes/class-types.php:57 build/index.js:2
+#: includes/class-types.php:57 build/index.js:4
 msgid "Very bad"
 msgstr "Muito ruim"
 
-#: includes/class-types.php:58 build/index.js:2 build/index.js:11
+#: includes/class-types.php:58 build/index.js:4 build/index.js:13
 msgid "Bad"
 msgstr "Ruim"
 
-#: includes/class-types.php:59 build/index.js:2 build/index.js:11
+#: includes/class-types.php:59 build/index.js:4 build/index.js:13
 msgid "Okay"
 msgstr "Razoável"
 
-#: includes/class-types.php:60 build/index.js:2 build/index.js:11
+#: includes/class-types.php:60 build/index.js:4 build/index.js:13
 msgid "Good"
 msgstr "Bom"
 
-#: includes/class-types.php:61 build/index.js:2 build/index.js:11
+#: includes/class-types.php:61 build/index.js:4 build/index.js:13
 msgid "Excellent"
 msgstr "Excelente"
 
 #. translators: 1: a rating, like 4, 2: the highest rating, like 5
-#: includes/class-types.php:68 build/index.js:3
+#: includes/class-types.php:68 build/index.js:5
 #, php-format
 msgid "%1$d star out of %2$d"
 msgid_plural "%1$d stars out of %2$d"
 msgstr[0] "%1$d estrela de %2$d"
 msgstr[1] "%1$d estrelas de %2$d"
 
-#: includes/class-types.php:84 build/index.js:2 build/index.js:11
+#: includes/class-types.php:84 build/index.js:2 build/index.js:13
 msgid "Like"
 msgstr "Curti"
 
-#: includes/class-types.php:85 build/index.js:2 build/index.js:11
+#: includes/class-types.php:85 build/index.js:2 build/index.js:13
 msgid "Dislike"
 msgstr "Não curti"
 
@@ -801,11 +843,16 @@ msgstr ""
 msgid ""
 "If you are not logged in, your browser also gets a cookie named alpl_voted_ "
 "followed by the poll's id, for one year, so the site remembers that you "
-"voted. The votes stay on this site and are not sent to anyone else."
+"voted. Polls that count each browser, so that people on one Wi-Fi can each "
+"vote, also set a cookie named alpl_browser with a random code, for one year. "
+"The votes stay on this site and are not sent to anyone else."
 msgstr ""
 "Se você não estiver conectado, seu navegador também recebe um cookie chamado "
-"alpl_voted_ seguido do ID da enquete, por um ano, para que o site lembre que "
-"você votou. Os votos ficam neste site e não são enviados a mais ninguém."
+"alpl_voted_ seguido do id da enquete, por um ano, para que o site lembre que "
+"você votou. Enquetes que contam cada navegador, para que cada pessoa na "
+"mesma rede Wi-Fi possa votar, também salvam um cookie chamado alpl_browser "
+"com um código aleatório, por um ano. Os votos ficam neste site e não são "
+"enviados a mais ninguém."
 
 #: includes/class-votes.php:35
 msgid ""
@@ -959,7 +1006,7 @@ msgstr ""
 msgid "Skip & Deactivate"
 msgstr "Pular e desativar"
 
-#: vendor/fs-lite/fs-lite.php:577 build/index.js:6
+#: vendor/fs-lite/fs-lite.php:577 build/index.js:8
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -1158,7 +1205,7 @@ msgid "I already did"
 msgstr "Já avaliei"
 
 #: build/dashboard.js:1 build/dashboard.js:22 build/dashboard.js:25
-#: build/dashboard.js:35 build/dashboard.js:36 build/index.js:8
+#: build/dashboard.js:35 build/dashboard.js:36 build/index.js:10
 msgid "Pro"
 msgstr "Pro"
 
@@ -1166,7 +1213,7 @@ msgstr "Pro"
 msgid "This is a Pro feature."
 msgstr "Este é um recurso Pro."
 
-#: build/dashboard.js:1 build/dashboard.js:19 build/index.js:8
+#: build/dashboard.js:1 build/dashboard.js:19 build/index.js:10
 msgid "Copy"
 msgstr "Copiar"
 
@@ -1434,7 +1481,7 @@ msgstr ""
 msgid "Something went wrong. Please try again."
 msgstr "Algo deu errado. Tente novamente."
 
-#: build/dashboard.js:3 build/dashboard.js:12 build/index.js:6
+#: build/dashboard.js:3 build/dashboard.js:12 build/index.js:8
 msgid "Loading…"
 msgstr "Carregando…"
 
@@ -1511,7 +1558,7 @@ msgstr "Página %1$d de %2$d"
 msgid "Older"
 msgstr "Mais antigas"
 
-#: build/dashboard.js:8 build/index.js:4
+#: build/dashboard.js:8 build/index.js:6
 msgid "Watch how it works (%s)"
 msgstr "Veja como funciona (%s)"
 
@@ -1671,12 +1718,32 @@ msgstr ""
 "configurações, sem os votos"
 
 #: build/dashboard.js:15
+msgid "Code to show this poll on another website"
+msgstr "Código para mostrar esta enquete em outro site"
+
+#: build/dashboard.js:15
+msgid "Embed"
+msgstr "Incorporar"
+
+#: build/dashboard.js:15
 msgid "View"
 msgstr "Ver"
 
 #: build/dashboard.js:16
 msgid "Only polls made under Poll → All Polls have a shortcode."
 msgstr "Só as enquetes criadas em Enquete → Todas as enquetes têm shortcode."
+
+#: build/dashboard.js:16
+msgid ""
+"Paste this code on another website, such as a partner's site or a landing "
+"page. The poll shows there and the votes come to this site."
+msgstr ""
+"Cole este código em outro site, como o site de um parceiro ou uma página de "
+"destino. A enquete aparece lá e os votos chegam a este site."
+
+#: build/dashboard.js:16
+msgid "Copy the embed code"
+msgstr "Copiar o código de incorporação"
 
 #. translators: %d: the number of polls shown
 #: build/dashboard.js:17
@@ -2097,7 +2164,7 @@ msgstr ""
 msgid "Settings saved."
 msgstr "Configurações salvas."
 
-#: build/dashboard.js:21 build/index.js:8
+#: build/dashboard.js:21 build/index.js:10
 msgid "CAPTCHA"
 msgstr "CAPTCHA"
 
@@ -2615,7 +2682,7 @@ msgstr "Geral"
 msgid "Style"
 msgstr "Estilo"
 
-#: build/index.js:2 build/index.js:7
+#: build/index.js:2 build/index.js:9
 msgid "After voting"
 msgstr "Depois de votar"
 
@@ -2676,6 +2743,30 @@ msgid "Weekly"
 msgstr "Semanalmente"
 
 #: build/index.js:2
+msgid "As written"
+msgstr "Como escritas"
+
+#: build/index.js:2
+msgid "Most votes"
+msgstr "Mais votos"
+
+#: build/index.js:2
+msgid "Fewest votes"
+msgstr "Menos votos"
+
+#: build/index.js:2
+msgid "A–Z"
+msgstr "A–Z"
+
+#: build/index.js:2
+msgid "By network"
+msgstr "Por rede"
+
+#: build/index.js:2
+msgid "By browser"
+msgstr "Por navegador"
+
+#: build/index.js:2
 msgid "Monthly"
 msgstr "Mensalmente"
 
@@ -2687,59 +2778,64 @@ msgstr "Obter suporte"
 msgid "Rate Poll"
 msgstr "Avaliar o Poll"
 
-#: build/index.js:3
+#. translators: %d: a score from 0 to 10
+#: build/index.js:4
+msgid "%d out of 10"
+msgstr "%d de 10"
+
+#: build/index.js:5
 msgid "Rating"
 msgstr "Avaliação"
 
-#: build/index.js:3
+#: build/index.js:5
 msgid "Like / Dislike"
 msgstr "Curti / Não curti"
 
-#: build/index.js:3
+#: build/index.js:5
 msgid "Stars"
 msgstr "Estrelas"
 
-#: build/index.js:3
+#: build/index.js:5
 msgid "Faces"
 msgstr "Carinhas"
 
-#: build/index.js:3
+#: build/index.js:5
 msgid "Pro feature"
 msgstr "Recurso Pro"
 
-#: build/index.js:3
+#: build/index.js:5
 msgid "Unlock with Pro"
 msgstr "Desbloquear com o Pro"
 
-#: build/index.js:3
+#: build/index.js:5
 msgid "Short text"
 msgstr "Texto curto"
 
-#: build/index.js:3
+#: build/index.js:5
 msgid "Long text"
 msgstr "Texto longo"
 
-#: build/index.js:3
+#: build/index.js:5
 msgid "Number"
 msgstr "Número"
 
-#: build/index.js:3
+#: build/index.js:5
 msgid "Phone"
 msgstr "Celular"
 
-#: build/index.js:3
+#: build/index.js:5
 msgid "Choice list"
 msgstr "Lista de opções"
 
-#: build/index.js:3
+#: build/index.js:5
 msgid "Checkbox"
 msgstr "Caixa de seleção"
 
-#: build/index.js:3
+#: build/index.js:5
 msgid "More fields"
 msgstr "Mais campos"
 
-#: build/index.js:3
+#: build/index.js:5
 msgid ""
 "Ask for more, such as the city, a phone number, a choice from a list or a "
 "checkbox. They are saved with the vote and shown in the vote log and the "
@@ -2750,47 +2846,55 @@ msgstr ""
 "CSV de votos."
 
 #. translators: %d: the field's position, like 1
-#: build/index.js:4
+#: build/index.js:6
 msgid "Field %d"
 msgstr "Campo %d"
 
-#: build/index.js:4
+#: build/index.js:6
 msgid "City"
 msgstr "Cidade"
 
-#: build/index.js:4
+#: build/index.js:6
 msgid "Choices, one per line"
 msgstr "Opções, uma por linha"
 
-#: build/index.js:4
+#: build/index.js:6
 msgid "Required"
 msgstr "Obrigatório"
 
-#: build/index.js:4 build/index.js:11
+#: build/index.js:6 build/index.js:13
 msgid "Remove"
 msgstr "Remover"
 
-#: build/index.js:4
+#: build/index.js:6
 msgid "A field without a label is not shown."
 msgstr "Um campo sem rótulo não é exibido."
 
-#: build/index.js:4
+#: build/index.js:6
 msgid "Add a field"
 msgstr "Adicionar um campo"
 
 #: build/index.js:6
+msgid "Embed code"
+msgstr "Código de incorporação"
+
+#: build/index.js:6
+msgid "Copy the code"
+msgstr "Copiar o código"
+
+#: build/index.js:8
 msgid "Refresh"
 msgstr "Atualizar"
 
-#: build/index.js:6
+#: build/index.js:8
 msgid "Reset votes"
 msgstr "Zerar votos"
 
-#: build/index.js:6
+#: build/index.js:8
 msgid "Reset votes?"
 msgstr "Zerar votos?"
 
-#: build/index.js:6
+#: build/index.js:8
 msgid ""
 "Every vote of this poll is deleted and everyone can vote again. This cannot "
 "be undone."
@@ -2798,15 +2902,15 @@ msgstr ""
 "Todos os votos desta enquete são excluídos e todos podem votar de novo. Isso "
 "não pode ser desfeito."
 
-#: build/index.js:6
+#: build/index.js:8
 msgid "The votes show here once the post is saved."
 msgstr "Os votos aparecem aqui depois que o post for salvo."
 
-#: build/index.js:6
+#: build/index.js:8
 msgid "A message for each answer"
 msgstr "Uma mensagem para cada resposta"
 
-#: build/index.js:6
+#: build/index.js:8
 msgid ""
 "Voters see the message of the answer they picked instead of the thank-you "
 "message, such as a tip, a fact or a next step. Leave one empty for the thank-"
@@ -2816,11 +2920,11 @@ msgstr ""
 "agradecimento, como uma dica, um fato ou um próximo passo. Deixe uma vazia "
 "para a mensagem de agradecimento."
 
-#: build/index.js:7
+#: build/index.js:9
 msgid "Link after voting"
 msgstr "Link depois de votar"
 
-#: build/index.js:7
+#: build/index.js:9
 msgid ""
 "A button under the poll for people who voted, such as your newsletter, a "
 "product or the full report. Leave empty for none."
@@ -2828,27 +2932,27 @@ msgstr ""
 "Um botão abaixo da enquete para quem votou, como sua newsletter, um produto "
 "ou o relatório completo. Deixe vazio para nenhum."
 
-#: build/index.js:7
+#: build/index.js:9
 msgid "Start the link with https:// or with / for a page of this site."
 msgstr "Comece o link com https:// ou com / para uma página deste site."
 
-#: build/index.js:7 build/index.js:8
+#: build/index.js:9 build/index.js:10
 msgid "Button text"
 msgstr "Texto do botão"
 
-#: build/index.js:7
+#: build/index.js:9
 msgid "Leave empty for \"Continue\" in the visitor's language."
 msgstr "Deixe vazio para \"Continuar\" no idioma do visitante."
 
-#: build/index.js:7 build/view.js:6
+#: build/index.js:9 build/view.js:6
 msgid "Continue"
 msgstr "Continuar"
 
-#: build/index.js:7
+#: build/index.js:9
 msgid "Go there right after voting"
 msgstr "Ir para lá logo depois de votar"
 
-#: build/index.js:7
+#: build/index.js:9
 msgid ""
 "Voters are taken to the link a moment after the thank-you, instead of "
 "clicking the button. Only for pages of this site; a link to another site "
@@ -2858,11 +2962,33 @@ msgstr ""
 "clicar no botão. Só para páginas deste site; um link para outro site "
 "continua sendo um botão. Quem volta ainda vê o botão."
 
-#: build/index.js:7
+#: build/index.js:9
+msgid ""
+"Everyone on a shared Wi-Fi, such as a class, an office or an event, can "
+"vote. Someone who clears the cookies or uses another browser can vote again, "
+"so for a contest add CAPTCHA or Only logged-in users."
+msgstr ""
+"Todos numa rede Wi-Fi compartilhada, como uma turma, um escritório ou um "
+"evento, podem votar. Quem limpar os cookies ou usar outro navegador pode "
+"votar de novo, então para um concurso adicione CAPTCHA ou \"Só usuários "
+"conectados\"."
+
+#: build/index.js:9
+msgid ""
+"One vote per internet connection, checked by a scrambled form of the IP "
+"address (never saved) and the browser. People on the same Wi-Fi share one "
+"vote: for a class, an office or an event, choose By browser."
+msgstr ""
+"Um voto por conexão de internet, verificado com uma forma embaralhada do "
+"endereço IP (nunca salvo) e o navegador. Pessoas na mesma rede Wi-Fi dividem "
+"um voto: para uma turma, um escritório ou um evento, escolha \"Por "
+"navegador\"."
+
+#: build/index.js:9
 msgid "Email:"
 msgstr "E-mail:"
 
-#: build/index.js:7
+#: build/index.js:9
 msgid ""
 "This poll was set up with SoftIcon Poll Pro (a password, written answers or "
 "a slider). While Pro is not active, the page shows it closed or not at all."
@@ -2871,11 +2997,11 @@ msgstr ""
 "escritas ou um controle deslizante). Enquanto o Pro não estiver ativo, a "
 "página a mostra fechada ou não a mostra."
 
-#: build/index.js:7
+#: build/index.js:9
 msgid "Poll type"
 msgstr "Tipo de enquete"
 
-#: build/index.js:7
+#: build/index.js:9
 msgid ""
 "Answers: you write them. Rating: stars or faces, with the average in the "
 "results. Like / Dislike: two thumbs. A rating and Like / Dislike vote with "
@@ -2886,39 +3012,39 @@ msgstr ""
 "são votados com um clique. Suas respostas escritas são mantidas se você "
 "voltar."
 
-#: build/index.js:7
+#: build/index.js:9
 msgid "Rate with"
 msgstr "Avaliar com"
 
-#: build/index.js:7
+#: build/index.js:9
 msgid "Number of stars"
 msgstr "Número de estrelas"
 
-#: build/index.js:7
+#: build/index.js:9
 msgid "From 3 to 10."
 msgstr "De 3 a 10."
 
-#: build/index.js:7
+#: build/index.js:9
 msgid "Multiple answers"
 msgstr "Várias respostas"
 
-#: build/index.js:7
+#: build/index.js:9
 msgid "Visitors tick boxes instead of picking one answer."
 msgstr "Os visitantes marcam caixas em vez de escolher uma resposta."
 
-#: build/index.js:7
+#: build/index.js:9
 msgid "Most answers per visitor"
 msgstr "Máximo de respostas por visitante"
 
-#: build/index.js:7
+#: build/index.js:9
 msgid "0 means any number of answers."
 msgstr "0 significa qualquer número de respostas."
 
-#: build/index.js:7
+#: build/index.js:9
 msgid "Shuffle the answers"
 msgstr "Embaralhar as respostas"
 
-#: build/index.js:7
+#: build/index.js:9
 msgid ""
 "Each visitor sees the answers in a new order, so the first one gets no extra "
 "votes. The editor and the results keep your order."
@@ -2926,11 +3052,11 @@ msgstr ""
 "Cada visitante vê as respostas em uma nova ordem, assim a primeira não "
 "recebe votos extras. O editor e os resultados mantêm a sua ordem."
 
-#: build/index.js:7
+#: build/index.js:9
 msgid "\"Other\" with a text box"
 msgstr "\"Outra\" com uma caixa de texto"
 
-#: build/index.js:7
+#: build/index.js:9
 msgid ""
 "A last answer where visitors write their own. It is counted like the others; "
 "what they write is listed under Poll → Dashboard → Polls and in the votes "
@@ -2940,24 +3066,24 @@ msgstr ""
 "outras; o que eles escrevem aparece em Enquete → Painel → Enquetes e no CSV "
 "de votos."
 
-#: build/index.js:7
+#: build/index.js:9
 msgid "Answer text"
 msgstr "Texto da resposta"
 
-#: build/index.js:7
+#: build/index.js:9
 msgid "Leave empty for \"Other\" in the visitor's language."
 msgstr "Deixe vazio para \"Outra\" no idioma do visitante."
 
-#: build/index.js:7
+#: build/index.js:9
 msgid "It shows on the page as the last answer, after the ones you wrote."
 msgstr ""
 "Ela aparece na página como a última resposta, depois das que você escreveu."
 
-#: build/index.js:7
+#: build/index.js:9
 msgid "Layout"
 msgstr "Layout"
 
-#: build/index.js:7
+#: build/index.js:9
 msgid ""
 "Columns show the answers as cards, best with an image on each answer. Phones "
 "show two columns at most."
@@ -2965,19 +3091,19 @@ msgstr ""
 "Colunas mostram as respostas como cartões, melhor com uma imagem em cada "
 "resposta. Celulares mostram no máximo duas colunas."
 
-#: build/index.js:7
+#: build/index.js:9
 msgid "Write the answers in the block. Press Enter for the next one."
 msgstr "Escreva as respostas no bloco. Pressione Enter para a próxima."
 
-#: build/index.js:7
+#: build/index.js:9
 msgid "Results"
 msgstr "Resultados"
 
-#: build/index.js:7
+#: build/index.js:9
 msgid "Show results"
 msgstr "Mostrar resultados"
 
-#: build/index.js:7
+#: build/index.js:9
 msgid ""
 "When visitors see the votes. Always adds a \"View results\" link before "
 "voting. With Never, visitors never see them; people who can edit this post "
@@ -2989,11 +3115,11 @@ msgstr ""
 "pode editar este post os vê aqui e na página. Em uma data os mantém ocultos "
 "até o dia em que você os anunciar."
 
-#: build/index.js:7
+#: build/index.js:9
 msgid "Results date"
 msgstr "Data dos resultados"
 
-#: build/index.js:7
+#: build/index.js:9
 msgid ""
 "From this time on, everyone sees the results, in your site's time zone. If "
 "the poll closes first, they show then."
@@ -3001,40 +3127,41 @@ msgstr ""
 "A partir desse momento, todos veem os resultados, no fuso horário do seu "
 "site. Se a enquete encerrar antes, eles aparecem nesse momento."
 
-#: build/index.js:7
+#: build/index.js:9
 msgid "Pick a date"
 msgstr "Escolha uma data"
 
-#: build/index.js:7
+#: build/index.js:9
 msgid "Pick a date, or the results show only when the poll closes."
 msgstr ""
 "Escolha uma data, ou os resultados só aparecerão quando a enquete encerrar."
 
-#: build/index.js:7
+#: build/index.js:9
 msgid "Show as"
 msgstr "Mostrar como"
 
-#: build/index.js:7
+#: build/index.js:9
 msgid "Total votes"
 msgstr "Total de votos"
 
-#: build/index.js:7
+#: build/index.js:9
 msgid "The number of people who voted, under the results."
 msgstr "O número de pessoas que votaram, abaixo dos resultados."
 
-#: build/index.js:7
-msgid "Most votes first"
-msgstr "Mais votadas primeiro"
+#: build/index.js:9
+msgid "Results order"
+msgstr "Ordem dos resultados"
 
-#: build/index.js:7
+#: build/index.js:9
 msgid ""
-"The results are sorted by votes. Answers with the same number keep their "
+"The order of the answers in the results. A–Z helps with a long list, such as "
+"countries or products. Answers with the same number of votes keep their "
 "order."
 msgstr ""
-"Os resultados são ordenados por votos. Respostas com o mesmo número mantêm a "
-"ordem."
+"A ordem das respostas nos resultados. A–Z ajuda numa lista longa, como "
+"países ou produtos. Respostas com o mesmo número de votos mantêm sua ordem."
 
-#: build/index.js:7
+#: build/index.js:9
 msgid ""
 "Results that update by themselves while people watch, pie, donut and column "
 "charts, and results shown only after enough votes or to some roles are "
@@ -3044,23 +3171,23 @@ msgstr ""
 "de pizza, rosca e colunas, e resultados mostrados só depois de votos "
 "suficientes ou para algumas funções estão disponíveis no Pro."
 
-#: build/index.js:7
+#: build/index.js:9
 msgid "Texts"
 msgstr "Textos"
 
-#: build/index.js:7
+#: build/index.js:9
 msgid "Vote button"
 msgstr "Botão de votar"
 
-#: build/index.js:7
+#: build/index.js:9
 msgid "Leave empty for \"Vote\" in the visitor's language."
 msgstr "Deixe vazio para \"Votar\" no idioma do visitante."
 
-#: build/index.js:7 build/survey/index.js:1
+#: build/index.js:9 build/survey/index.js:1
 msgid "Thank-you message"
 msgstr "Mensagem de agradecimento"
 
-#: build/index.js:7
+#: build/index.js:9
 msgid ""
 "Shown after voting. Leave empty for \"Thanks for voting!\" in the visitor's "
 "language."
@@ -3068,7 +3195,7 @@ msgstr ""
 "Exibida depois de votar. Deixe vazio para \"Obrigado por votar!\" no idioma "
 "do visitante."
 
-#: build/index.js:7
+#: build/index.js:9
 msgid ""
 "Voters often vote and leave. Show each answer its own message, and send them "
 "on to your next page."
@@ -3076,11 +3203,11 @@ msgstr ""
 "Os votantes costumam votar e ir embora. Mostre a cada resposta a própria "
 "mensagem e leve-os para a sua próxima página."
 
-#: build/index.js:7
+#: build/index.js:9
 msgid "Share buttons"
 msgstr "Botões de compartilhamento"
 
-#: build/index.js:7
+#: build/index.js:9
 msgid ""
 "After voting, people see buttons to share the poll on Facebook, X, LinkedIn, "
 "WhatsApp and by email, and to copy its link. More visitors, more votes."
@@ -3089,12 +3216,12 @@ msgstr ""
 "Facebook, X, LinkedIn, WhatsApp e por e-mail, e para copiar o link. Mais "
 "visitantes, mais votos."
 
-#: build/index.js:7
+#: build/index.js:9
 msgid "Email me each vote"
 msgstr "Enviar cada voto por e-mail"
 
 #. translators: %s: email addresses
-#: build/index.js:8
+#: build/index.js:10
 msgid ""
 "A short email with the answer and the results so far, to %s. Change the "
 "address under Poll → Dashboard → Manage → Settings."
@@ -3102,11 +3229,11 @@ msgstr ""
 "Um e-mail curto com a resposta e os resultados até agora, para %s. Altere o "
 "endereço em Enquete → Painel → Gerenciar → Configurações."
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "the site's admin email"
 msgstr "o e-mail do administrador do site"
 
-#: build/index.js:8
+#: build/index.js:10
 msgid ""
 "An email at 10, 100 or 1,000 votes, a weekly summary and the final results "
 "when the poll closes are available in Pro."
@@ -3114,11 +3241,11 @@ msgstr ""
 "Um e-mail com 10, 100 ou 1.000 votos, um resumo semanal e os resultados "
 "finais quando a enquete encerrar estão disponíveis no Pro."
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "Voter details"
 msgstr "Dados do votante"
 
-#: build/index.js:8
+#: build/index.js:10
 msgid ""
 "Turn votes into leads: ask for the name and email, and add voters to "
 "Mailchimp."
@@ -3126,19 +3253,19 @@ msgstr ""
 "Transforme votos em leads: peça o nome e o e-mail e adicione votantes ao "
 "Mailchimp."
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "Ask for the name"
 msgstr "Pedir o nome"
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "A Name field above the Vote button."
 msgstr "Um campo Nome acima do botão Votar."
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "Ask for the email"
 msgstr "Pedir o e-mail"
 
-#: build/index.js:8
+#: build/index.js:10
 msgid ""
 "An Email field above the Vote button. Good for giveaways, follow-ups and "
 "growing your list."
@@ -3146,11 +3273,11 @@ msgstr ""
 "Um campo E-mail acima do botão Votar. Bom para sorteios, acompanhamento e "
 "para aumentar sua lista."
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "Name and email required"
 msgstr "Nome e e-mail obrigatórios"
 
-#: build/index.js:8
+#: build/index.js:10
 msgid ""
 "Off: visitors may leave the name and email empty and still vote. Your own "
 "fields have their own Required box."
@@ -3158,11 +3285,11 @@ msgstr ""
 "Desativado: os visitantes podem deixar o nome e o e-mail vazios e votar "
 "mesmo assim. Seus próprios campos têm a própria caixa Obrigatório."
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "Consent checkbox"
 msgstr "Caixa de consentimento"
 
-#: build/index.js:8
+#: build/index.js:10
 msgid ""
 "A box visitors tick to agree, such as to get your newsletter. Leave empty "
 "for none. With a box, the details are kept only when it is ticked."
@@ -3171,15 +3298,15 @@ msgstr ""
 "newsletter. Deixe vazio para nenhuma. Com a caixa, os dados só são guardados "
 "quando ela está marcada."
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "I agree to get emails from this site."
 msgstr "Concordo em receber e-mails deste site."
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "Add to Mailchimp"
 msgstr "Adicionar ao Mailchimp"
 
-#: build/index.js:8
+#: build/index.js:10
 msgid ""
 "The email (and name) goes to your Mailchimp audience a moment after the "
 "vote. Set the API key and audience once under Poll → Dashboard → Manage → "
@@ -3189,15 +3316,15 @@ msgstr ""
 "do voto. Defina a chave de API e o público uma vez em Enquete → Painel → "
 "Gerenciar → Configurações."
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "No Mailchimp audience is set up yet."
 msgstr "Nenhum público do Mailchimp foi configurado ainda."
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "Set it up"
 msgstr "Configurar"
 
-#: build/index.js:8
+#: build/index.js:10
 msgid ""
 "The details are listed with each vote under Poll → Dashboard → Polls → "
 "Votes, and in the votes CSV. Mention them in your privacy policy."
@@ -3205,7 +3332,7 @@ msgstr ""
 "Os dados aparecem com cada voto em Enquete → Painel → Enquetes → Votos e no "
 "CSV de votos. Mencione-os na sua política de privacidade."
 
-#: build/index.js:8
+#: build/index.js:10
 msgid ""
 "Sending the details to FluentCRM, Zapier or any app with a webhook is "
 "available in Pro."
@@ -3213,34 +3340,30 @@ msgstr ""
 "Enviar os dados ao FluentCRM, Zapier ou qualquer app com webhook está "
 "disponível no Pro."
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "Voting"
 msgstr "Votação"
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "Only logged-in users"
 msgstr "Só usuários conectados"
 
-#: build/index.js:8
+#: build/index.js:10
 msgid ""
 "Visitors who are not logged in see a link to log in. Each account votes once."
 msgstr ""
 "Visitantes não conectados veem um link para fazer login. Cada conta vota uma "
 "vez."
 
-#: build/index.js:8
-msgid ""
-"Each visitor votes once, checked by browser and by a scrambled form of the "
-"IP address. The address itself is never saved."
-msgstr ""
-"Cada visitante vota uma vez, verificado pelo navegador e por uma forma "
-"embaralhada do endereço IP. O endereço em si nunca é salvo."
+#: build/index.js:10
+msgid "Visitors are told apart"
+msgstr "Como distinguir os visitantes"
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "Each visitor votes"
 msgstr "Cada visitante vota"
 
-#: build/index.js:8
+#: build/index.js:10
 msgid ""
 "Daily lets the same person vote again every day, as in a contest. The day, "
 "hour and week follow the site's time zone."
@@ -3248,11 +3371,11 @@ msgstr ""
 "Diariamente deixa a mesma pessoa votar de novo todo dia, como em um "
 "concurso. O dia, a hora e a semana seguem o fuso horário do site."
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "Start over"
 msgstr "Recomeçar"
 
-#: build/index.js:8
+#: build/index.js:10
 msgid ""
 "A fresh poll every day, week (from Monday) or month, such as \"Question of "
 "the week\": the results count from the start of the period and everyone "
@@ -3263,11 +3386,11 @@ msgstr ""
 "todos votam de novo. Os votos anteriores ficam no registro de votos e no CSV "
 "de votos."
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "Allow changing the vote"
 msgstr "Permitir mudar o voto"
 
-#: build/index.js:8
+#: build/index.js:10
 msgid ""
 "Voters see a \"Change your vote\" link under the results while the poll is "
 "open. Only when the vote is surely theirs: by account, or by the same "
@@ -3277,11 +3400,11 @@ msgstr ""
 "enquete está aberta. Só quando o voto é com certeza deles: pela conta ou "
 "pelo mesmo navegador."
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "Only these roles vote"
 msgstr "Só estas funções votam"
 
-#: build/index.js:8
+#: build/index.js:10
 msgid ""
 "None ticked: everyone can vote. Ticked: visitors log in, and only accounts "
 "with one of these roles vote."
@@ -3289,11 +3412,11 @@ msgstr ""
 "Nenhuma marcada: todos podem votar. Marcadas: os visitantes fazem login, e "
 "só contas com uma dessas funções votam."
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "With roles ticked, visitors must log in to vote."
 msgstr "Com funções marcadas, os visitantes precisam fazer login para votar."
 
-#: build/index.js:8
+#: build/index.js:10
 msgid ""
 "Visitors prove they are not a robot before the vote counts. Set the service "
 "and its keys once under Poll → Dashboard → Manage → Settings."
@@ -3302,27 +3425,27 @@ msgstr ""
 "serviço e as chaves dele uma vez em Enquete → Painel → Gerenciar → "
 "Configurações."
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "No CAPTCHA service is set up yet, so votes are not checked."
 msgstr ""
 "Nenhum serviço de CAPTCHA foi configurado ainda, então os votos não são "
 "verificados."
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "Poll closed"
 msgstr "Enquete encerrada"
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "No more votes. Visitors see the results unless they are set to Never."
 msgstr ""
 "Sem mais votos. Os visitantes veem os resultados, a menos que estejam "
 "definidos como Nunca."
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "Start date"
 msgstr "Data de início"
 
-#: build/index.js:8
+#: build/index.js:10
 msgid ""
 "The poll opens by itself at this time, in your site's time zone. Until then "
 "visitors see the question and when voting opens."
@@ -3330,32 +3453,32 @@ msgstr ""
 "A enquete abre sozinha neste horário, no fuso horário do seu site. Até lá, "
 "os visitantes veem a pergunta e quando a votação abre."
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "Open now"
 msgstr "Abrir agora"
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "End date"
 msgstr "Data de término"
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "The poll closes by itself at this time, in your site's time zone."
 msgstr "A enquete encerra sozinha neste horário, no fuso horário do seu site."
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "Set an end date"
 msgstr "Definir uma data de término"
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "The start date is after the end date, so the poll never opens."
 msgstr ""
 "A data de início é depois da data de término, então a enquete nunca abre."
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "Countdown"
 msgstr "Contagem regressiva"
 
-#: build/index.js:8
+#: build/index.js:10
 msgid ""
 "Shows the time left, like \"Voting opens in 2 days\" or \"Voting ends in 3 "
 "hours\", instead of the date."
@@ -3363,11 +3486,11 @@ msgstr ""
 "Mostra o tempo restante, como \"A votação abre em 2 dias\" ou \"A votação "
 "termina em 3 horas\", em vez da data."
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "The end date has passed, the poll is closed."
 msgstr "A data de término já passou, a enquete está encerrada."
 
-#: build/index.js:8
+#: build/index.js:10
 msgid ""
 "A vote limit that closes the poll by itself after a number of votes is "
 "available in Pro."
@@ -3375,7 +3498,21 @@ msgstr ""
 "Um limite de votos que encerra a enquete sozinha depois de um número de "
 "votos está disponível no Pro."
 
-#: build/index.js:8
+#: build/index.js:10
+msgid "Embed on another site"
+msgstr "Incorporar em outro site"
+
+#: build/index.js:10
+msgid ""
+"Paste this code on another website, such as a partner's site or a landing "
+"page, to show the poll there. The votes come to this site. It works once "
+"this page is published."
+msgstr ""
+"Cole este código em outro site, como o site de um parceiro ou uma página de "
+"destino, para mostrar a enquete lá. Os votos chegam a este site. Funciona "
+"assim que esta página for publicada."
+
+#: build/index.js:10
 msgid ""
 "Every single vote, to delete a fake one or add votes counted on paper, is "
 "under Poll → Dashboard → Polls → Votes."
@@ -3383,11 +3520,11 @@ msgstr ""
 "Cada voto, para excluir um falso ou adicionar votos contados no papel, fica "
 "em Enquete → Painel → Enquetes → Votos."
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "Live results & sharing"
 msgstr "Resultados ao vivo e compartilhamento"
 
-#: build/index.js:8
+#: build/index.js:10
 msgid ""
 "Results that update by themselves, a share link, a QR code and a full-screen "
 "presentation for events and classes are available in Pro."
@@ -3396,11 +3533,11 @@ msgstr ""
 "code e uma apresentação em tela cheia para eventos e aulas estão disponíveis "
 "no Pro."
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "Who sees the results"
 msgstr "Quem vê os resultados"
 
-#: build/index.js:8
+#: build/index.js:10
 msgid ""
 "Showing the results only after a number of votes, or only to the user roles "
 "you choose, is available in Pro."
@@ -3408,35 +3545,35 @@ msgstr ""
 "Mostrar os resultados só depois de um número de votos, ou só para as funções "
 "de usuário que você escolher, está disponível no Pro."
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "Colors"
 msgstr "Cores"
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "Background"
 msgstr "Fundo"
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "Text"
 msgstr "Texto"
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "Accent"
 msgstr "Destaque"
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "Bar background"
 msgstr "Fundo da barra"
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "Border"
 msgstr "Borda"
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "Button"
 msgstr "Botão"
 
-#: build/index.js:8
+#: build/index.js:10
 msgid ""
 "Accent colors the bars, the chosen answer and the Vote button. Button colors "
 "win over the accent. Without either the button follows your theme. Font size "
@@ -3448,15 +3585,15 @@ msgstr ""
 "tamanho da fonte e o raio dos cantos ficam nos painéis Tipografia e Borda. O "
 "botão de gráfico da barra de ferramentas pré-visualiza os resultados."
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "Result bars"
 msgstr "Barras de resultado"
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "Animate the bars"
 msgstr "Animar as barras"
 
-#: build/index.js:8
+#: build/index.js:10
 msgid ""
 "The bars grow when the results appear. Visitors who prefer less motion see "
 "them without it."
@@ -3464,11 +3601,11 @@ msgstr ""
 "As barras crescem quando os resultados aparecem. Visitantes que preferem "
 "menos movimento as veem sem animação."
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "Results chart"
 msgstr "Gráfico de resultados"
 
-#: build/index.js:8
+#: build/index.js:10
 msgid ""
 "Showing the results as columns, a pie or a donut, each answer in its own "
 "color, is available in Pro."
@@ -3476,12 +3613,12 @@ msgstr ""
 "Mostrar os resultados como colunas, pizza ou rosca, cada resposta com a "
 "própria cor, está disponível no Pro."
 
-#: build/index.js:8
+#: build/index.js:10
 msgid "Publish the poll first, the shortcode shows only published polls."
 msgstr ""
 "Publique a enquete primeiro, o shortcode só mostra enquetes publicadas."
 
-#: build/index.js:8
+#: build/index.js:10
 msgid ""
 "Paste it in the Classic Editor, a widget, or a page builder: the Shortcode "
 "widget in Elementor, a Code module in Divi, an HTML module in Beaver "
@@ -3493,61 +3630,61 @@ msgstr ""
 "Beaver Builder, um Text Block no WPBakery ou o elemento Shortcode no Bricks "
 "e no Oxygen."
 
-#: build/index.js:8 build/view.js:1
+#: build/index.js:10 build/view.js:1
 msgid "%1$d%%"
 msgstr "%1$d%%"
 
-#: build/index.js:8 build/index.js:10 build/view.js:1 build/view.js:9
+#: build/index.js:10 build/index.js:12 build/view.js:1 build/view.js:9
 msgid "%s vote"
 msgid_plural "%s votes"
 msgstr[0] "%s voto"
 msgstr[1] "%s votos"
 
 #. translators: %1$d: a share of the votes, like 40
-#: build/index.js:9
+#: build/index.js:11
 msgid "Sample results, this poll has no votes yet."
 msgstr "Resultados de exemplo, esta enquete ainda não tem votos."
 
 #. translators: 1: the average rating, like 4.2, 2: the highest rating, like 5
-#: build/index.js:10 build/view.js:3
+#: build/index.js:12 build/view.js:3
 msgid "%1$s out of %2$s"
 msgstr "%1$s de %2$s"
 
-#: build/index.js:10 build/view.js:9
+#: build/index.js:12 build/view.js:9
 msgid "%s voter"
 msgid_plural "%s voters"
 msgstr[0] "%s votante"
 msgstr[1] "%s votantes"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "This link cannot be used here."
 msgstr "Este link não pode ser usado aqui."
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "Apply"
 msgstr "Aplicar"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "Change video or sound"
 msgstr "Alterar vídeo ou áudio"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "Add video or sound"
 msgstr "Adicionar vídeo ou áudio"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "Video or sound"
 msgstr "Vídeo ou áudio"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "Media Library"
 msgstr "Biblioteca de mídia"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "Or paste a link"
 msgstr "Ou cole um link"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid ""
 "YouTube, Vimeo, or an MP4 or MP3 file. YouTube and Vimeo load only when the "
 "visitor clicks play."
@@ -3555,23 +3692,23 @@ msgstr ""
 "YouTube, Vimeo ou um arquivo MP4 ou MP3. YouTube e Vimeo só carregam quando "
 "o visitante clica em reproduzir."
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "Change link"
 msgstr "Alterar link"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "Add link"
 msgstr "Adicionar link"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "Link"
 msgstr "Link"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "A page about this answer"
 msgstr "Uma página sobre esta resposta"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid ""
 "A small link icon beside the answer opens it in a new tab, such as the "
 "product or the person."
@@ -3579,11 +3716,11 @@ msgstr ""
 "Um pequeno ícone de link ao lado da resposta a abre em uma nova aba, como o "
 "produto ou a pessoa."
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "Bar color"
 msgstr "Cor da barra"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid ""
 "The color of this answer in the results, such as a team or brand color. "
 "Empty: the accent color."
@@ -3591,15 +3728,15 @@ msgstr ""
 "A cor desta resposta nos resultados, como a cor de um time ou de uma marca. "
 "Vazio: a cor de destaque."
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "Write your question and at least two answers, right here in the block."
 msgstr "Escreva sua pergunta e pelo menos duas respostas, aqui mesmo no bloco."
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "Give the poll a title, then click Publish."
 msgstr "Dê um título à enquete e clique em Publicar."
 
-#: build/index.js:11
+#: build/index.js:13
 msgid ""
 "Copy its shortcode from the Shortcode panel in the sidebar and paste it in "
 "your page: the Classic Editor, an Elementor Shortcode widget or any page "
@@ -3609,146 +3746,146 @@ msgstr ""
 "página: o Editor Clássico, um widget Shortcode do Elementor ou qualquer "
 "construtor de páginas."
 
-#: build/index.js:11
+#: build/index.js:13
 msgid ""
 "Choose when the results show, and the colors, in the sidebar on the right."
 msgstr ""
 "Escolha quando os resultados aparecem, e as cores, na barra lateral à "
 "direita."
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "Click Publish: the poll shows on the page."
 msgstr "Clique em Publicar: a enquete aparece na página."
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "Yes / No poll"
 msgstr "Enquete Sim / Não"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "A quick question with a Yes and a No."
 msgstr "Uma pergunta rápida com um Sim e um Não."
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "yes"
 msgstr "sim"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "no"
 msgstr "não"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "feedback"
 msgstr "feedback"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "helpful"
 msgstr "útil"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "Was this article helpful?"
 msgstr "Este artigo foi útil?"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "No"
 msgstr "Não"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "Rating poll"
 msgstr "Enquete de avaliação"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "Visitors rate from 1 to 5 stars."
 msgstr "Os visitantes avaliam de 1 a 5 estrelas."
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "rating"
 msgstr "avaliação"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "stars"
 msgstr "estrelas"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "score"
 msgstr "nota"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "review"
 msgstr "resenha"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "How would you rate this?"
 msgstr "Como você avaliaria isto?"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "Poor"
 msgstr "Fraco"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "Reactions poll"
 msgstr "Enquete de reações"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "Visitors react with an emoji."
 msgstr "Os visitantes reagem com um emoji."
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "reaction"
 msgstr "reação"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "emoji"
 msgstr "emoji"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "like"
 msgstr "curtir"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "mood"
 msgstr "humor"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "What do you think?"
 msgstr "O que você acha?"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "Love"
 msgstr "Amei"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "Funny"
 msgstr "Engraçado"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "Surprised"
 msgstr "Surpreso"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "Multiple choice poll"
 msgstr "Enquete de múltipla escolha"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "Visitors tick every answer that fits."
 msgstr "Os visitantes marcam todas as respostas que se aplicam."
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "checkbox"
 msgstr "caixa de seleção"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "multiple"
 msgstr "múltipla"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "survey"
 msgstr "pesquisa"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid "Which of these do you use?"
 msgstr "Quais destes você usa?"
 
-#: build/index.js:11
+#: build/index.js:13
 msgid ""
 "Your poll is ready. Give it a title and click Publish, then copy its "
 "shortcode from the Shortcode panel in the sidebar."
@@ -3756,7 +3893,7 @@ msgstr ""
 "Sua enquete está pronta. Dê um título a ela e clique em Publicar, depois "
 "copie o shortcode no painel Shortcode da barra lateral."
 
-#: build/index.js:11
+#: build/index.js:13
 msgid ""
 "Your poll is ready. Choose when the results show in the sidebar, then click "
 "Publish."
@@ -3764,69 +3901,69 @@ msgstr ""
 "Sua enquete está pronta. Escolha quando os resultados aparecem na barra "
 "lateral e clique em Publicar."
 
-#: build/index.js:13
+#: build/index.js:15
 msgid "Add answer"
 msgstr "Adicionar resposta"
 
-#: build/index.js:13
+#: build/index.js:15
 msgid "Preview results"
 msgstr "Pré-visualizar resultados"
 
-#: build/index.js:13
+#: build/index.js:15
 msgid "Ask a question…"
 msgstr "Faça uma pergunta…"
 
-#: build/index.js:13 build/view.js:2
+#: build/index.js:15 build/view.js:2
 msgid "Write your answer"
 msgstr "Escreva sua resposta"
 
-#: build/index.js:13
+#: build/index.js:15
 msgid ""
 "Visitors vote with one click. Change the type under Answers in the sidebar."
 msgstr ""
 "Os visitantes votam com um clique. Altere o tipo em Respostas, na barra "
 "lateral."
 
-#: build/index.js:13
+#: build/index.js:15
 msgid "YouTube video"
 msgstr "Vídeo do YouTube"
 
-#: build/index.js:13
+#: build/index.js:15
 msgid "Vimeo video"
 msgstr "Vídeo do Vimeo"
 
-#: build/index.js:13
+#: build/index.js:15
 msgid "Replace image"
 msgstr "Substituir imagem"
 
-#: build/index.js:13
+#: build/index.js:15
 msgid "Add image"
 msgstr "Adicionar imagem"
 
-#: build/index.js:13
+#: build/index.js:15
 msgid "Remove image"
 msgstr "Remover imagem"
 
-#: build/index.js:13
+#: build/index.js:15
 msgid "Move up"
 msgstr "Mover para cima"
 
-#: build/index.js:13
+#: build/index.js:15
 msgid "Move down"
 msgstr "Mover para baixo"
 
-#: build/index.js:13
+#: build/index.js:15
 msgid "Remove answer"
 msgstr "Remover resposta"
 
-#: build/index.js:13
+#: build/index.js:15
 msgid ""
 "Versus: two answers face to face, voted with one click. Add an image to each."
 msgstr ""
 "Versus: duas respostas frente a frente, votadas com um clique. Adicione uma "
 "imagem a cada uma."
 
-#: build/index.js:13
+#: build/index.js:15
 msgid "Write at least two answers, the poll shows on the page only then."
 msgstr ""
 "Escreva pelo menos duas respostas, só então a enquete aparece na página."
@@ -3883,10 +4020,6 @@ msgid "None ticked: polls of every category."
 msgstr "Nenhuma marcada: enquetes de todas as categorias."
 
 #: build/poll-list/index.js:1
-msgid "Show"
-msgstr "Mostrar"
-
-#: build/poll-list/index.js:1
 msgid "Pick from the newest"
 msgstr "Escolher entre as mais recentes"
 
@@ -3897,6 +4030,19 @@ msgstr "Número de enquetes"
 #: build/poll-list/index.js:1
 msgid "Hide closed polls"
 msgstr "Ocultar enquetes encerradas"
+
+#: build/poll-list/index.js:1
+msgid "Results only"
+msgstr "Só resultados"
+
+#: build/poll-list/index.js:1
+msgid ""
+"The results without the answers to vote, such as the winners of closed "
+"polls. Each poll's own rules still decide who sees its results."
+msgstr ""
+"Os resultados sem as respostas para votar, como os vencedores de enquetes "
+"encerradas. As regras de cada enquete continuam decidindo quem vê os "
+"resultados."
 
 #: build/poll-list/index.js:1
 msgid "Show poll titles"
@@ -4023,6 +4169,14 @@ msgstr "A votação termina %s."
 #: build/view.js:6
 msgid "The poll could not be loaded. Please reload the page."
 msgstr "Não foi possível carregar a enquete. Recarregue a página."
+
+#: build/view.js:8
+msgid "The results of this poll are not shown."
+msgstr "Os resultados desta enquete não são mostrados."
+
+#: build/view.js:8
+msgid "The results are shown to people who voted in this poll."
+msgstr "Os resultados são mostrados a quem votou nesta enquete."
 
 #: build/view.js:8
 msgid "Your vote"
